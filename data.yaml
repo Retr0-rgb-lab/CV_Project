@@ -1,0 +1,13 @@
+# DeskCheck 检测器训练配置
+path: /mnt/e/College_Projects/CV/data
+train: ../splits/train.txt
+val: ../splits/val.txt
+test: ../splits/test.txt
+
+names:
+  0: bottle   # 水杯
+  1: calculator   # 计算器
+  2: keyboard   # 键盘
+  3: laptop   # 电脑
+  4: mouse   # 鼠标
+  5: pen   # 笔

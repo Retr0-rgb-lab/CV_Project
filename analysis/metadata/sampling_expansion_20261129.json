@@ -1,0 +1,30 @@
+{
+  "date": "2026-11-29",
+  "old_sampling_rows": 500,
+  "new_sampling_rows": 1000,
+  "targets": {
+    "added": 200,
+    "removed": 200,
+    "moved": 300,
+    "unchanged": 300
+  },
+  "unique_status_counts": {
+    "added": 91,
+    "removed": 96,
+    "moved": 201,
+    "unchanged": 300
+  },
+  "repeat_draws": {
+    "added": 109,
+    "removed": 104,
+    "moved": 99,
+    "unchanged": 0
+  },
+  "unique_events": 688,
+  "repeated_draws": 312,
+  "new_distinct_events_added": 201,
+  "original_500_rows_preserved": true,
+  "images_boxes_statuses_distances_and_pairing_unchanged": true,
+  "previous_version": "archive/training_sampling_500_before_double_20261129",
+  "seed": "DeskCheck-double-20261129"
+}

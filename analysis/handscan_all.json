@@ -1,0 +1,5407 @@
+[
+ {
+  "file": "G1_P09_before_IMG_1960.jpg",
+  "size": [
+   4032,
+   3024
+  ],
+  "skin_ratio": 0.01668,
+  "skin_area_px": 203424,
+  "skin_bbox_small": [
+   0,
+   500,
+   171,
+   624
+  ],
+  "touch_border": true,
+  "person": [],
+  "flagged": true,
+  "group": "G1"
+ },
+ {
+  "file": "G1_P09_after_IMG_1961.jpg",
+  "size": [
+   4032,
+   3024
+  ],
+  "skin_ratio": 0.0074,
+  "skin_area_px": 90192,
+  "skin_bbox_small": [
+   326,
+   260,
+   397,
+   460
+  ],
+  "touch_border": false,
+  "person": [],
+  "flagged": false,
+  "group": "G1"
+ },
+ {
+  "file": "G1_P04_after_IMG_1951.jpg",
+  "size": [
+   4032,
+   3024
+  ],
+  "skin_ratio": 0.00674,
+  "skin_area_px": 82160,
+  "skin_bbox_small": [
+   190,
+   394,
+   286,
+   472
+  ],
+  "touch_border": false,
+  "person": [],
+  "flagged": false,
+  "group": "G1"
+ },
+ {
+  "file": "G1_P10_after_IMG_1963.jpg",
+  "size": [
+   4032,
+   3024
+  ],
+  "skin_ratio": 0.00523,
+  "skin_area_px": 63744,
+  "skin_bbox_small": [
+   174,
+   355,
+   279,
+   417
+  ],
+  "touch_border": false,
+  "person": [],
+  "flagged": false,
+  "group": "G1"
+ },
+ {
+  "file": "G1_P07_before_IMG_1956.jpg",
+  "size": [
+   4032,
+   3024
+  ],
+  "skin_ratio": 0.00402,
+  "skin_area_px": 49039,
+  "skin_bbox_small": [
+   166,
+   260,
+   250,
+   320
+  ],
+  "touch_border": false,
+  "person": [],
+  "flagged": false,
+  "group": "G1"
+ },
+ {
+  "file": "G1_P05_before_IMG_1952.jpg",
+  "size": [
+   4032,
+   3024
+  ],
+  "skin_ratio": 0.00387,
+  "skin_area_px": 47216,
+  "skin_bbox_small": [
+   156,
+   259,
+   239,
+   318
+  ],
+  "touch_border": false,
+  "person": [],
+  "flagged": false,
+  "group": "G1"
+ },
+ {
+  "file": "G1_P05_after_IMG_1953.jpg",
+  "size": [
+   4032,
+   3024
+  ],
+  "skin_ratio": 0.0038,
+  "skin_area_px": 46272,
+  "skin_bbox_small": [
+   155,
+   259,
+   239,
+   317
+  ],
+  "touch_border": false,
+  "person": [],
+  "flagged": false,
+  "group": "G1"
+ },
+ {
+  "file": "G1_P06_before_IMG_1954.jpg",
+  "size": [
+   4032,
+   3024
+  ],
+  "skin_ratio": 0.0037,
+  "skin_area_px": 45136,
+  "skin_bbox_small": [
+   171,
+   261,
+   250,
+   320
+  ],
+  "touch_border": false,
+  "person": [],
+  "flagged": false,
+  "group": "G1"
+ },
+ {
+  "file": "G1_P08_before_IMG_1958.jpg",
+  "size": [
+   4032,
+   3024
+  ],
+  "skin_ratio": 0.00364,
+  "skin_area_px": 44352,
+  "skin_bbox_small": [
+   166,
+   270,
+   250,
+   320
+  ],
+  "touch_border": false,
+  "person": [],
+  "flagged": false,
+  "group": "G1"
+ },
+ {
+  "file": "G1_P06_after_IMG_1955.jpg",
+  "size": [
+   4032,
+   3024
+  ],
+  "skin_ratio": 0.00356,
+  "skin_area_px": 43360,
+  "skin_bbox_small": [
+   171,
+   260,
+   249,
+   320
+  ],
+  "touch_border": false,
+  "person": [],
+  "flagged": false,
+  "group": "G1"
+ },
+ {
+  "file": "G1_P08_after_IMG_1959.jpg",
+  "size": [
+   4032,
+   3024
+  ],
+  "skin_ratio": 0.0035,
+  "skin_area_px": 42688,
+  "skin_bbox_small": [
+   166,
+   270,
+   250,
+   319
+  ],
+  "touch_border": false,
+  "person": [],
+  "flagged": false,
+  "group": "G1"
+ },
+ {
+  "file": "G1_P04_before_IMG_1950.jpg",
+  "size": [
+   4032,
+   3024
+  ],
+  "skin_ratio": 0.0034,
+  "skin_area_px": 41440,
+  "skin_bbox_small": [
+   169,
+   248,
+   252,
+   297
+  ],
+  "touch_border": false,
+  "person": [],
+  "flagged": false,
+  "group": "G1"
+ },
+ {
+  "file": "G1_P07_after_IMG_1957.jpg",
+  "size": [
+   4032,
+   3024
+  ],
+  "skin_ratio": 0.00331,
+  "skin_area_px": 40400,
+  "skin_bbox_small": [
+   171,
+   278,
+   250,
+   320
+  ],
+  "touch_border": false,
+  "person": [],
+  "flagged": false,
+  "group": "G1"
+ },
+ {
+  "file": "G1_P02_after_IMG_1947.jpg",
+  "size": [
+   4032,
+   3024
+  ],
+  "skin_ratio": 0.00326,
+  "skin_area_px": 39728,
+  "skin_bbox_small": [
+   108,
+   254,
+   195,
+   295
+  ],
+  "touch_border": false,
+  "person": [],
+  "flagged": false,
+  "group": "G1"
+ },
+ {
+  "file": "G1_P10_before_IMG_1962.jpg",
+  "size": [
+   4032,
+   3024
+  ],
+  "skin_ratio": 0.0032,
+  "skin_area_px": 38992,
+  "skin_bbox_small": [
+   60,
+   325,
+   124,
+   426
+  ],
+  "touch_border": false,
+  "person": [],
+  "flagged": false,
+  "group": "G1"
+ },
+ {
+  "file": "G1_P03_after_IMG_1949.jpg",
+  "size": [
+   4032,
+   3024
+  ],
+  "skin_ratio": 0.00311,
+  "skin_area_px": 37888,
+  "skin_bbox_small": [
+   108,
+   255,
+   196,
+   295
+  ],
+  "touch_border": false,
+  "person": [],
+  "flagged": false,
+  "group": "G1"
+ },
+ {
+  "file": "G1_P02_before_IMG_1946.jpg",
+  "size": [
+   4032,
+   3024
+  ],
+  "skin_ratio": 0.00292,
+  "skin_area_px": 35631,
+  "skin_bbox_small": [
+   115,
+   259,
+   195,
+   295
+  ],
+  "touch_border": false,
+  "person": [],
+  "flagged": false,
+  "group": "G1"
+ },
+ {
+  "file": "G1_P03_before_IMG_1948.jpg",
+  "size": [
+   4032,
+   3024
+  ],
+  "skin_ratio": 0.00253,
+  "skin_area_px": 30896,
+  "skin_bbox_small": [
+   118,
+   258,
+   195,
+   295
+  ],
+  "touch_border": false,
+  "person": [],
+  "flagged": false,
+  "group": "G1"
+ },
+ {
+  "file": "G1_P01_before_IMG_1937.jpg",
+  "size": [
+   4032,
+   3024
+  ],
+  "skin_ratio": 0.00242,
+  "skin_area_px": 29488,
+  "skin_bbox_small": [
+   111,
+   342,
+   185,
+   374
+  ],
+  "touch_border": false,
+  "person": [],
+  "flagged": false,
+  "group": "G1"
+ },
+ {
+  "file": "G1_P01_after_IMG_1938.jpg",
+  "size": [
+   4032,
+   3024
+  ],
+  "skin_ratio": 0.00234,
+  "skin_area_px": 28560,
+  "skin_bbox_small": [
+   109,
+   339,
+   187,
+   373
+  ],
+  "touch_border": false,
+  "person": [],
+  "flagged": false,
+  "group": "G1"
+ },
+ {
+  "file": "G10_P08_before_232740.jpg",
+  "size": [
+   4624,
+   3472
+  ],
+  "skin_ratio": 0.21612,
+  "skin_area_px": 3469664,
+  "skin_bbox_small": [
+   0,
+   201,
+   1021,
+   867
+  ],
+  "touch_border": true,
+  "person": [],
+  "flagged": true,
+  "group": "G10"
+ },
+ {
+  "file": "G10_P07_before_232707.jpg",
+  "size": [
+   4624,
+   3472
+  ],
+  "skin_ratio": 0.21535,
+  "skin_area_px": 3457280,
+  "skin_bbox_small": [
+   0,
+   0,
+   1047,
+   867
+  ],
+  "touch_border": true,
+  "person": [],
+  "flagged": true,
+  "group": "G10"
+ },
+ {
+  "file": "G10_P10_after_233041.jpg",
+  "size": [
+   4624,
+   3472
+  ],
+  "skin_ratio": 0.18439,
+  "skin_area_px": 2960240,
+  "skin_bbox_small": [
+   0,
+   182,
+   958,
+   867
+  ],
+  "touch_border": true,
+  "person": [],
+  "flagged": true,
+  "group": "G10"
+ },
+ {
+  "file": "G10_P10_before_233040.jpg",
+  "size": [
+   4624,
+   3472
+  ],
+  "skin_ratio": 0.17259,
+  "skin_area_px": 2770784,
+  "skin_bbox_small": [
+   0,
+   183,
+   829,
+   867
+  ],
+  "touch_border": true,
+  "person": [],
+  "flagged": true,
+  "group": "G10"
+ },
+ {
+  "file": "G10_P05_before_232547.jpg",
+  "size": [
+   4624,
+   3472
+  ],
+  "skin_ratio": 0.1698,
+  "skin_area_px": 2725983,
+  "skin_bbox_small": [
+   0,
+   0,
+   535,
+   867
+  ],
+  "touch_border": true,
+  "person": [],
+  "flagged": true,
+  "group": "G10"
+ },
+ {
+  "file": "G10_P07_after_232713.jpg",
+  "size": [
+   4624,
+   3472
+  ],
+  "skin_ratio": 0.16953,
+  "skin_area_px": 2721680,
+  "skin_bbox_small": [
+   0,
+   0,
+   483,
+   867
+  ],
+  "touch_border": true,
+  "person": [],
+  "flagged": true,
+  "group": "G10"
+ },
+ {
+  "file": "G10_P08_after_232851.jpg",
+  "size": [
+   4624,
+   3472
+  ],
+  "skin_ratio": 0.16805,
+  "skin_area_px": 2698016,
+  "skin_bbox_small": [
+   0,
+   0,
+   558,
+   867
+  ],
+  "touch_border": true,
+  "person": [],
+  "flagged": true,
+  "group": "G10"
+ },
+ {
+  "file": "G10_P02_after_232432.jpg",
+  "size": [
+   4624,
+   3472
+  ],
+  "skin_ratio": 0.16597,
+  "skin_area_px": 2664608,
+  "skin_bbox_small": [
+   0,
+   317,
+   1048,
+   867
+  ],
+  "touch_border": true,
+  "person": [],
+  "flagged": true,
+  "group": "G10"
+ },
+ {
+  "file": "G10_P09_after_233003.jpg",
+  "size": [
+   4624,
+   3472
+  ],
+  "skin_ratio": 0.1412,
+  "skin_area_px": 2266944,
+  "skin_bbox_small": [
+   0,
+   158,
+   459,
+   867
+  ],
+  "touch_border": true,
+  "person": [],
+  "flagged": true,
+  "group": "G10"
+ },
+ {
+  "file": "G10_P04_after_232518.jpg",
+  "size": [
+   4624,
+   3472
+  ],
+  "skin_ratio": 0.13571,
+  "skin_area_px": 2178816,
+  "skin_bbox_small": [
+   0,
+   0,
+   494,
+   867
+  ],
+  "touch_border": true,
+  "person": [],
+  "flagged": true,
+  "group": "G10"
+ },
+ {
+  "file": "G10_P05_after_232556.jpg",
+  "size": [
+   4624,
+   3472
+  ],
+  "skin_ratio": 0.13376,
+  "skin_area_px": 2147504,
+  "skin_bbox_small": [
+   0,
+   193,
+   924,
+   867
+  ],
+  "touch_border": true,
+  "person": [],
+  "flagged": true,
+  "group": "G10"
+ },
+ {
+  "file": "G10_P06_before_232622.jpg",
+  "size": [
+   4624,
+   3472
+  ],
+  "skin_ratio": 0.12635,
+  "skin_area_px": 2028560,
+  "skin_bbox_small": [
+   0,
+   184,
+   470,
+   867
+  ],
+  "touch_border": true,
+  "person": [],
+  "flagged": true,
+  "group": "G10"
+ },
+ {
+  "file": "G10_P09_before_232944.jpg",
+  "size": [
+   4624,
+   3472
+  ],
+  "skin_ratio": 0.12387,
+  "skin_area_px": 1988736,
+  "skin_bbox_small": [
+   0,
+   172,
+   499,
+   867
+  ],
+  "touch_border": true,
+  "person": [],
+  "flagged": true,
+  "group": "G10"
+ },
+ {
+  "file": "G10_P03_before_232441.jpg",
+  "size": [
+   4624,
+   3472
+  ],
+  "skin_ratio": 0.12293,
+  "skin_area_px": 1973504,
+  "skin_bbox_small": [
+   0,
+   320,
+   1026,
+   867
+  ],
+  "touch_border": true,
+  "person": [],
+  "flagged": true,
+  "group": "G10"
+ },
+ {
+  "file": "G10_P02_before_232427.jpg",
+  "size": [
+   4624,
+   3472
+  ],
+  "skin_ratio": 0.12061,
+  "skin_area_px": 1936272,
+  "skin_bbox_small": [
+   0,
+   324,
+   811,
+   867
+  ],
+  "touch_border": true,
+  "person": [],
+  "flagged": true,
+  "group": "G10"
+ },
+ {
+  "file": "G10_P06_after_232633.jpg",
+  "size": [
+   4624,
+   3472
+  ],
+  "skin_ratio": 0.11229,
+  "skin_area_px": 1802816,
+  "skin_bbox_small": [
+   0,
+   173,
+   468,
+   867
+  ],
+  "touch_border": true,
+  "person": [],
+  "flagged": true,
+  "group": "G10"
+ },
+ {
+  "file": "G10_P03_after_232445.jpg",
+  "size": [
+   4624,
+   3472
+  ],
+  "skin_ratio": 0.10808,
+  "skin_area_px": 1735231,
+  "skin_bbox_small": [
+   0,
+   255,
+   1024,
+   780
+  ],
+  "touch_border": true,
+  "person": [],
+  "flagged": true,
+  "group": "G10"
+ },
+ {
+  "file": "G10_P01_after_232412.jpg",
+  "size": [
+   4624,
+   3472
+  ],
+  "skin_ratio": 0.08183,
+  "skin_area_px": 1313696,
+  "skin_bbox_small": [
+   0,
+   212,
+   474,
+   867
+  ],
+  "touch_border": true,
+  "person": [],
+  "flagged": true,
+  "group": "G10"
+ },
+ {
+  "file": "G10_P04_before_232513.jpg",
+  "size": [
+   4624,
+   3472
+  ],
+  "skin_ratio": 0.05883,
+  "skin_area_px": 944448,
+  "skin_bbox_small": [
+   0,
+   0,
+   474,
+   284
+  ],
+  "touch_border": true,
+  "person": [],
+  "flagged": true,
+  "group": "G10"
+ },
+ {
+  "file": "G10_P01_before_232409.jpg",
+  "size": [
+   4624,
+   3472
+  ],
+  "skin_ratio": 0.05637,
+  "skin_area_px": 905040,
+  "skin_bbox_small": [
+   154,
+   339,
+   544,
+   867
+  ],
+  "touch_border": true,
+  "person": [],
+  "flagged": true,
+  "group": "G10"
+ },
+ {
+  "file": "G2_P05_after_IMG_1987.jpg",
+  "size": [
+   4032,
+   3024
+  ],
+  "skin_ratio": 0.00266,
+  "skin_area_px": 32415,
+  "skin_bbox_small": [
+   658,
+   578,
+   752,
+   618
+  ],
+  "touch_border": false,
+  "person": [],
+  "flagged": false,
+  "group": "G2"
+ },
+ {
+  "file": "G2_P03_before_IMG_1981.jpg",
+  "size": [
+   4032,
+   3024
+  ],
+  "skin_ratio": 0.00204,
+  "skin_area_px": 24912,
+  "skin_bbox_small": [
+   237,
+   318,
+   306,
+   359
+  ],
+  "touch_border": false,
+  "person": [],
+  "flagged": false,
+  "group": "G2"
+ },
+ {
+  "file": "G2_P02_before_IMG_1979.jpg",
+  "size": [
+   4032,
+   3024
+  ],
+  "skin_ratio": 0.00201,
+  "skin_area_px": 24495,
+  "skin_bbox_small": [
+   237,
+   318,
+   310,
+   359
+  ],
+  "touch_border": false,
+  "person": [],
+  "flagged": false,
+  "group": "G2"
+ },
+ {
+  "file": "G2_P03_after_IMG_1982.jpg",
+  "size": [
+   4032,
+   3024
+  ],
+  "skin_ratio": 0.00199,
+  "skin_area_px": 24207,
+  "skin_bbox_small": [
+   237,
+   318,
+   304,
+   359
+  ],
+  "touch_border": false,
+  "person": [],
+  "flagged": false,
+  "group": "G2"
+ },
+ {
+  "file": "G2_P02_after_IMG_1980.jpg",
+  "size": [
+   4032,
+   3024
+  ],
+  "skin_ratio": 0.00195,
+  "skin_area_px": 23808,
+  "skin_bbox_small": [
+   237,
+   318,
+   305,
+   359
+  ],
+  "touch_border": false,
+  "person": [],
+  "flagged": false,
+  "group": "G2"
+ },
+ {
+  "file": "G2_P01_before_IMG_1977.jpg",
+  "size": [
+   4032,
+   3024
+  ],
+  "skin_ratio": 0.00189,
+  "skin_area_px": 22992,
+  "skin_bbox_small": [
+   237,
+   317,
+   303,
+   357
+  ],
+  "touch_border": false,
+  "person": [],
+  "flagged": false,
+  "group": "G2"
+ },
+ {
+  "file": "G2_P01_after_IMG_1978.jpg",
+  "size": [
+   4032,
+   3024
+  ],
+  "skin_ratio": 0.00181,
+  "skin_area_px": 22016,
+  "skin_bbox_small": [
+   237,
+   318,
+   305,
+   357
+  ],
+  "touch_border": false,
+  "person": [],
+  "flagged": false,
+  "group": "G2"
+ },
+ {
+  "file": "G2_P10_before_IMG_1996.jpg",
+  "size": [
+   4032,
+   3024
+  ],
+  "skin_ratio": 0.00157,
+  "skin_area_px": 19168,
+  "skin_bbox_small": [
+   579,
+   399,
+   611,
+   461
+  ],
+  "touch_border": false,
+  "person": [],
+  "flagged": false,
+  "group": "G2"
+ },
+ {
+  "file": "G2_P10_after_IMG_1997.jpg",
+  "size": [
+   4032,
+   3024
+  ],
+  "skin_ratio": 0.00154,
+  "skin_area_px": 18768,
+  "skin_bbox_small": [
+   403,
+   422,
+   423,
+   489
+  ],
+  "touch_border": false,
+  "person": [],
+  "flagged": false,
+  "group": "G2"
+ },
+ {
+  "file": "G2_P06_after_IMG_1989.jpg",
+  "size": [
+   4032,
+   3024
+  ],
+  "skin_ratio": 0.00141,
+  "skin_area_px": 17200,
+  "skin_bbox_small": [
+   544,
+   373,
+   572,
+   431
+  ],
+  "touch_border": false,
+  "person": [],
+  "flagged": false,
+  "group": "G2"
+ },
+ {
+  "file": "G2_P06_before_IMG_1988.jpg",
+  "size": [
+   4032,
+   3024
+  ],
+  "skin_ratio": 0.0014,
+  "skin_area_px": 17024,
+  "skin_bbox_small": [
+   545,
+   373,
+   571,
+   431
+  ],
+  "touch_border": false,
+  "person": [],
+  "flagged": false,
+  "group": "G2"
+ },
+ {
+  "file": "G2_P04_before_IMG_1984.jpg",
+  "size": [
+   4032,
+   3024
+  ],
+  "skin_ratio": 0.00139,
+  "skin_area_px": 16928,
+  "skin_bbox_small": [
+   546,
+   373,
+   572,
+   431
+  ],
+  "touch_border": false,
+  "person": [],
+  "flagged": false,
+  "group": "G2"
+ },
+ {
+  "file": "G2_P05_before_IMG_1986.jpg",
+  "size": [
+   4032,
+   3024
+  ],
+  "skin_ratio": 0.00139,
+  "skin_area_px": 16928,
+  "skin_bbox_small": [
+   546,
+   373,
+   572,
+   431
+  ],
+  "touch_border": false,
+  "person": [],
+  "flagged": false,
+  "group": "G2"
+ },
+ {
+  "file": "G2_P04_after_IMG_1985.jpg",
+  "size": [
+   4032,
+   3024
+  ],
+  "skin_ratio": 0.00138,
+  "skin_area_px": 16816,
+  "skin_bbox_small": [
+   547,
+   373,
+   572,
+   431
+  ],
+  "touch_border": false,
+  "person": [],
+  "flagged": false,
+  "group": "G2"
+ },
+ {
+  "file": "G2_P08_after_IMG_1993.jpg",
+  "size": [
+   4032,
+   3024
+  ],
+  "skin_ratio": 0.00021,
+  "skin_area_px": 2592,
+  "skin_bbox_small": [
+   581,
+   559,
+   595,
+   569
+  ],
+  "touch_border": false,
+  "person": [],
+  "flagged": false,
+  "group": "G2"
+ },
+ {
+  "file": "G2_P07_before_IMG_1990.jpg",
+  "size": [
+   4032,
+   3024
+  ],
+  "skin_ratio": 0.00011,
+  "skin_area_px": 1296,
+  "skin_bbox_small": [
+   624,
+   636,
+   632,
+   644
+  ],
+  "touch_border": false,
+  "person": [],
+  "flagged": false,
+  "group": "G2"
+ },
+ {
+  "file": "G2_P07_after_IMG_1991.jpg",
+  "size": [
+   4032,
+   3024
+  ],
+  "skin_ratio": 0.0,
+  "skin_area_px": 0,
+  "skin_bbox_small": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "touch_border": true,
+  "person": [],
+  "flagged": false,
+  "group": "G2"
+ },
+ {
+  "file": "G2_P08_before_IMG_1992.jpg",
+  "size": [
+   4032,
+   3024
+  ],
+  "skin_ratio": 0.0,
+  "skin_area_px": 0,
+  "skin_bbox_small": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "touch_border": true,
+  "person": [],
+  "flagged": false,
+  "group": "G2"
+ },
+ {
+  "file": "G2_P09_after_IMG_1995.jpg",
+  "size": [
+   4032,
+   3024
+  ],
+  "skin_ratio": 0.0,
+  "skin_area_px": 0,
+  "skin_bbox_small": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "touch_border": true,
+  "person": [],
+  "flagged": false,
+  "group": "G2"
+ },
+ {
+  "file": "G2_P09_before_IMG_1994.jpg",
+  "size": [
+   4032,
+   3024
+  ],
+  "skin_ratio": 0.0,
+  "skin_area_px": 0,
+  "skin_bbox_small": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "touch_border": true,
+  "person": [],
+  "flagged": false,
+  "group": "G2"
+ },
+ {
+  "file": "G3_P10_before_IMG_2017.jpg",
+  "size": [
+   4032,
+   3024
+  ],
+  "skin_ratio": 0.00605,
+  "skin_area_px": 73712,
+  "skin_bbox_small": [
+   39,
+   495,
+   143,
+   567
+  ],
+  "touch_border": false,
+  "person": [],
+  "flagged": false,
+  "group": "G3"
+ },
+ {
+  "file": "G3_P09_before_IMG_2015.jpg",
+  "size": [
+   4032,
+   3024
+  ],
+  "skin_ratio": 0.00391,
+  "skin_area_px": 47632,
+  "skin_bbox_small": [
+   43,
+   493,
+   142,
+   575
+  ],
+  "touch_border": false,
+  "person": [],
+  "flagged": false,
+  "group": "G3"
+ },
+ {
+  "file": "G3_P01_after_IMG_1999.jpg",
+  "size": [
+   4032,
+   3024
+  ],
+  "skin_ratio": 0.00372,
+  "skin_area_px": 45328,
+  "skin_bbox_small": [
+   335,
+   252,
+   407,
+   312
+  ],
+  "touch_border": false,
+  "person": [],
+  "flagged": false,
+  "group": "G3"
+ },
+ {
+  "file": "G3_P01_before_IMG_1998.jpg",
+  "size": [
+   4032,
+   3024
+  ],
+  "skin_ratio": 0.00363,
+  "skin_area_px": 44320,
+  "skin_bbox_small": [
+   334,
+   252,
+   405,
+   312
+  ],
+  "touch_border": false,
+  "person": [],
+  "flagged": false,
+  "group": "G3"
+ },
+ {
+  "file": "G3_P02_before_IMG_2001.jpg",
+  "size": [
+   4032,
+   3024
+  ],
+  "skin_ratio": 0.00286,
+  "skin_area_px": 34864,
+  "skin_bbox_small": [
+   115,
+   494,
+   158,
+   589
+  ],
+  "touch_border": false,
+  "person": [],
+  "flagged": false,
+  "group": "G3"
+ },
+ {
+  "file": "G3_P07_before_IMG_2011.jpg",
+  "size": [
+   4032,
+   3024
+  ],
+  "skin_ratio": 0.00281,
+  "skin_area_px": 34240,
+  "skin_bbox_small": [
+   127,
+   493,
+   170,
+   588
+  ],
+  "touch_border": false,
+  "person": [],
+  "flagged": false,
+  "group": "G3"
+ },
+ {
+  "file": "G3_P06_before_IMG_2009.jpg",
+  "size": [
+   4032,
+   3024
+  ],
+  "skin_ratio": 0.00258,
+  "skin_area_px": 31472,
+  "skin_bbox_small": [
+   133,
+   493,
+   170,
+   589
+  ],
+  "touch_border": false,
+  "person": [],
+  "flagged": false,
+  "group": "G3"
+ },
+ {
+  "file": "G3_P02_after_IMG_2002.jpg",
+  "size": [
+   4032,
+   3024
+  ],
+  "skin_ratio": 0.00253,
+  "skin_area_px": 30816,
+  "skin_bbox_small": [
+   127,
+   493,
+   158,
+   589
+  ],
+  "touch_border": false,
+  "person": [],
+  "flagged": false,
+  "group": "G3"
+ },
+ {
+  "file": "G3_P03_before_IMG_2003.jpg",
+  "size": [
+   4032,
+   3024
+  ],
+  "skin_ratio": 0.00251,
+  "skin_area_px": 30543,
+  "skin_bbox_small": [
+   128,
+   493,
+   159,
+   588
+  ],
+  "touch_border": false,
+  "person": [],
+  "flagged": false,
+  "group": "G3"
+ },
+ {
+  "file": "G3_P10_after_IMG_2018.jpg",
+  "size": [
+   4032,
+   3024
+  ],
+  "skin_ratio": 0.00248,
+  "skin_area_px": 30240,
+  "skin_bbox_small": [
+   364,
+   308,
+   441,
+   343
+  ],
+  "touch_border": false,
+  "person": [],
+  "flagged": false,
+  "group": "G3"
+ },
+ {
+  "file": "G3_P05_after_IMG_2008.jpg",
+  "size": [
+   4032,
+   3024
+  ],
+  "skin_ratio": 0.00234,
+  "skin_area_px": 28528,
+  "skin_bbox_small": [
+   71,
+   502,
+   109,
+   596
+  ],
+  "touch_border": false,
+  "person": [],
+  "flagged": false,
+  "group": "G3"
+ },
+ {
+  "file": "G3_P04_before_IMG_2005.jpg",
+  "size": [
+   4032,
+   3024
+  ],
+  "skin_ratio": 0.00233,
+  "skin_area_px": 28448,
+  "skin_bbox_small": [
+   117,
+   493,
+   159,
+   568
+  ],
+  "touch_border": false,
+  "person": [],
+  "flagged": false,
+  "group": "G3"
+ },
+ {
+  "file": "G3_P07_after_IMG_2012.jpg",
+  "size": [
+   4032,
+   3024
+  ],
+  "skin_ratio": 0.00229,
+  "skin_area_px": 27936,
+  "skin_bbox_small": [
+   80,
+   498,
+   117,
+   592
+  ],
+  "touch_border": false,
+  "person": [],
+  "flagged": false,
+  "group": "G3"
+ },
+ {
+  "file": "G3_P03_after_IMG_2004.jpg",
+  "size": [
+   4032,
+   3024
+  ],
+  "skin_ratio": 0.00228,
+  "skin_area_px": 27808,
+  "skin_bbox_small": [
+   74,
+   503,
+   110,
+   595
+  ],
+  "touch_border": false,
+  "person": [],
+  "flagged": false,
+  "group": "G3"
+ },
+ {
+  "file": "G3_P08_after_IMG_2014.jpg",
+  "size": [
+   4032,
+   3024
+  ],
+  "skin_ratio": 0.00224,
+  "skin_area_px": 27344,
+  "skin_bbox_small": [
+   352,
+   459,
+   374,
+   548
+  ],
+  "touch_border": false,
+  "person": [],
+  "flagged": false,
+  "group": "G3"
+ },
+ {
+  "file": "G3_P04_after_IMG_2006.jpg",
+  "size": [
+   4032,
+   3024
+  ],
+  "skin_ratio": 0.00222,
+  "skin_area_px": 27040,
+  "skin_bbox_small": [
+   120,
+   493,
+   159,
+   568
+  ],
+  "touch_border": false,
+  "person": [],
+  "flagged": false,
+  "group": "G3"
+ },
+ {
+  "file": "G3_P08_before_IMG_2013.jpg",
+  "size": [
+   4032,
+   3024
+  ],
+  "skin_ratio": 0.00222,
+  "skin_area_px": 27088,
+  "skin_bbox_small": [
+   351,
+   459,
+   374,
+   548
+  ],
+  "touch_border": false,
+  "person": [],
+  "flagged": false,
+  "group": "G3"
+ },
+ {
+  "file": "G3_P06_after_IMG_2010.jpg",
+  "size": [
+   4032,
+   3024
+  ],
+  "skin_ratio": 0.00219,
+  "skin_area_px": 26656,
+  "skin_bbox_small": [
+   135,
+   493,
+   170,
+   568
+  ],
+  "touch_border": false,
+  "person": [],
+  "flagged": false,
+  "group": "G3"
+ },
+ {
+  "file": "G3_P05_before_IMG_2007.jpg",
+  "size": [
+   4032,
+   3024
+  ],
+  "skin_ratio": 0.00215,
+  "skin_area_px": 26240,
+  "skin_bbox_small": [
+   71,
+   501,
+   108,
+   595
+  ],
+  "touch_border": false,
+  "person": [],
+  "flagged": false,
+  "group": "G3"
+ },
+ {
+  "file": "G3_P09_after_IMG_2016.jpg",
+  "size": [
+   4032,
+   3024
+  ],
+  "skin_ratio": 0.00068,
+  "skin_area_px": 8256,
+  "skin_bbox_small": [
+   92,
+   473,
+   121,
+   494
+  ],
+  "touch_border": false,
+  "person": [],
+  "flagged": false,
+  "group": "G3"
+ },
+ {
+  "file": "G4_P09_before_IMG_2035.jpg",
+  "size": [
+   4032,
+   3024
+  ],
+  "skin_ratio": 0.00156,
+  "skin_area_px": 18975,
+  "skin_bbox_small": [
+   515,
+   303,
+   534,
+   373
+  ],
+  "touch_border": false,
+  "person": [],
+  "flagged": false,
+  "group": "G4"
+ },
+ {
+  "file": "G4_P03_after_IMG_2024.jpg",
+  "size": [
+   4032,
+   3024
+  ],
+  "skin_ratio": 0.00154,
+  "skin_area_px": 18800,
+  "skin_bbox_small": [
+   387,
+   282,
+   421,
+   323
+  ],
+  "touch_border": false,
+  "person": [],
+  "flagged": false,
+  "group": "G4"
+ },
+ {
+  "file": "G4_P06_after_IMG_2030.jpg",
+  "size": [
+   4032,
+   3024
+  ],
+  "skin_ratio": 0.00153,
+  "skin_area_px": 18640,
+  "skin_bbox_small": [
+   388,
+   282,
+   421,
+   323
+  ],
+  "touch_border": false,
+  "person": [],
+  "flagged": false,
+  "group": "G4"
+ },
+ {
+  "file": "G4_P02_after_IMG_2022.jpg",
+  "size": [
+   4032,
+   3024
+  ],
+  "skin_ratio": 0.00152,
+  "skin_area_px": 18512,
+  "skin_bbox_small": [
+   387,
+   282,
+   420,
+   323
+  ],
+  "touch_border": false,
+  "person": [],
+  "flagged": false,
+  "group": "G4"
+ },
+ {
+  "file": "G4_P02_before_IMG_2021.jpg",
+  "size": [
+   4032,
+   3024
+  ],
+  "skin_ratio": 0.00152,
+  "skin_area_px": 18480,
+  "skin_bbox_small": [
+   387,
+   282,
+   420,
+   323
+  ],
+  "touch_border": false,
+  "person": [],
+  "flagged": false,
+  "group": "G4"
+ },
+ {
+  "file": "G4_P03_before_IMG_2023.jpg",
+  "size": [
+   4032,
+   3024
+  ],
+  "skin_ratio": 0.00152,
+  "skin_area_px": 18512,
+  "skin_bbox_small": [
+   387,
+   282,
+   420,
+   323
+  ],
+  "touch_border": false,
+  "person": [],
+  "flagged": false,
+  "group": "G4"
+ },
+ {
+  "file": "G4_P04_before_IMG_2025.jpg",
+  "size": [
+   4032,
+   3024
+  ],
+  "skin_ratio": 0.00152,
+  "skin_area_px": 18576,
+  "skin_bbox_small": [
+   387,
+   282,
+   420,
+   323
+  ],
+  "touch_border": false,
+  "person": [],
+  "flagged": false,
+  "group": "G4"
+ },
+ {
+  "file": "G4_P10_before_IMG_2037.jpg",
+  "size": [
+   4032,
+   3024
+  ],
+  "skin_ratio": 0.00152,
+  "skin_area_px": 18544,
+  "skin_bbox_small": [
+   407,
+   286,
+   440,
+   328
+  ],
+  "touch_border": false,
+  "person": [],
+  "flagged": false,
+  "group": "G4"
+ },
+ {
+  "file": "G4_P04_after_IMG_2026.jpg",
+  "size": [
+   4032,
+   3024
+  ],
+  "skin_ratio": 0.00151,
+  "skin_area_px": 18464,
+  "skin_bbox_small": [
+   387,
+   282,
+   420,
+   323
+  ],
+  "touch_border": false,
+  "person": [],
+  "flagged": false,
+  "group": "G4"
+ },
+ {
+  "file": "G4_P05_after_IMG_2028.jpg",
+  "size": [
+   4032,
+   3024
+  ],
+  "skin_ratio": 0.00151,
+  "skin_area_px": 18432,
+  "skin_bbox_small": [
+   388,
+   282,
+   420,
+   323
+  ],
+  "touch_border": false,
+  "person": [],
+  "flagged": false,
+  "group": "G4"
+ },
+ {
+  "file": "G4_P07_after_IMG_2032.jpg",
+  "size": [
+   4032,
+   3024
+  ],
+  "skin_ratio": 0.00151,
+  "skin_area_px": 18352,
+  "skin_bbox_small": [
+   388,
+   282,
+   420,
+   323
+  ],
+  "touch_border": false,
+  "person": [],
+  "flagged": false,
+  "group": "G4"
+ },
+ {
+  "file": "G4_P08_before_IMG_2033.jpg",
+  "size": [
+   4032,
+   3024
+  ],
+  "skin_ratio": 0.00151,
+  "skin_area_px": 18448,
+  "skin_bbox_small": [
+   388,
+   282,
+   421,
+   323
+  ],
+  "touch_border": false,
+  "person": [],
+  "flagged": false,
+  "group": "G4"
+ },
+ {
+  "file": "G4_P01_before_IMG_2019.jpg",
+  "size": [
+   4032,
+   3024
+  ],
+  "skin_ratio": 0.0015,
+  "skin_area_px": 18336,
+  "skin_bbox_small": [
+   407,
+   286,
+   440,
+   327
+  ],
+  "touch_border": false,
+  "person": [],
+  "flagged": false,
+  "group": "G4"
+ },
+ {
+  "file": "G4_P07_before_IMG_2031.jpg",
+  "size": [
+   4032,
+   3024
+  ],
+  "skin_ratio": 0.0015,
+  "skin_area_px": 18304,
+  "skin_bbox_small": [
+   388,
+   282,
+   420,
+   323
+  ],
+  "touch_border": false,
+  "person": [],
+  "flagged": false,
+  "group": "G4"
+ },
+ {
+  "file": "G4_P08_after_IMG_2034.jpg",
+  "size": [
+   4032,
+   3024
+  ],
+  "skin_ratio": 0.00149,
+  "skin_area_px": 18224,
+  "skin_bbox_small": [
+   388,
+   282,
+   421,
+   322
+  ],
+  "touch_border": false,
+  "person": [],
+  "flagged": false,
+  "group": "G4"
+ },
+ {
+  "file": "G4_P10_after_IMG_2038.jpg",
+  "size": [
+   4032,
+   3024
+  ],
+  "skin_ratio": 0.00149,
+  "skin_area_px": 18144,
+  "skin_bbox_small": [
+   503,
+   292,
+   535,
+   334
+  ],
+  "touch_border": false,
+  "person": [],
+  "flagged": false,
+  "group": "G4"
+ },
+ {
+  "file": "G4_P05_before_IMG_2027.jpg",
+  "size": [
+   4032,
+   3024
+  ],
+  "skin_ratio": 0.00148,
+  "skin_area_px": 18096,
+  "skin_bbox_small": [
+   387,
+   283,
+   420,
+   323
+  ],
+  "touch_border": false,
+  "person": [],
+  "flagged": false,
+  "group": "G4"
+ },
+ {
+  "file": "G4_P06_before_IMG_2029.jpg",
+  "size": [
+   4032,
+   3024
+  ],
+  "skin_ratio": 0.00148,
+  "skin_area_px": 18016,
+  "skin_bbox_small": [
+   388,
+   282,
+   420,
+   323
+  ],
+  "touch_border": false,
+  "person": [],
+  "flagged": false,
+  "group": "G4"
+ },
+ {
+  "file": "G4_P01_after_IMG_2020.jpg",
+  "size": [
+   4032,
+   3024
+  ],
+  "skin_ratio": 0.00146,
+  "skin_area_px": 17856,
+  "skin_bbox_small": [
+   406,
+   287,
+   438,
+   327
+  ],
+  "touch_border": false,
+  "person": [],
+  "flagged": false,
+  "group": "G4"
+ },
+ {
+  "file": "G4_P09_after_IMG_2036.jpg",
+  "size": [
+   4032,
+   3024
+  ],
+  "skin_ratio": 0.00139,
+  "skin_area_px": 16992,
+  "skin_bbox_small": [
+   657,
+   277,
+   689,
+   316
+  ],
+  "touch_border": false,
+  "person": [],
+  "flagged": false,
+  "group": "G4"
+ },
+ {
+  "file": "G5_P05_after_IMG_2049.jpg",
+  "size": [
+   4032,
+   3024
+  ],
+  "skin_ratio": 0.00594,
+  "skin_area_px": 72464,
+  "skin_bbox_small": [
+   298,
+   531,
+   406,
+   605
+  ],
+  "touch_border": false,
+  "person": [],
+  "flagged": false,
+  "group": "G5"
+ },
+ {
+  "file": "G5_P05_before_IMG_2048.jpg",
+  "size": [
+   4032,
+   3024
+  ],
+  "skin_ratio": 0.00572,
+  "skin_area_px": 69744,
+  "skin_bbox_small": [
+   302,
+   545,
+   406,
+   601
+  ],
+  "touch_border": false,
+  "person": [],
+  "flagged": false,
+  "group": "G5"
+ },
+ {
+  "file": "G5_P02_before_IMG_2041.jpg",
+  "size": [
+   4032,
+   3024
+  ],
+  "skin_ratio": 0.00527,
+  "skin_area_px": 64256,
+  "skin_bbox_small": [
+   327,
+   548,
+   428,
+   603
+  ],
+  "touch_border": false,
+  "person": [],
+  "flagged": false,
+  "group": "G5"
+ },
+ {
+  "file": "G5_P01_after_IMG_2040.jpg",
+  "size": [
+   4032,
+   3024
+  ],
+  "skin_ratio": 0.00514,
+  "skin_area_px": 62656,
+  "skin_bbox_small": [
+   322,
+   551,
+   428,
+   602
+  ],
+  "touch_border": false,
+  "person": [],
+  "flagged": false,
+  "group": "G5"
+ },
+ {
+  "file": "G5_P01_before_IMG_2039.jpg",
+  "size": [
+   4032,
+   3024
+  ],
+  "skin_ratio": 0.00509,
+  "skin_area_px": 62048,
+  "skin_bbox_small": [
+   326,
+   550,
+   426,
+   603
+  ],
+  "touch_border": false,
+  "person": [],
+  "flagged": false,
+  "group": "G5"
+ },
+ {
+  "file": "G5_P02_after_IMG_2042.jpg",
+  "size": [
+   4032,
+   3024
+  ],
+  "skin_ratio": 0.00508,
+  "skin_area_px": 61968,
+  "skin_bbox_small": [
+   326,
+   549,
+   429,
+   602
+  ],
+  "touch_border": false,
+  "person": [],
+  "flagged": false,
+  "group": "G5"
+ },
+ {
+  "file": "G5_P04_after_IMG_2046.jpg",
+  "size": [
+   4032,
+   3024
+  ],
+  "skin_ratio": 0.00503,
+  "skin_area_px": 61312,
+  "skin_bbox_small": [
+   327,
+   547,
+   427,
+   599
+  ],
+  "touch_border": false,
+  "person": [],
+  "flagged": false,
+  "group": "G5"
+ },
+ {
+  "file": "G5_P03_before_IMG_2043.jpg",
+  "size": [
+   4032,
+   3024
+  ],
+  "skin_ratio": 0.00501,
+  "skin_area_px": 61056,
+  "skin_bbox_small": [
+   326,
+   547,
+   428,
+   602
+  ],
+  "touch_border": false,
+  "person": [],
+  "flagged": false,
+  "group": "G5"
+ },
+ {
+  "file": "G5_P04_before_IMG_2045.jpg",
+  "size": [
+   4032,
+   3024
+  ],
+  "skin_ratio": 0.00481,
+  "skin_area_px": 58703,
+  "skin_bbox_small": [
+   322,
+   546,
+   428,
+   602
+  ],
+  "touch_border": false,
+  "person": [],
+  "flagged": false,
+  "group": "G5"
+ },
+ {
+  "file": "G5_P03_after_IMG_2044.jpg",
+  "size": [
+   4032,
+   3024
+  ],
+  "skin_ratio": 0.0048,
+  "skin_area_px": 58560,
+  "skin_bbox_small": [
+   326,
+   546,
+   427,
+   602
+  ],
+  "touch_border": false,
+  "person": [],
+  "flagged": false,
+  "group": "G5"
+ },
+ {
+  "file": "G5_P07_before_IMG_2052.jpg",
+  "size": [
+   4032,
+   3024
+  ],
+  "skin_ratio": 0.00353,
+  "skin_area_px": 42992,
+  "skin_bbox_small": [
+   329,
+   600,
+   406,
+   652
+  ],
+  "touch_border": false,
+  "person": [],
+  "flagged": false,
+  "group": "G5"
+ },
+ {
+  "file": "G5_P07_after_IMG_2053.jpg",
+  "size": [
+   4032,
+   3024
+  ],
+  "skin_ratio": 0.00345,
+  "skin_area_px": 42112,
+  "skin_bbox_small": [
+   328,
+   601,
+   405,
+   655
+  ],
+  "touch_border": false,
+  "person": [],
+  "flagged": false,
+  "group": "G5"
+ },
+ {
+  "file": "G5_P06_before_IMG_2050.jpg",
+  "size": [
+   4032,
+   3024
+  ],
+  "skin_ratio": 0.00342,
+  "skin_area_px": 41664,
+  "skin_bbox_small": [
+   431,
+   521,
+   528,
+   564
+  ],
+  "touch_border": false,
+  "person": [],
+  "flagged": false,
+  "group": "G5"
+ },
+ {
+  "file": "G5_P06_after_IMG_2051.jpg",
+  "size": [
+   4032,
+   3024
+  ],
+  "skin_ratio": 0.00255,
+  "skin_area_px": 31088,
+  "skin_bbox_small": [
+   288,
+   539,
+   349,
+   603
+  ],
+  "touch_border": false,
+  "person": [],
+  "flagged": false,
+  "group": "G5"
+ },
+ {
+  "file": "G5_P08_before_IMG_2054.jpg",
+  "size": [
+   4032,
+   3024
+  ],
+  "skin_ratio": 0.00139,
+  "skin_area_px": 16896,
+  "skin_bbox_small": [
+   256,
+   376,
+   276,
+   434
+  ],
+  "touch_border": false,
+  "person": [],
+  "flagged": false,
+  "group": "G5"
+ },
+ {
+  "file": "G5_P09_after_IMG_2057.jpg",
+  "size": [
+   4032,
+   3024
+  ],
+  "skin_ratio": 0.00137,
+  "skin_area_px": 16704,
+  "skin_bbox_small": [
+   259,
+   375,
+   279,
+   433
+  ],
+  "touch_border": false,
+  "person": [],
+  "flagged": false,
+  "group": "G5"
+ },
+ {
+  "file": "G5_P10_after_IMG_2059.jpg",
+  "size": [
+   4032,
+   3024
+  ],
+  "skin_ratio": 0.00137,
+  "skin_area_px": 16752,
+  "skin_bbox_small": [
+   259,
+   375,
+   279,
+   433
+  ],
+  "touch_border": false,
+  "person": [],
+  "flagged": false,
+  "group": "G5"
+ },
+ {
+  "file": "G5_P08_after_IMG_2055.jpg",
+  "size": [
+   4032,
+   3024
+  ],
+  "skin_ratio": 0.00136,
+  "skin_area_px": 16576,
+  "skin_bbox_small": [
+   256,
+   376,
+   276,
+   434
+  ],
+  "touch_border": false,
+  "person": [],
+  "flagged": false,
+  "group": "G5"
+ },
+ {
+  "file": "G5_P09_before_IMG_2056.jpg",
+  "size": [
+   4032,
+   3024
+  ],
+  "skin_ratio": 0.00134,
+  "skin_area_px": 16384,
+  "skin_bbox_small": [
+   256,
+   376,
+   276,
+   434
+  ],
+  "touch_border": false,
+  "person": [],
+  "flagged": false,
+  "group": "G5"
+ },
+ {
+  "file": "G5_P10_before_IMG_2058.jpg",
+  "size": [
+   4032,
+   3024
+  ],
+  "skin_ratio": 0.00134,
+  "skin_area_px": 16288,
+  "skin_bbox_small": [
+   259,
+   375,
+   279,
+   433
+  ],
+  "touch_border": false,
+  "person": [],
+  "flagged": false,
+  "group": "G5"
+ },
+ {
+  "file": "G6_P05_after_213308.jpg",
+  "size": [
+   4624,
+   3472
+  ],
+  "skin_ratio": 0.44297,
+  "skin_area_px": 7111648,
+  "skin_bbox_small": [
+   0,
+   0,
+   1155,
+   867
+  ],
+  "touch_border": true,
+  "person": [],
+  "flagged": true,
+  "group": "G6"
+ },
+ {
+  "file": "G6_P02_before_212943.jpg",
+  "size": [
+   4624,
+   3472
+  ],
+  "skin_ratio": 0.31575,
+  "skin_area_px": 5069200,
+  "skin_bbox_small": [
+   0,
+   0,
+   1155,
+   867
+  ],
+  "touch_border": true,
+  "person": [],
+  "flagged": true,
+  "group": "G6"
+ },
+ {
+  "file": "G6_P06_before_213334.jpg",
+  "size": [
+   4624,
+   3472
+  ],
+  "skin_ratio": 0.24927,
+  "skin_area_px": 4001871,
+  "skin_bbox_small": [
+   0,
+   0,
+   1029,
+   867
+  ],
+  "touch_border": true,
+  "person": [],
+  "flagged": true,
+  "group": "G6"
+ },
+ {
+  "file": "G6_P03_after_213157.jpg",
+  "size": [
+   4624,
+   3472
+  ],
+  "skin_ratio": 0.18894,
+  "skin_area_px": 3033280,
+  "skin_bbox_small": [
+   0,
+   0,
+   1039,
+   696
+  ],
+  "touch_border": true,
+  "person": [],
+  "flagged": true,
+  "group": "G6"
+ },
+ {
+  "file": "G6_P05_before_213257.jpg",
+  "size": [
+   4624,
+   3472
+  ],
+  "skin_ratio": 0.18395,
+  "skin_area_px": 2953151,
+  "skin_bbox_small": [
+   0,
+   0,
+   1155,
+   426
+  ],
+  "touch_border": true,
+  "person": [],
+  "flagged": true,
+  "group": "G6"
+ },
+ {
+  "file": "G6_P04_after_213223.jpg",
+  "size": [
+   4624,
+   3472
+  ],
+  "skin_ratio": 0.16308,
+  "skin_area_px": 2618112,
+  "skin_bbox_small": [
+   0,
+   0,
+   1076,
+   455
+  ],
+  "touch_border": true,
+  "person": [],
+  "flagged": true,
+  "group": "G6"
+ },
+ {
+  "file": "G6_P10_before_213633.jpg",
+  "size": [
+   4624,
+   3472
+  ],
+  "skin_ratio": 0.15184,
+  "skin_area_px": 2437776,
+  "skin_bbox_small": [
+   0,
+   166,
+   809,
+   867
+  ],
+  "touch_border": true,
+  "person": [],
+  "flagged": true,
+  "group": "G6"
+ },
+ {
+  "file": "G6_P02_after_212958.jpg",
+  "size": [
+   4624,
+   3472
+  ],
+  "skin_ratio": 0.14466,
+  "skin_area_px": 2322464,
+  "skin_bbox_small": [
+   0,
+   0,
+   471,
+   867
+  ],
+  "touch_border": true,
+  "person": [],
+  "flagged": true,
+  "group": "G6"
+ },
+ {
+  "file": "G6_P03_before_213151.jpg",
+  "size": [
+   4624,
+   3472
+  ],
+  "skin_ratio": 0.13204,
+  "skin_area_px": 2119792,
+  "skin_bbox_small": [
+   0,
+   262,
+   1014,
+   867
+  ],
+  "touch_border": true,
+  "person": [],
+  "flagged": true,
+  "group": "G6"
+ },
+ {
+  "file": "G6_P10_after_213635.jpg",
+  "size": [
+   4624,
+   3472
+  ],
+  "skin_ratio": 0.12681,
+  "skin_area_px": 2035952,
+  "skin_bbox_small": [
+   0,
+   168,
+   518,
+   867
+  ],
+  "touch_border": true,
+  "person": [],
+  "flagged": true,
+  "group": "G6"
+ },
+ {
+  "file": "G6_P01_after_212900.jpg",
+  "size": [
+   4624,
+   3472
+  ],
+  "skin_ratio": 0.12215,
+  "skin_area_px": 1961072,
+  "skin_bbox_small": [
+   0,
+   258,
+   476,
+   867
+  ],
+  "touch_border": true,
+  "person": [],
+  "flagged": true,
+  "group": "G6"
+ },
+ {
+  "file": "G6_P08_before_213446.jpg",
+  "size": [
+   4624,
+   3472
+  ],
+  "skin_ratio": 0.11378,
+  "skin_area_px": 1826720,
+  "skin_bbox_small": [
+   0,
+   297,
+   1000,
+   867
+  ],
+  "touch_border": true,
+  "person": [],
+  "flagged": true,
+  "group": "G6"
+ },
+ {
+  "file": "G6_P09_after_213617.jpg",
+  "size": [
+   4624,
+   3472
+  ],
+  "skin_ratio": 0.11361,
+  "skin_area_px": 1823904,
+  "skin_bbox_small": [
+   0,
+   326,
+   494,
+   867
+  ],
+  "touch_border": true,
+  "person": [],
+  "flagged": true,
+  "group": "G6"
+ },
+ {
+  "file": "G6_P06_after_213341.jpg",
+  "size": [
+   4624,
+   3472
+  ],
+  "skin_ratio": 0.09934,
+  "skin_area_px": 1594864,
+  "skin_bbox_small": [
+   474,
+   0,
+   1007,
+   867
+  ],
+  "touch_border": true,
+  "person": [
+   [
+    0.386,
+    [
+     1057.3,
+     384.0,
+     1243.3,
+     530.7
+    ]
+   ],
+   [
+    0.265,
+    [
+     1159.9,
+     386.8,
+     1272.7,
+     522.2
+    ]
+   ]
+  ],
+  "flagged": true,
+  "group": "G6"
+ },
+ {
+  "file": "G6_P09_before_213605.jpg",
+  "size": [
+   4624,
+   3472
+  ],
+  "skin_ratio": 0.09925,
+  "skin_area_px": 1593424,
+  "skin_bbox_small": [
+   0,
+   330,
+   463,
+   867
+  ],
+  "touch_border": true,
+  "person": [],
+  "flagged": true,
+  "group": "G6"
+ },
+ {
+  "file": "G6_P01_before_212833.jpg",
+  "size": [
+   4624,
+   3472
+  ],
+  "skin_ratio": 0.09298,
+  "skin_area_px": 1492672,
+  "skin_bbox_small": [
+   0,
+   0,
+   823,
+   272
+  ],
+  "touch_border": true,
+  "person": [],
+  "flagged": true,
+  "group": "G6"
+ },
+ {
+  "file": "G6_P04_before_213211.jpg",
+  "size": [
+   4624,
+   3472
+  ],
+  "skin_ratio": 0.08874,
+  "skin_area_px": 1424608,
+  "skin_bbox_small": [
+   0,
+   297,
+   460,
+   867
+  ],
+  "touch_border": true,
+  "person": [],
+  "flagged": true,
+  "group": "G6"
+ },
+ {
+  "file": "G6_P07_after_213419.jpg",
+  "size": [
+   4624,
+   3472
+  ],
+  "skin_ratio": 0.08273,
+  "skin_area_px": 1328224,
+  "skin_bbox_small": [
+   0,
+   291,
+   779,
+   867
+  ],
+  "touch_border": true,
+  "person": [
+   [
+    0.462,
+    [
+     1188.7,
+     279.0,
+     1444.9,
+     439.8
+    ]
+   ]
+  ],
+  "flagged": true,
+  "group": "G6"
+ },
+ {
+  "file": "G6_P08_after_213521.jpg",
+  "size": [
+   4624,
+   3472
+  ],
+  "skin_ratio": 0.07476,
+  "skin_area_px": 1200160,
+  "skin_bbox_small": [
+   0,
+   0,
+   481,
+   503
+  ],
+  "touch_border": true,
+  "person": [
+   [
+    0.402,
+    [
+     1106.6,
+     371.6,
+     1340.8,
+     506.3
+    ]
+   ]
+  ],
+  "flagged": true,
+  "group": "G6"
+ },
+ {
+  "file": "G6_P07_before_213412.jpg",
+  "size": [
+   4624,
+   3472
+  ],
+  "skin_ratio": 0.05377,
+  "skin_area_px": 863264,
+  "skin_bbox_small": [
+   0,
+   524,
+   536,
+   867
+  ],
+  "touch_border": true,
+  "person": [],
+  "flagged": true,
+  "group": "G6"
+ },
+ {
+  "file": "G7_P08_after_220858.jpg",
+  "size": [
+   4623,
+   3472
+  ],
+  "skin_ratio": 0.38821,
+  "skin_area_px": 6231227,
+  "skin_bbox_small": [
+   0,
+   0,
+   1154,
+   867
+  ],
+  "touch_border": true,
+  "person": [],
+  "flagged": true,
+  "group": "G7"
+ },
+ {
+  "file": "G7_P05_before_220659.jpg",
+  "size": [
+   4624,
+   3472
+  ],
+  "skin_ratio": 0.38335,
+  "skin_area_px": 6154432,
+  "skin_bbox_small": [
+   0,
+   0,
+   1025,
+   867
+  ],
+  "touch_border": true,
+  "person": [],
+  "flagged": true,
+  "group": "G7"
+ },
+ {
+  "file": "G7_P07_before_220805.jpg",
+  "size": [
+   4624,
+   3472
+  ],
+  "skin_ratio": 0.33287,
+  "skin_area_px": 5344112,
+  "skin_bbox_small": [
+   0,
+   0,
+   1146,
+   867
+  ],
+  "touch_border": true,
+  "person": [],
+  "flagged": true,
+  "group": "G7"
+ },
+ {
+  "file": "G7_P07_after_220811.jpg",
+  "size": [
+   4624,
+   3472
+  ],
+  "skin_ratio": 0.31039,
+  "skin_area_px": 4983088,
+  "skin_bbox_small": [
+   0,
+   0,
+   991,
+   867
+  ],
+  "touch_border": true,
+  "person": [],
+  "flagged": true,
+  "group": "G7"
+ },
+ {
+  "file": "G7_P09_before_221026.jpg",
+  "size": [
+   4624,
+   3472
+  ],
+  "skin_ratio": 0.2507,
+  "skin_area_px": 4024928,
+  "skin_bbox_small": [
+   0,
+   0,
+   975,
+   867
+  ],
+  "touch_border": true,
+  "person": [],
+  "flagged": true,
+  "group": "G7"
+ },
+ {
+  "file": "G7_P06_after_220742.jpg",
+  "size": [
+   4624,
+   3472
+  ],
+  "skin_ratio": 0.2418,
+  "skin_area_px": 3881952,
+  "skin_bbox_small": [
+   0,
+   0,
+   581,
+   867
+  ],
+  "touch_border": true,
+  "person": [],
+  "flagged": true,
+  "group": "G7"
+ },
+ {
+  "file": "G7_P04_after_220625.jpg",
+  "size": [
+   4624,
+   3472
+  ],
+  "skin_ratio": 0.22528,
+  "skin_area_px": 3616688,
+  "skin_bbox_small": [
+   0,
+   0,
+   972,
+   867
+  ],
+  "touch_border": true,
+  "person": [],
+  "flagged": true,
+  "group": "G7"
+ },
+ {
+  "file": "G7_P06_before_220735.jpg",
+  "size": [
+   4624,
+   3472
+  ],
+  "skin_ratio": 0.22267,
+  "skin_area_px": 3574848,
+  "skin_bbox_small": [
+   0,
+   0,
+   546,
+   867
+  ],
+  "touch_border": true,
+  "person": [],
+  "flagged": true,
+  "group": "G7"
+ },
+ {
+  "file": "G7_P08_before_220848.jpg",
+  "size": [
+   4623,
+   3472
+  ],
+  "skin_ratio": 0.18583,
+  "skin_area_px": 2982687,
+  "skin_bbox_small": [
+   0,
+   0,
+   948,
+   738
+  ],
+  "touch_border": true,
+  "person": [],
+  "flagged": true,
+  "group": "G7"
+ },
+ {
+  "file": "G7_P05_after_220711.jpg",
+  "size": [
+   4624,
+   3472
+  ],
+  "skin_ratio": 0.1826,
+  "skin_area_px": 2931599,
+  "skin_bbox_small": [
+   0,
+   0,
+   487,
+   867
+  ],
+  "touch_border": true,
+  "person": [],
+  "flagged": true,
+  "group": "G7"
+ },
+ {
+  "file": "G7_P02_after_220501.jpg",
+  "size": [
+   4624,
+   3472
+  ],
+  "skin_ratio": 0.15874,
+  "skin_area_px": 2548496,
+  "skin_bbox_small": [
+   0,
+   0,
+   425,
+   867
+  ],
+  "touch_border": true,
+  "person": [],
+  "flagged": true,
+  "group": "G7"
+ },
+ {
+  "file": "G7_P02_before_220451.jpg",
+  "size": [
+   4624,
+   3472
+  ],
+  "skin_ratio": 0.15134,
+  "skin_area_px": 2429744,
+  "skin_bbox_small": [
+   0,
+   0,
+   426,
+   859
+  ],
+  "touch_border": true,
+  "person": [],
+  "flagged": true,
+  "group": "G7"
+ },
+ {
+  "file": "G7_P01_after_220429.jpg",
+  "size": [
+   4624,
+   3472
+  ],
+  "skin_ratio": 0.13177,
+  "skin_area_px": 2115504,
+  "skin_bbox_small": [
+   0,
+   0,
+   437,
+   816
+  ],
+  "touch_border": true,
+  "person": [],
+  "flagged": true,
+  "group": "G7"
+ },
+ {
+  "file": "G7_P03_before_220551.jpg",
+  "size": [
+   4624,
+   3472
+  ],
+  "skin_ratio": 0.1267,
+  "skin_area_px": 2034095,
+  "skin_bbox_small": [
+   0,
+   0,
+   445,
+   867
+  ],
+  "touch_border": true,
+  "person": [],
+  "flagged": true,
+  "group": "G7"
+ },
+ {
+  "file": "G7_P09_after_221039.jpg",
+  "size": [
+   4624,
+   3472
+  ],
+  "skin_ratio": 0.12334,
+  "skin_area_px": 1980159,
+  "skin_bbox_small": [
+   0,
+   0,
+   550,
+   512
+  ],
+  "touch_border": true,
+  "person": [],
+  "flagged": true,
+  "group": "G7"
+ },
+ {
+  "file": "G7_P10_before_221050.jpg",
+  "size": [
+   4624,
+   3472
+  ],
+  "skin_ratio": 0.12222,
+  "skin_area_px": 1962256,
+  "skin_bbox_small": [
+   0,
+   313,
+   1025,
+   867
+  ],
+  "touch_border": true,
+  "person": [],
+  "flagged": true,
+  "group": "G7"
+ },
+ {
+  "file": "G7_P03_after_220559.jpg",
+  "size": [
+   4624,
+   3472
+  ],
+  "skin_ratio": 0.11888,
+  "skin_area_px": 1908560,
+  "skin_bbox_small": [
+   0,
+   0,
+   390,
+   867
+  ],
+  "touch_border": true,
+  "person": [],
+  "flagged": true,
+  "group": "G7"
+ },
+ {
+  "file": "G7_P10_after_221051.jpg",
+  "size": [
+   4624,
+   3472
+  ],
+  "skin_ratio": 0.11665,
+  "skin_area_px": 1872832,
+  "skin_bbox_small": [
+   0,
+   316,
+   975,
+   867
+  ],
+  "touch_border": true,
+  "person": [],
+  "flagged": true,
+  "group": "G7"
+ },
+ {
+  "file": "G7_P04_before_220617.jpg",
+  "size": [
+   4624,
+   3472
+  ],
+  "skin_ratio": 0.10858,
+  "skin_area_px": 1743248,
+  "skin_bbox_small": [
+   0,
+   0,
+   974,
+   503
+  ],
+  "touch_border": true,
+  "person": [],
+  "flagged": true,
+  "group": "G7"
+ },
+ {
+  "file": "G7_P01_before_220421.jpg",
+  "size": [
+   4624,
+   3472
+  ],
+  "skin_ratio": 0.10857,
+  "skin_area_px": 1743040,
+  "skin_bbox_small": [
+   0,
+   0,
+   397,
+   848
+  ],
+  "touch_border": true,
+  "person": [],
+  "flagged": true,
+  "group": "G7"
+ },
+ {
+  "file": "G8_P08_before_221820.jpg",
+  "size": [
+   4624,
+   3472
+  ],
+  "skin_ratio": 0.30712,
+  "skin_area_px": 4930688,
+  "skin_bbox_small": [
+   0,
+   0,
+   1047,
+   867
+  ],
+  "touch_border": true,
+  "person": [],
+  "flagged": true,
+  "group": "G8"
+ },
+ {
+  "file": "G8_P01_after_221217.jpg",
+  "size": [
+   4624,
+   3472
+  ],
+  "skin_ratio": 0.29822,
+  "skin_area_px": 4787856,
+  "skin_bbox_small": [
+   0,
+   0,
+   1127,
+   867
+  ],
+  "touch_border": true,
+  "person": [],
+  "flagged": true,
+  "group": "G8"
+ },
+ {
+  "file": "G8_P03_before_221445.jpg",
+  "size": [
+   4624,
+   3472
+  ],
+  "skin_ratio": 0.25465,
+  "skin_area_px": 4088336,
+  "skin_bbox_small": [
+   0,
+   0,
+   985,
+   867
+  ],
+  "touch_border": true,
+  "person": [],
+  "flagged": true,
+  "group": "G8"
+ },
+ {
+  "file": "G8_P02_after_221257.jpg",
+  "size": [
+   4624,
+   3472
+  ],
+  "skin_ratio": 0.25406,
+  "skin_area_px": 4078800,
+  "skin_bbox_small": [
+   0,
+   0,
+   961,
+   867
+  ],
+  "touch_border": true,
+  "person": [],
+  "flagged": true,
+  "group": "G8"
+ },
+ {
+  "file": "G8_P01_before_221210.jpg",
+  "size": [
+   4624,
+   3472
+  ],
+  "skin_ratio": 0.24552,
+  "skin_area_px": 3941776,
+  "skin_bbox_small": [
+   0,
+   0,
+   1051,
+   867
+  ],
+  "touch_border": true,
+  "person": [],
+  "flagged": true,
+  "group": "G8"
+ },
+ {
+  "file": "G8_P08_after_221833.jpg",
+  "size": [
+   4624,
+   3472
+  ],
+  "skin_ratio": 0.22388,
+  "skin_area_px": 3594335,
+  "skin_bbox_small": [
+   0,
+   0,
+   1019,
+   867
+  ],
+  "touch_border": true,
+  "person": [],
+  "flagged": true,
+  "group": "G8"
+ },
+ {
+  "file": "G8_P05_before_221541.jpg",
+  "size": [
+   4624,
+   3472
+  ],
+  "skin_ratio": 0.20069,
+  "skin_area_px": 3221920,
+  "skin_bbox_small": [
+   0,
+   0,
+   913,
+   867
+  ],
+  "touch_border": true,
+  "person": [],
+  "flagged": true,
+  "group": "G8"
+ },
+ {
+  "file": "G8_P03_after_221449.jpg",
+  "size": [
+   4624,
+   3472
+  ],
+  "skin_ratio": 0.19844,
+  "skin_area_px": 3185936,
+  "skin_bbox_small": [
+   0,
+   0,
+   1008,
+   867
+  ],
+  "touch_border": true,
+  "person": [],
+  "flagged": true,
+  "group": "G8"
+ },
+ {
+  "file": "G8_P05_after_221548.jpg",
+  "size": [
+   4624,
+   3472
+  ],
+  "skin_ratio": 0.18595,
+  "skin_area_px": 2985344,
+  "skin_bbox_small": [
+   0,
+   0,
+   974,
+   867
+  ],
+  "touch_border": true,
+  "person": [],
+  "flagged": true,
+  "group": "G8"
+ },
+ {
+  "file": "G8_P02_before_221248.jpg",
+  "size": [
+   4624,
+   3472
+  ],
+  "skin_ratio": 0.18294,
+  "skin_area_px": 2936943,
+  "skin_bbox_small": [
+   0,
+   0,
+   986,
+   867
+  ],
+  "touch_border": true,
+  "person": [],
+  "flagged": true,
+  "group": "G8"
+ },
+ {
+  "file": "G8_P04_after_221509.jpg",
+  "size": [
+   4624,
+   3472
+  ],
+  "skin_ratio": 0.17552,
+  "skin_area_px": 2817872,
+  "skin_bbox_small": [
+   0,
+   0,
+   542,
+   867
+  ],
+  "touch_border": true,
+  "person": [],
+  "flagged": true,
+  "group": "G8"
+ },
+ {
+  "file": "G8_P04_before_221503.jpg",
+  "size": [
+   4624,
+   3472
+  ],
+  "skin_ratio": 0.15151,
+  "skin_area_px": 2432448,
+  "skin_bbox_small": [
+   0,
+   0,
+   493,
+   867
+  ],
+  "touch_border": true,
+  "person": [],
+  "flagged": true,
+  "group": "G8"
+ },
+ {
+  "file": "G8_P09_before_221906.jpg",
+  "size": [
+   4624,
+   3472
+  ],
+  "skin_ratio": 0.14739,
+  "skin_area_px": 2366319,
+  "skin_bbox_small": [
+   0,
+   0,
+   418,
+   867
+  ],
+  "touch_border": true,
+  "person": [],
+  "flagged": true,
+  "group": "G8"
+ },
+ {
+  "file": "G8_P07_before_221645.jpg",
+  "size": [
+   4624,
+   3472
+  ],
+  "skin_ratio": 0.14602,
+  "skin_area_px": 2344352,
+  "skin_bbox_small": [
+   303,
+   0,
+   990,
+   867
+  ],
+  "touch_border": true,
+  "person": [],
+  "flagged": true,
+  "group": "G8"
+ },
+ {
+  "file": "G8_P06_after_221630.jpg",
+  "size": [
+   4624,
+   3472
+  ],
+  "skin_ratio": 0.13526,
+  "skin_area_px": 2171536,
+  "skin_bbox_small": [
+   0,
+   0,
+   511,
+   867
+  ],
+  "touch_border": true,
+  "person": [],
+  "flagged": true,
+  "group": "G8"
+ },
+ {
+  "file": "G8_P06_before_221626.jpg",
+  "size": [
+   4624,
+   3472
+  ],
+  "skin_ratio": 0.12902,
+  "skin_area_px": 2071327,
+  "skin_bbox_small": [
+   290,
+   187,
+   1007,
+   867
+  ],
+  "touch_border": true,
+  "person": [],
+  "flagged": true,
+  "group": "G8"
+ },
+ {
+  "file": "G8_P09_after_221916.jpg",
+  "size": [
+   4624,
+   3472
+  ],
+  "skin_ratio": 0.11579,
+  "skin_area_px": 1858944,
+  "skin_bbox_small": [
+   0,
+   0,
+   449,
+   717
+  ],
+  "touch_border": true,
+  "person": [],
+  "flagged": true,
+  "group": "G8"
+ },
+ {
+  "file": "G8_P10_before_221933.jpg",
+  "size": [
+   4624,
+   3472
+  ],
+  "skin_ratio": 0.11542,
+  "skin_area_px": 1852944,
+  "skin_bbox_small": [
+   0,
+   0,
+   481,
+   764
+  ],
+  "touch_border": true,
+  "person": [],
+  "flagged": true,
+  "group": "G8"
+ },
+ {
+  "file": "G8_P07_after_221651.jpg",
+  "size": [
+   4624,
+   3472
+  ],
+  "skin_ratio": 0.10982,
+  "skin_area_px": 1763088,
+  "skin_bbox_small": [
+   317,
+   204,
+   1000,
+   867
+  ],
+  "touch_border": true,
+  "person": [],
+  "flagged": true,
+  "group": "G8"
+ },
+ {
+  "file": "G8_P10_after_221934.jpg",
+  "size": [
+   4624,
+   3472
+  ],
+  "skin_ratio": 0.06427,
+  "skin_area_px": 1031856,
+  "skin_bbox_small": [
+   0,
+   279,
+   409,
+   773
+  ],
+  "touch_border": true,
+  "person": [],
+  "flagged": true,
+  "group": "G8"
+ },
+ {
+  "file": "G9_P05_before_222507.jpg",
+  "size": [
+   4624,
+   3472
+  ],
+  "skin_ratio": 0.40394,
+  "skin_area_px": 6485008,
+  "skin_bbox_small": [
+   0,
+   0,
+   1110,
+   867
+  ],
+  "touch_border": true,
+  "person": [],
+  "flagged": true,
+  "group": "G9"
+ },
+ {
+  "file": "G9_P08_after_222753.jpg",
+  "size": [
+   4624,
+   3472
+  ],
+  "skin_ratio": 0.3847,
+  "skin_area_px": 6176223,
+  "skin_bbox_small": [
+   0,
+   0,
+   1153,
+   867
+  ],
+  "touch_border": true,
+  "person": [],
+  "flagged": true,
+  "group": "G9"
+ },
+ {
+  "file": "G9_P09_before_222853.jpg",
+  "size": [
+   4624,
+   3472
+  ],
+  "skin_ratio": 0.2616,
+  "skin_area_px": 4199871,
+  "skin_bbox_small": [
+   0,
+   0,
+   1062,
+   867
+  ],
+  "touch_border": true,
+  "person": [],
+  "flagged": true,
+  "group": "G9"
+ },
+ {
+  "file": "G9_P10_before_222940.jpg",
+  "size": [
+   4624,
+   3472
+  ],
+  "skin_ratio": 0.25546,
+  "skin_area_px": 4101312,
+  "skin_bbox_small": [
+   0,
+   0,
+   1139,
+   867
+  ],
+  "touch_border": true,
+  "person": [],
+  "flagged": true,
+  "group": "G9"
+ },
+ {
+  "file": "G9_P10_after_222942.jpg",
+  "size": [
+   4624,
+   3472
+  ],
+  "skin_ratio": 0.23395,
+  "skin_area_px": 3756032,
+  "skin_bbox_small": [
+   0,
+   0,
+   1054,
+   867
+  ],
+  "touch_border": true,
+  "person": [],
+  "flagged": true,
+  "group": "G9"
+ },
+ {
+  "file": "G9_P05_after_222520.jpg",
+  "size": [
+   4624,
+   3472
+  ],
+  "skin_ratio": 0.21057,
+  "skin_area_px": 3380640,
+  "skin_bbox_small": [
+   0,
+   0,
+   1115,
+   867
+  ],
+  "touch_border": true,
+  "person": [],
+  "flagged": true,
+  "group": "G9"
+ },
+ {
+  "file": "G9_P02_before_222103.jpg",
+  "size": [
+   4624,
+   3472
+  ],
+  "skin_ratio": 0.20558,
+  "skin_area_px": 3300432,
+  "skin_bbox_small": [
+   0,
+   0,
+   910,
+   867
+  ],
+  "touch_border": true,
+  "person": [],
+  "flagged": true,
+  "group": "G9"
+ },
+ {
+  "file": "G9_P06_before_222609.jpg",
+  "size": [
+   4624,
+   3472
+  ],
+  "skin_ratio": 0.19119,
+  "skin_area_px": 3069504,
+  "skin_bbox_small": [
+   0,
+   0,
+   1027,
+   867
+  ],
+  "touch_border": true,
+  "person": [],
+  "flagged": true,
+  "group": "G9"
+ },
+ {
+  "file": "G9_P06_after_222625.jpg",
+  "size": [
+   4624,
+   3472
+  ],
+  "skin_ratio": 0.19086,
+  "skin_area_px": 3064176,
+  "skin_bbox_small": [
+   0,
+   0,
+   1062,
+   867
+  ],
+  "touch_border": true,
+  "person": [],
+  "flagged": true,
+  "group": "G9"
+ },
+ {
+  "file": "G9_P03_after_222126.jpg",
+  "size": [
+   4624,
+   3472
+  ],
+  "skin_ratio": 0.18761,
+  "skin_area_px": 3011936,
+  "skin_bbox_small": [
+   0,
+   0,
+   817,
+   867
+  ],
+  "touch_border": true,
+  "person": [],
+  "flagged": true,
+  "group": "G9"
+ },
+ {
+  "file": "G9_P03_before_222121.jpg",
+  "size": [
+   4624,
+   3472
+  ],
+  "skin_ratio": 0.18729,
+  "skin_area_px": 3006864,
+  "skin_bbox_small": [
+   0,
+   258,
+   979,
+   867
+  ],
+  "touch_border": true,
+  "person": [],
+  "flagged": true,
+  "group": "G9"
+ },
+ {
+  "file": "G9_P02_after_222108.jpg",
+  "size": [
+   4624,
+   3472
+  ],
+  "skin_ratio": 0.16269,
+  "skin_area_px": 2611904,
+  "skin_bbox_small": [
+   0,
+   0,
+   498,
+   867
+  ],
+  "touch_border": true,
+  "person": [],
+  "flagged": true,
+  "group": "G9"
+ },
+ {
+  "file": "G9_P08_before_222737.jpg",
+  "size": [
+   4624,
+   3472
+  ],
+  "skin_ratio": 0.14902,
+  "skin_area_px": 2392384,
+  "skin_bbox_small": [
+   0,
+   207,
+   1003,
+   867
+  ],
+  "touch_border": true,
+  "person": [],
+  "flagged": true,
+  "group": "G9"
+ },
+ {
+  "file": "G9_P07_after_222701.jpg",
+  "size": [
+   4624,
+   3472
+  ],
+  "skin_ratio": 0.14311,
+  "skin_area_px": 2297504,
+  "skin_bbox_small": [
+   356,
+   0,
+   1155,
+   715
+  ],
+  "touch_border": true,
+  "person": [],
+  "flagged": true,
+  "group": "G9"
+ },
+ {
+  "file": "G9_P01_before_222041.jpg",
+  "size": [
+   4624,
+   3472
+  ],
+  "skin_ratio": 0.14022,
+  "skin_area_px": 2251184,
+  "skin_bbox_small": [
+   0,
+   255,
+   1004,
+   867
+  ],
+  "touch_border": true,
+  "person": [],
+  "flagged": true,
+  "group": "G9"
+ },
+ {
+  "file": "G9_P09_after_222907.jpg",
+  "size": [
+   4624,
+   3472
+  ],
+  "skin_ratio": 0.12399,
+  "skin_area_px": 1990591,
+  "skin_bbox_small": [
+   0,
+   191,
+   461,
+   867
+  ],
+  "touch_border": true,
+  "person": [],
+  "flagged": true,
+  "group": "G9"
+ },
+ {
+  "file": "G9_P04_before_222134.jpg",
+  "size": [
+   4624,
+   3472
+  ],
+  "skin_ratio": 0.11618,
+  "skin_area_px": 1865279,
+  "skin_bbox_small": [
+   0,
+   330,
+   828,
+   867
+  ],
+  "touch_border": true,
+  "person": [],
+  "flagged": true,
+  "group": "G9"
+ },
+ {
+  "file": "G9_P07_before_222643.jpg",
+  "size": [
+   4624,
+   3472
+  ],
+  "skin_ratio": 0.11521,
+  "skin_area_px": 1849648,
+  "skin_bbox_small": [
+   0,
+   417,
+   1006,
+   867
+  ],
+  "touch_border": true,
+  "person": [],
+  "flagged": true,
+  "group": "G9"
+ },
+ {
+  "file": "G9_P01_after_222047.jpg",
+  "size": [
+   4624,
+   3472
+  ],
+  "skin_ratio": 0.11247,
+  "skin_area_px": 1805632,
+  "skin_bbox_small": [
+   0,
+   445,
+   745,
+   867
+  ],
+  "touch_border": true,
+  "person": [],
+  "flagged": true,
+  "group": "G9"
+ },
+ {
+  "file": "G9_P04_after_222140.jpg",
+  "size": [
+   4624,
+   3472
+  ],
+  "skin_ratio": 0.08114,
+  "skin_area_px": 1302624,
+  "skin_bbox_small": [
+   0,
+   275,
+   353,
+   867
+  ],
+  "touch_border": true,
+  "person": [],
+  "flagged": true,
+  "group": "G9"
+ },
+ {
+  "file": "HK_P29_after_IMG20261127222844.jpg",
+  "size": [
+   4080,
+   3072
+  ],
+  "skin_ratio": 0.02898,
+  "skin_area_px": 363184,
+  "skin_bbox_small": [
+   0,
+   504,
+   129,
+   767
+  ],
+  "touch_border": true,
+  "person": [],
+  "flagged": true,
+  "group": "HK"
+ },
+ {
+  "file": "HK_P26_before_IMG20261127222822.jpg",
+  "size": [
+   4080,
+   3072
+  ],
+  "skin_ratio": 0.02303,
+  "skin_area_px": 288592,
+  "skin_bbox_small": [
+   0,
+   283,
+   143,
+   576
+  ],
+  "touch_border": true,
+  "person": [
+   [
+    0.448,
+    [
+     0.0,
+     1713.6,
+     275.4,
+     2304.9
+    ]
+   ]
+  ],
+  "flagged": true,
+  "group": "HK"
+ },
+ {
+  "file": "HK_P51_before_IMG20261127223727.jpg",
+  "size": [
+   4080,
+   3072
+  ],
+  "skin_ratio": 0.02159,
+  "skin_area_px": 270656,
+  "skin_bbox_small": [
+   209,
+   549,
+   644,
+   767
+  ],
+  "touch_border": true,
+  "person": [],
+  "flagged": true,
+  "group": "HK"
+ },
+ {
+  "file": "HK_P51_after_IMG20261127223728.jpg",
+  "size": [
+   4080,
+   3072
+  ],
+  "skin_ratio": 0.02027,
+  "skin_area_px": 254000,
+  "skin_bbox_small": [
+   206,
+   553,
+   641,
+   767
+  ],
+  "touch_border": true,
+  "person": [],
+  "flagged": true,
+  "group": "HK"
+ },
+ {
+  "file": "HK_P26_after_IMG20261127222826.jpg",
+  "size": [
+   4080,
+   3072
+  ],
+  "skin_ratio": 0.01962,
+  "skin_area_px": 245920,
+  "skin_bbox_small": [
+   0,
+   296,
+   135,
+   567
+  ],
+  "touch_border": true,
+  "person": [
+   [
+    0.594,
+    [
+     0.0,
+     1696.1,
+     271.8,
+     2272.2
+    ]
+   ]
+  ],
+  "flagged": true,
+  "group": "HK"
+ },
+ {
+  "file": "HK_P27_after_IMG20261127222833.jpg",
+  "size": [
+   4080,
+   3072
+  ],
+  "skin_ratio": 0.01908,
+  "skin_area_px": 239120,
+  "skin_bbox_small": [
+   0,
+   286,
+   133,
+   557
+  ],
+  "touch_border": true,
+  "person": [
+   [
+    0.515,
+    [
+     0.5,
+     1654.8,
+     272.0,
+     2225.2
+    ]
+   ]
+  ],
+  "flagged": true,
+  "group": "HK"
+ },
+ {
+  "file": "HK_P25_after_IMG20261127222820.jpg",
+  "size": [
+   4080,
+   3072
+  ],
+  "skin_ratio": 0.0186,
+  "skin_area_px": 233136,
+  "skin_bbox_small": [
+   0,
+   310,
+   133,
+   584
+  ],
+  "touch_border": true,
+  "person": [
+   [
+    0.37,
+    [
+     0.0,
+     1766.0,
+     224.0,
+     2343.1
+    ]
+   ]
+  ],
+  "flagged": true,
+  "group": "HK"
+ },
+ {
+  "file": "HK_P27_before_IMG20261127222829.jpg",
+  "size": [
+   4080,
+   3072
+  ],
+  "skin_ratio": 0.01837,
+  "skin_area_px": 230304,
+  "skin_bbox_small": [
+   0,
+   304,
+   130,
+   567
+  ],
+  "touch_border": true,
+  "person": [
+   [
+    0.313,
+    [
+     0.0,
+     1386.8,
+     252.6,
+     2280.5
+    ]
+   ]
+  ],
+  "flagged": true,
+  "group": "HK"
+ },
+ {
+  "file": "HK_P02_before_IMG20261127222549.jpg",
+  "size": [
+   5780,
+   4352
+  ],
+  "skin_ratio": 0.01786,
+  "skin_area_px": 449328,
+  "skin_bbox_small": [
+   0,
+   338,
+   305,
+   1087
+  ],
+  "touch_border": true,
+  "person": [],
+  "flagged": true,
+  "group": "HK"
+ },
+ {
+  "file": "HK_P40_after_IMG20261127222942_01.jpg",
+  "size": [
+   4080,
+   3072
+  ],
+  "skin_ratio": 0.01541,
+  "skin_area_px": 193168,
+  "skin_bbox_small": [
+   114,
+   78,
+   778,
+   263
+  ],
+  "touch_border": false,
+  "person": [],
+  "flagged": false,
+  "group": "HK"
+ },
+ {
+  "file": "HK_P06_before_IMG20261127222629.jpg",
+  "size": [
+   4080,
+   3072
+  ],
+  "skin_ratio": 0.015,
+  "skin_area_px": 188048,
+  "skin_bbox_small": [
+   0,
+   313,
+   121,
+   552
+  ],
+  "touch_border": true,
+  "person": [
+   [
+    0.557,
+    [
+     0.0,
+     1480.1,
+     283.8,
+     2235.5
+    ]
+   ]
+  ],
+  "flagged": true,
+  "group": "HK"
+ },
+ {
+  "file": "HK_P46_after_IMG20261127223654_01.jpg",
+  "size": [
+   4080,
+   3072
+  ],
+  "skin_ratio": 0.01276,
+  "skin_area_px": 159888,
+  "skin_bbox_small": [
+   39,
+   490,
+   410,
+   767
+  ],
+  "touch_border": true,
+  "person": [
+   [
+    0.446,
+    [
+     0.4,
+     1098.5,
+     317.9,
+     1546.9
+    ]
+   ]
+  ],
+  "flagged": true,
+  "group": "HK"
+ },
+ {
+  "file": "HK_P46_before_IMG20261127223654.jpg",
+  "size": [
+   4080,
+   3072
+  ],
+  "skin_ratio": 0.01274,
+  "skin_area_px": 159712,
+  "skin_bbox_small": [
+   38,
+   489,
+   406,
+   767
+  ],
+  "touch_border": true,
+  "person": [
+   [
+    0.353,
+    [
+     0.3,
+     1097.8,
+     314.6,
+     1554.8
+    ]
+   ]
+  ],
+  "flagged": true,
+  "group": "HK"
+ },
+ {
+  "file": "HK_P25_before_IMG20261127222816.jpg",
+  "size": [
+   4080,
+   3072
+  ],
+  "skin_ratio": 0.01224,
+  "skin_area_px": 153440,
+  "skin_bbox_small": [
+   0,
+   299,
+   133,
+   503
+  ],
+  "touch_border": true,
+  "person": [],
+  "flagged": true,
+  "group": "HK"
+ },
+ {
+  "file": "HK_P24_after_IMG20261127222812.jpg",
+  "size": [
+   4080,
+   3072
+  ],
+  "skin_ratio": 0.01176,
+  "skin_area_px": 147440,
+  "skin_bbox_small": [
+   0,
+   290,
+   134,
+   489
+  ],
+  "touch_border": true,
+  "person": [
+   [
+    0.353,
+    [
+     0.2,
+     2311.5,
+     155.4,
+     2568.8
+    ]
+   ]
+  ],
+  "flagged": true,
+  "group": "HK"
+ },
+ {
+  "file": "HK_P01_after_IMG20261127222544.jpg",
+  "size": [
+   5780,
+   4352
+  ],
+  "skin_ratio": 0.01149,
+  "skin_area_px": 289136,
+  "skin_bbox_small": [
+   248,
+   0,
+   1184,
+   27
+  ],
+  "touch_border": true,
+  "person": [],
+  "flagged": true,
+  "group": "HK"
+ },
+ {
+  "file": "HK_P29_before_IMG20261127222843.jpg",
+  "size": [
+   4080,
+   3072
+  ],
+  "skin_ratio": 0.01094,
+  "skin_area_px": 137120,
+  "skin_bbox_small": [
+   0,
+   286,
+   130,
+   473
+  ],
+  "touch_border": true,
+  "person": [],
+  "flagged": true,
+  "group": "HK"
+ },
+ {
+  "file": "HK_P13_before_IMG20261127222711.jpg",
+  "size": [
+   4080,
+   3072
+  ],
+  "skin_ratio": 0.01081,
+  "skin_area_px": 135472,
+  "skin_bbox_small": [
+   0,
+   649,
+   95,
+   767
+  ],
+  "touch_border": true,
+  "person": [
+   [
+    0.341,
+    [
+     0.0,
+     1277.0,
+     144.1,
+     1853.7
+    ]
+   ]
+  ],
+  "flagged": true,
+  "group": "HK"
+ },
+ {
+  "file": "HK_P35_after_IMG20261127222917.jpg",
+  "size": [
+   4080,
+   3072
+  ],
+  "skin_ratio": 0.01039,
+  "skin_area_px": 130256,
+  "skin_bbox_small": [
+   140,
+   103,
+   778,
+   127
+  ],
+  "touch_border": false,
+  "person": [],
+  "flagged": false,
+  "group": "HK"
+ },
+ {
+  "file": "HK_P52_before_IMG20261127223730.jpg",
+  "size": [
+   4080,
+   3072
+  ],
+  "skin_ratio": 0.0103,
+  "skin_area_px": 129104,
+  "skin_bbox_small": [
+   202,
+   563,
+   371,
+   767
+  ],
+  "touch_border": true,
+  "person": [],
+  "flagged": true,
+  "group": "HK"
+ },
+ {
+  "file": "HK_P52_after_IMG20261127223730_01.jpg",
+  "size": [
+   4080,
+   3072
+  ],
+  "skin_ratio": 0.01029,
+  "skin_area_px": 128912,
+  "skin_bbox_small": [
+   201,
+   566,
+   385,
+   767
+  ],
+  "touch_border": true,
+  "person": [],
+  "flagged": true,
+  "group": "HK"
+ },
+ {
+  "file": "HK_P13_after_IMG20261127222712.jpg",
+  "size": [
+   4080,
+   3072
+  ],
+  "skin_ratio": 0.01011,
+  "skin_area_px": 126752,
+  "skin_bbox_small": [
+   217,
+   654,
+   673,
+   729
+  ],
+  "touch_border": false,
+  "person": [],
+  "flagged": false,
+  "group": "HK"
+ },
+ {
+  "file": "HK_P05_before_IMG20261127222622.jpg",
+  "size": [
+   5780,
+   4352
+  ],
+  "skin_ratio": 0.00993,
+  "skin_area_px": 249760,
+  "skin_bbox_small": [
+   434,
+   889,
+   986,
+   1055
+  ],
+  "touch_border": false,
+  "person": [],
+  "flagged": false,
+  "group": "HK"
+ },
+ {
+  "file": "HK_P24_before_IMG20261127222808.jpg",
+  "size": [
+   4080,
+   3072
+  ],
+  "skin_ratio": 0.00984,
+  "skin_area_px": 123328,
+  "skin_bbox_small": [
+   0,
+   305,
+   128,
+   496
+  ],
+  "touch_border": true,
+  "person": [],
+  "flagged": true,
+  "group": "HK"
+ },
+ {
+  "file": "HK_P22_after_IMG20261127222755_01.jpg",
+  "size": [
+   4080,
+   3072
+  ],
+  "skin_ratio": 0.00967,
+  "skin_area_px": 121184,
+  "skin_bbox_small": [
+   175,
+   112,
+   735,
+   129
+  ],
+  "touch_border": false,
+  "person": [],
+  "flagged": false,
+  "group": "HK"
+ },
+ {
+  "file": "HK_P40_before_IMG20261127222942.jpg",
+  "size": [
+   4080,
+   3072
+  ],
+  "skin_ratio": 0.00958,
+  "skin_area_px": 120048,
+  "skin_bbox_small": [
+   0,
+   288,
+   120,
+   529
+  ],
+  "touch_border": true,
+  "person": [],
+  "flagged": true,
+  "group": "HK"
+ },
+ {
+  "file": "HK_P06_after_IMG20261127222635.jpg",
+  "size": [
+   4080,
+   3072
+  ],
+  "skin_ratio": 0.00957,
+  "skin_area_px": 119920,
+  "skin_bbox_small": [
+   286,
+   642,
+   668,
+   737
+  ],
+  "touch_border": false,
+  "person": [],
+  "flagged": false,
+  "group": "HK"
+ },
+ {
+  "file": "HK_P03_after_IMG20261127222611.jpg",
+  "size": [
+   4080,
+   3072
+  ],
+  "skin_ratio": 0.00955,
+  "skin_area_px": 119648,
+  "skin_bbox_small": [
+   587,
+   508,
+   930,
+   736
+  ],
+  "touch_border": false,
+  "person": [],
+  "flagged": false,
+  "group": "HK"
+ },
+ {
+  "file": "HK_P01_before_IMG20261127222513.jpg",
+  "size": [
+   5780,
+   4352
+  ],
+  "skin_ratio": 0.00951,
+  "skin_area_px": 239120,
+  "skin_bbox_small": [
+   425,
+   839,
+   979,
+   988
+  ],
+  "touch_border": false,
+  "person": [],
+  "flagged": false,
+  "group": "HK"
+ },
+ {
+  "file": "HK_P02_after_IMG20261127222553.jpg",
+  "size": [
+   5780,
+   4352
+  ],
+  "skin_ratio": 0.00946,
+  "skin_area_px": 237904,
+  "skin_bbox_small": [
+   0,
+   372,
+   200,
+   701
+  ],
+  "touch_border": true,
+  "person": [],
+  "flagged": true,
+  "group": "HK"
+ },
+ {
+  "file": "HK_P38_before_IMG20261127222931.jpg",
+  "size": [
+   4080,
+   3072
+  ],
+  "skin_ratio": 0.00917,
+  "skin_area_px": 114880,
+  "skin_bbox_small": [
+   240,
+   621,
+   597,
+   753
+  ],
+  "touch_border": false,
+  "person": [],
+  "flagged": false,
+  "group": "HK"
+ },
+ {
+  "file": "HK_P42_after_IMG20261127222949.jpg",
+  "size": [
+   4080,
+   3072
+  ],
+  "skin_ratio": 0.00916,
+  "skin_area_px": 114784,
+  "skin_bbox_small": [
+   0,
+   300,
+   116,
+   591
+  ],
+  "touch_border": true,
+  "person": [],
+  "flagged": true,
+  "group": "HK"
+ },
+ {
+  "file": "HK_P33_before_IMG20261127222905.jpg",
+  "size": [
+   4080,
+   3072
+  ],
+  "skin_ratio": 0.00915,
+  "skin_area_px": 114720,
+  "skin_bbox_small": [
+   178,
+   121,
+   750,
+   140
+  ],
+  "touch_border": false,
+  "person": [],
+  "flagged": false,
+  "group": "HK"
+ },
+ {
+  "file": "HK_P22_before_IMG20261127222755.jpg",
+  "size": [
+   4080,
+   3072
+  ],
+  "skin_ratio": 0.0091,
+  "skin_area_px": 114112,
+  "skin_bbox_small": [
+   188,
+   111,
+   717,
+   129
+  ],
+  "touch_border": false,
+  "person": [],
+  "flagged": false,
+  "group": "HK"
+ },
+ {
+  "file": "HK_P39_after_IMG20261127222938_01.jpg",
+  "size": [
+   4080,
+   3072
+  ],
+  "skin_ratio": 0.00897,
+  "skin_area_px": 112400,
+  "skin_bbox_small": [
+   246,
+   637,
+   598,
+   746
+  ],
+  "touch_border": false,
+  "person": [
+   [
+    0.624,
+    [
+     0.1,
+     1926.7,
+     160.1,
+     2348.2
+    ]
+   ]
+  ],
+  "flagged": true,
+  "group": "HK"
+ },
+ {
+  "file": "HK_P39_before_IMG20261127222938.jpg",
+  "size": [
+   4080,
+   3072
+  ],
+  "skin_ratio": 0.00887,
+  "skin_area_px": 111183,
+  "skin_bbox_small": [
+   246,
+   642,
+   598,
+   746
+  ],
+  "touch_border": false,
+  "person": [
+   [
+    0.65,
+    [
+     0.2,
+     1931.8,
+     156.0,
+     2357.5
+    ]
+   ]
+  ],
+  "flagged": true,
+  "group": "HK"
+ },
+ {
+  "file": "HK_P33_after_IMG20261127222906.jpg",
+  "size": [
+   4080,
+   3072
+  ],
+  "skin_ratio": 0.00881,
+  "skin_area_px": 110384,
+  "skin_bbox_small": [
+   176,
+   118,
+   719,
+   141
+  ],
+  "touch_border": false,
+  "person": [],
+  "flagged": false,
+  "group": "HK"
+ },
+ {
+  "file": "HK_P38_after_IMG20261127222932.jpg",
+  "size": [
+   4080,
+   3072
+  ],
+  "skin_ratio": 0.00878,
+  "skin_area_px": 109984,
+  "skin_bbox_small": [
+   243,
+   624,
+   599,
+   750
+  ],
+  "touch_border": false,
+  "person": [],
+  "flagged": false,
+  "group": "HK"
+ },
+ {
+  "file": "HK_P20_after_IMG20261127222747.jpg",
+  "size": [
+   4080,
+   3072
+  ],
+  "skin_ratio": 0.00875,
+  "skin_area_px": 109728,
+  "skin_bbox_small": [
+   0,
+   308,
+   128,
+   461
+  ],
+  "touch_border": true,
+  "person": [],
+  "flagged": true,
+  "group": "HK"
+ },
+ {
+  "file": "HK_P37_after_IMG20261127222928_01.jpg",
+  "size": [
+   4080,
+   3072
+  ],
+  "skin_ratio": 0.00868,
+  "skin_area_px": 108832,
+  "skin_bbox_small": [
+   237,
+   629,
+   594,
+   755
+  ],
+  "touch_border": false,
+  "person": [],
+  "flagged": false,
+  "group": "HK"
+ },
+ {
+  "file": "HK_P15_after_IMG20261127222720.jpg",
+  "size": [
+   4080,
+   3072
+  ],
+  "skin_ratio": 0.00867,
+  "skin_area_px": 108672,
+  "skin_bbox_small": [
+   263,
+   63,
+   795,
+   80
+  ],
+  "touch_border": false,
+  "person": [],
+  "flagged": false,
+  "group": "HK"
+ },
+ {
+  "file": "HK_P21_after_IMG20261127222752_01.jpg",
+  "size": [
+   4080,
+   3072
+  ],
+  "skin_ratio": 0.00852,
+  "skin_area_px": 106752,
+  "skin_bbox_small": [
+   274,
+   103,
+   775,
+   121
+  ],
+  "touch_border": false,
+  "person": [],
+  "flagged": false,
+  "group": "HK"
+ },
+ {
+  "file": "HK_P20_before_IMG20261127222746.jpg",
+  "size": [
+   4080,
+   3072
+  ],
+  "skin_ratio": 0.00849,
+  "skin_area_px": 106383,
+  "skin_bbox_small": [
+   0,
+   307,
+   127,
+   461
+  ],
+  "touch_border": true,
+  "person": [],
+  "flagged": true,
+  "group": "HK"
+ },
+ {
+  "file": "HK_P37_before_IMG20261127222928.jpg",
+  "size": [
+   4080,
+   3072
+  ],
+  "skin_ratio": 0.0084,
+  "skin_area_px": 105231,
+  "skin_bbox_small": [
+   236,
+   650,
+   595,
+   753
+  ],
+  "touch_border": false,
+  "person": [],
+  "flagged": false,
+  "group": "HK"
+ },
+ {
+  "file": "HK_P17_before_IMG20261127222727.jpg",
+  "size": [
+   4080,
+   3072
+  ],
+  "skin_ratio": 0.00839,
+  "skin_area_px": 105135,
+  "skin_bbox_small": [
+   274,
+   66,
+   788,
+   84
+  ],
+  "touch_border": false,
+  "person": [],
+  "flagged": false,
+  "group": "HK"
+ },
+ {
+  "file": "HK_P35_before_IMG20261127222916.jpg",
+  "size": [
+   4080,
+   3072
+  ],
+  "skin_ratio": 0.00826,
+  "skin_area_px": 103488,
+  "skin_bbox_small": [
+   785,
+   43,
+   1019,
+   133
+  ],
+  "touch_border": true,
+  "person": [],
+  "flagged": true,
+  "group": "HK"
+ },
+ {
+  "file": "HK_P03_before_IMG20261127222607.jpg",
+  "size": [
+   4080,
+   3072
+  ],
+  "skin_ratio": 0.00822,
+  "skin_area_px": 102976,
+  "skin_bbox_small": [
+   288,
+   34,
+   791,
+   62
+  ],
+  "touch_border": false,
+  "person": [
+   [
+    0.365,
+    [
+     0.2,
+     2082.3,
+     164.3,
+     2428.6
+    ]
+   ]
+  ],
+  "flagged": true,
+  "group": "HK"
+ },
+ {
+  "file": "HK_P14_after_IMG20261127222716.jpg",
+  "size": [
+   4080,
+   3072
+  ],
+  "skin_ratio": 0.00818,
+  "skin_area_px": 102496,
+  "skin_bbox_small": [
+   306,
+   467,
+   660,
+   489
+  ],
+  "touch_border": false,
+  "person": [],
+  "flagged": false,
+  "group": "HK"
+ },
+ {
+  "file": "HK_P21_before_IMG20261127222752.jpg",
+  "size": [
+   4080,
+   3072
+  ],
+  "skin_ratio": 0.00818,
+  "skin_area_px": 102576,
+  "skin_bbox_small": [
+   0,
+   288,
+   125,
+   443
+  ],
+  "touch_border": true,
+  "person": [
+   [
+    0.311,
+    [
+     0.1,
+     2140.2,
+     131.5,
+     2384.6
+    ]
+   ]
+  ],
+  "flagged": true,
+  "group": "HK"
+ },
+ {
+  "file": "HK_P05_after_IMG20261127222625.jpg",
+  "size": [
+   5780,
+   4352
+  ],
+  "skin_ratio": 0.00816,
+  "skin_area_px": 205200,
+  "skin_bbox_small": [
+   433,
+   920,
+   983,
+   1049
+  ],
+  "touch_border": false,
+  "person": [],
+  "flagged": false,
+  "group": "HK"
+ },
+ {
+  "file": "HK_P17_after_IMG20261127222729.jpg",
+  "size": [
+   4080,
+   3072
+  ],
+  "skin_ratio": 0.00813,
+  "skin_area_px": 101920,
+  "skin_bbox_small": [
+   256,
+   64,
+   781,
+   82
+  ],
+  "touch_border": false,
+  "person": [],
+  "flagged": false,
+  "group": "HK"
+ },
+ {
+  "file": "HK_P11_before_IMG20261127222703.jpg",
+  "size": [
+   4080,
+   3072
+  ],
+  "skin_ratio": 0.00811,
+  "skin_area_px": 101680,
+  "skin_bbox_small": [
+   0,
+   320,
+   95,
+   480
+  ],
+  "touch_border": true,
+  "person": [
+   [
+    0.598,
+    [
+     0.0,
+     1455.0,
+     176.4,
+     1918.7
+    ]
+   ]
+  ],
+  "flagged": true,
+  "group": "HK"
+ },
+ {
+  "file": "HK_P15_before_IMG20261127222719.jpg",
+  "size": [
+   4080,
+   3072
+  ],
+  "skin_ratio": 0.00809,
+  "skin_area_px": 101408,
+  "skin_bbox_small": [
+   281,
+   66,
+   768,
+   84
+  ],
+  "touch_border": false,
+  "person": [],
+  "flagged": false,
+  "group": "HK"
+ },
+ {
+  "file": "HK_P42_before_IMG20261127222948.jpg",
+  "size": [
+   4080,
+   3072
+  ],
+  "skin_ratio": 0.00807,
+  "skin_area_px": 101104,
+  "skin_bbox_small": [
+   269,
+   122,
+   779,
+   138
+  ],
+  "touch_border": false,
+  "person": [],
+  "flagged": false,
+  "group": "HK"
+ },
+ {
+  "file": "HK_P07_before_IMG20261127222639.jpg",
+  "size": [
+   5780,
+   4352
+  ],
+  "skin_ratio": 0.00803,
+  "skin_area_px": 202112,
+  "skin_bbox_small": [
+   422,
+   909,
+   968,
+   1048
+  ],
+  "touch_border": false,
+  "person": [],
+  "flagged": false,
+  "group": "HK"
+ },
+ {
+  "file": "HK_P12_after_IMG20261127222709.jpg",
+  "size": [
+   4080,
+   3072
+  ],
+  "skin_ratio": 0.00795,
+  "skin_area_px": 99648,
+  "skin_bbox_small": [
+   311,
+   468,
+   662,
+   489
+  ],
+  "touch_border": false,
+  "person": [],
+  "flagged": false,
+  "group": "HK"
+ },
+ {
+  "file": "HK_P16_before_IMG20261127222722.jpg",
+  "size": [
+   4080,
+   3072
+  ],
+  "skin_ratio": 0.00792,
+  "skin_area_px": 99327,
+  "skin_bbox_small": [
+   301,
+   468,
+   651,
+   489
+  ],
+  "touch_border": false,
+  "person": [],
+  "flagged": false,
+  "group": "HK"
+ },
+ {
+  "file": "HK_P14_before_IMG20261127222715.jpg",
+  "size": [
+   4080,
+   3072
+  ],
+  "skin_ratio": 0.00788,
+  "skin_area_px": 98816,
+  "skin_bbox_small": [
+   305,
+   471,
+   656,
+   493
+  ],
+  "touch_border": false,
+  "person": [],
+  "flagged": false,
+  "group": "HK"
+ },
+ {
+  "file": "HK_P16_after_IMG20261127222724.jpg",
+  "size": [
+   4080,
+   3072
+  ],
+  "skin_ratio": 0.00786,
+  "skin_area_px": 98496,
+  "skin_bbox_small": [
+   298,
+   467,
+   647,
+   488
+  ],
+  "touch_border": false,
+  "person": [],
+  "flagged": false,
+  "group": "HK"
+ },
+ {
+  "file": "HK_P19_after_IMG20261127222739_01.jpg",
+  "size": [
+   4080,
+   3072
+  ],
+  "skin_ratio": 0.00784,
+  "skin_area_px": 98320,
+  "skin_bbox_small": [
+   307,
+   487,
+   653,
+   509
+  ],
+  "touch_border": false,
+  "person": [],
+  "flagged": false,
+  "group": "HK"
+ },
+ {
+  "file": "HK_P11_after_IMG20261127222705.jpg",
+  "size": [
+   4080,
+   3072
+  ],
+  "skin_ratio": 0.00782,
+  "skin_area_px": 98048,
+  "skin_bbox_small": [
+   303,
+   466,
+   653,
+   489
+  ],
+  "touch_border": false,
+  "person": [],
+  "flagged": false,
+  "group": "HK"
+ },
+ {
+  "file": "HK_P23_after_IMG20261127222805.jpg",
+  "size": [
+   4080,
+   3072
+  ],
+  "skin_ratio": 0.00781,
+  "skin_area_px": 97840,
+  "skin_bbox_small": [
+   267,
+   133,
+   752,
+   152
+  ],
+  "touch_border": false,
+  "person": [],
+  "flagged": false,
+  "group": "HK"
+ },
+ {
+  "file": "HK_P23_before_IMG20261127222804.jpg",
+  "size": [
+   4080,
+   3072
+  ],
+  "skin_ratio": 0.00776,
+  "skin_area_px": 97216,
+  "skin_bbox_small": [
+   308,
+   501,
+   640,
+   524
+  ],
+  "touch_border": false,
+  "person": [],
+  "flagged": false,
+  "group": "HK"
+ },
+ {
+  "file": "HK_P19_before_IMG20261127222739.jpg",
+  "size": [
+   4080,
+   3072
+  ],
+  "skin_ratio": 0.00773,
+  "skin_area_px": 96944,
+  "skin_bbox_small": [
+   305,
+   486,
+   651,
+   508
+  ],
+  "touch_border": false,
+  "person": [],
+  "flagged": false,
+  "group": "HK"
+ },
+ {
+  "file": "HK_P34_after_IMG20261127222910_01.jpg",
+  "size": [
+   4080,
+   3072
+  ],
+  "skin_ratio": 0.00772,
+  "skin_area_px": 96768,
+  "skin_bbox_small": [
+   779,
+   51,
+   1019,
+   142
+  ],
+  "touch_border": true,
+  "person": [
+   [
+    0.36,
+    [
+     0.4,
+     2039.5,
+     108.5,
+     2421.6
+    ]
+   ]
+  ],
+  "flagged": true,
+  "group": "HK"
+ },
+ {
+  "file": "HK_P12_before_IMG20261127222707.jpg",
+  "size": [
+   4080,
+   3072
+  ],
+  "skin_ratio": 0.00768,
+  "skin_area_px": 96256,
+  "skin_bbox_small": [
+   307,
+   461,
+   655,
+   482
+  ],
+  "touch_border": false,
+  "person": [],
+  "flagged": false,
+  "group": "HK"
+ },
+ {
+  "file": "HK_P34_before_IMG20261127222910.jpg",
+  "size": [
+   4080,
+   3072
+  ],
+  "skin_ratio": 0.00723,
+  "skin_area_px": 90672,
+  "skin_bbox_small": [
+   782,
+   54,
+   1019,
+   144
+  ],
+  "touch_border": true,
+  "person": [],
+  "flagged": true,
+  "group": "HK"
+ },
+ {
+  "file": "HK_P31_before_IMG20261127222855.jpg",
+  "size": [
+   4080,
+   3072
+  ],
+  "skin_ratio": 0.00687,
+  "skin_area_px": 86064,
+  "skin_bbox_small": [
+   109,
+   383,
+   360,
+   544
+  ],
+  "touch_border": false,
+  "person": [],
+  "flagged": false,
+  "group": "HK"
+ },
+ {
+  "file": "HK_P31_after_IMG20261127222856.jpg",
+  "size": [
+   4080,
+   3072
+  ],
+  "skin_ratio": 0.00685,
+  "skin_area_px": 85856,
+  "skin_bbox_small": [
+   110,
+   384,
+   359,
+   544
+  ],
+  "touch_border": false,
+  "person": [],
+  "flagged": false,
+  "group": "HK"
+ },
+ {
+  "file": "HK_P30_after_IMG20261127222853.jpg",
+  "size": [
+   4080,
+   3072
+  ],
+  "skin_ratio": 0.00671,
+  "skin_area_px": 84112,
+  "skin_bbox_small": [
+   121,
+   381,
+   366,
+   538
+  ],
+  "touch_border": false,
+  "person": [],
+  "flagged": false,
+  "group": "HK"
+ },
+ {
+  "file": "HK_P41_after_IMG20261127222946_01.jpg",
+  "size": [
+   4080,
+   3072
+  ],
+  "skin_ratio": 0.0067,
+  "skin_area_px": 84016,
+  "skin_bbox_small": [
+   0,
+   308,
+   112,
+   477
+  ],
+  "touch_border": true,
+  "person": [],
+  "flagged": true,
+  "group": "HK"
+ },
+ {
+  "file": "HK_P30_before_IMG20261127222852.jpg",
+  "size": [
+   4080,
+   3072
+  ],
+  "skin_ratio": 0.00667,
+  "skin_area_px": 83584,
+  "skin_bbox_small": [
+   122,
+   381,
+   367,
+   538
+  ],
+  "touch_border": false,
+  "person": [],
+  "flagged": false,
+  "group": "HK"
+ },
+ {
+  "file": "HK_P41_before_IMG20261127222946.jpg",
+  "size": [
+   4080,
+   3072
+  ],
+  "skin_ratio": 0.00662,
+  "skin_area_px": 82944,
+  "skin_bbox_small": [
+   0,
+   305,
+   113,
+   466
+  ],
+  "touch_border": true,
+  "person": [],
+  "flagged": true,
+  "group": "HK"
+ },
+ {
+  "file": "HK_P07_after_IMG20261127222645.jpg",
+  "size": [
+   5780,
+   4352
+  ],
+  "skin_ratio": 0.00652,
+  "skin_area_px": 163904,
+  "skin_bbox_small": [
+   395,
+   88,
+   990,
+   114
+  ],
+  "touch_border": false,
+  "person": [],
+  "flagged": false,
+  "group": "HK"
+ }
+]

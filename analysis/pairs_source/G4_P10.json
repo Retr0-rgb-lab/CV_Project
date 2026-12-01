@@ -1,0 +1,165 @@
+{
+  "pair_id": "G4_P10",
+  "capture_group_id": "supplement_same_desk_group01",
+  "capture_setup_id": "G4",
+  "session_id": "supplement_G4",
+  "split": "unassigned",
+  "source_batch": "supplement_data_zip",
+  "label_state": "auto_derived_draft",
+  "human_verified": false,
+  "rule_version": "center_diagonal_v1",
+  "movement_threshold": 0.02,
+  "comparison_size": [
+    4032,
+    3024
+  ],
+  "before": {
+    "image_id": "G4_P10_before_IMG_2037",
+    "image": "images/G4/G4_P10_before_IMG_2037.jpg",
+    "label": "labels/G4/G4_P10_before_IMG_2037.txt",
+    "original_size": [
+      4032,
+      3024
+    ],
+    "source_image": "images/G4/G4_P10_before_IMG_2037.jpg",
+    "source_label": "labels/G4/G4_P10_before_IMG_2037.txt"
+  },
+  "after": {
+    "image_id": "G4_P10_after_IMG_2038",
+    "image": "images/G4/G4_P10_after_IMG_2038.jpg",
+    "label": "labels/G4/G4_P10_after_IMG_2038.txt",
+    "original_size": [
+      4032,
+      3024
+    ],
+    "source_image": "images/G4/G4_P10_after_IMG_2038.jpg",
+    "source_label": "labels/G4/G4_P10_after_IMG_2038.txt"
+  },
+  "pairing_method": "explicit_before_after_filename",
+  "augmentation_only": false,
+  "events": [
+    {
+      "class_id": 3,
+      "class_name": "laptop",
+      "status": "moved",
+      "status_zh": "移动",
+      "indicates_change": true,
+      "movement_distance": 0.08059372629548149,
+      "movement_pixels_reference": 406.19238052922674,
+      "matching_rule": "same_class_single_instance",
+      "near_threshold": false,
+      "before": {
+        "annotation_id": "G4_P10_before_IMG_2037:class3",
+        "source_line": 1,
+        "bbox_yolo": [
+          0.40848214285714285,
+          0.5160383597883598,
+          0.4126984126984127,
+          0.3548280423280423
+        ],
+        "bbox_xyxy_original_px": [
+          815.0,
+          1024.0,
+          2479.0,
+          2097.0
+        ]
+      },
+      "after": {
+        "annotation_id": "G4_P10_after_IMG_2038:class3",
+        "source_line": 1,
+        "bbox_yolo": [
+          0.5091765873015873,
+          0.5201719576719577,
+          0.4052579365079365,
+          0.3386243386243386
+        ],
+        "bbox_xyxy_original_px": [
+          1236.0,
+          1061.0,
+          2870.0,
+          2085.0
+        ]
+      },
+      "training_sample_count": 2,
+      "include_in_training_samples": true
+    },
+    {
+      "class_id": 4,
+      "class_name": "mouse",
+      "status": "removed",
+      "status_zh": "移除",
+      "indicates_change": true,
+      "movement_distance": null,
+      "movement_pixels_reference": null,
+      "matching_rule": "same_class_single_instance",
+      "near_threshold": false,
+      "before": {
+        "annotation_id": "G4_P10_before_IMG_2037:class4",
+        "source_line": 2,
+        "bbox_yolo": [
+          0.7287946428571429,
+          0.453207671957672,
+          0.10491071428571429,
+          0.09887566137566138
+        ],
+        "bbox_xyxy_original_px": [
+          2727.0000000000005,
+          1221.0,
+          3150.0,
+          1520.0
+        ]
+      },
+      "after": null,
+      "training_sample_count": 3,
+      "include_in_training_samples": true
+    },
+    {
+      "class_id": 5,
+      "class_name": "pen",
+      "status": "unchanged",
+      "status_zh": "不变",
+      "indicates_change": false,
+      "movement_distance": 0.0001984126984126755,
+      "movement_pixels_reference": 0.9999999999998845,
+      "matching_rule": "same_class_single_instance",
+      "near_threshold": false,
+      "before": {
+        "annotation_id": "G4_P10_before_IMG_2037:class5",
+        "source_line": 3,
+        "bbox_yolo": [
+          0.5183531746031746,
+          0.8460648148148148,
+          0.15773809523809523,
+          0.16104497354497355
+        ],
+        "bbox_xyxy_original_px": [
+          1772.0000000000002,
+          2315.0,
+          2408.0000000000005,
+          2802.0
+        ]
+      },
+      "after": {
+        "annotation_id": "G4_P10_after_IMG_2038:class5",
+        "source_line": 2,
+        "bbox_yolo": [
+          0.5183531746031746,
+          0.845734126984127,
+          0.15873015873015872,
+          0.16038359788359788
+        ],
+        "bbox_xyxy_original_px": [
+          1770.0000000000002,
+          2315.0,
+          2410.0,
+          2800.0
+        ]
+      },
+      "training_sample_count": 1,
+      "include_in_training_samples": true
+    }
+  ],
+  "no_change_by_rule": false,
+  "independent_no_change_capture_verified": false,
+  "training_sample_count": 6
+}

@@ -1,0 +1,25 @@
+# 数据集本体（645 MB）与提交包（623 MB）不进版本库：
+# 二者都可由 tools/ 下的脚本完整重建，且数据集通过 zip / 云盘在组员间传递。
+# 需要的组员按 PROVENANCE.md 里的 Roboflow 项目名重新导出即可。
+/data/
+/dist/
+/figures/
+
+# 第三方预训练权重（COCO），ultralytics 会自动下载到缓存
+/models/*.pt
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# 临时与中间产物
+*.log
+/tmp/
+.DS_Store
+
+# 本地环境
+.env
+.idea/
+.vscode/

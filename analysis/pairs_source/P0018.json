@@ -1,0 +1,313 @@
+{
+  "pair_id": "P0018",
+  "capture_group_id": "desk_20261127_group01",
+  "session_id": "session_01",
+  "split": "unassigned",
+  "label_state": "auto_derived_draft",
+  "human_verified": false,
+  "rule_version": "center_diagonal_v1",
+  "movement_threshold": 0.02,
+  "events": [
+    {
+      "class_id": 0,
+      "class_name": "bottle",
+      "status": "unchanged",
+      "status_zh": "不变",
+      "indicates_change": false,
+      "movement_distance": 0.003933326662462565,
+      "matching_rule": "same_class_single_instance",
+      "near_threshold": false,
+      "before": {
+        "annotation_id": "IMG20261127222649:class0",
+        "source_line": 6,
+        "bbox_yolo": [
+          0.6884948096885813,
+          0.31295955882352944,
+          0.09498269896193771,
+          0.22196691176470587
+        ],
+        "bbox_xyxy_original_px": [
+          3705.0,
+          879.0000000000002,
+          4254.0,
+          1845.0
+        ]
+      },
+      "after": {
+        "annotation_id": "IMG20261127222654:class0",
+        "source_line": 6,
+        "bbox_yolo": [
+          0.6884803921568627,
+          0.3194986979166667,
+          0.09509803921568627,
+          0.21907552083333334
+        ],
+        "bbox_xyxy_original_px": [
+          2614.9999999999995,
+          645.0,
+          3003.0,
+          1318.0
+        ]
+      },
+      "training_sample_count": 1,
+      "include_in_training_samples": true,
+      "movement_pixels_reference": 28.458455343808694
+    },
+    {
+      "class_id": 1,
+      "class_name": "calculator",
+      "status": "unchanged",
+      "status_zh": "不变",
+      "indicates_change": false,
+      "movement_distance": 0.002257433878576538,
+      "matching_rule": "same_class_single_instance",
+      "near_threshold": false,
+      "before": {
+        "annotation_id": "IMG20261127222649:class1",
+        "source_line": 5,
+        "bbox_yolo": [
+          0.24143598615916956,
+          0.5409007352941176,
+          0.1389273356401384,
+          0.22426470588235295
+        ],
+        "bbox_xyxy_original_px": [
+          994.0000000000001,
+          1866.0,
+          1797.0,
+          2842.0
+        ]
+      },
+      "after": {
+        "annotation_id": "IMG20261127222654:class1",
+        "source_line": 4,
+        "bbox_yolo": [
+          0.2435049019607843,
+          0.54345703125,
+          0.1409313725490196,
+          0.22298177083333334
+        ],
+        "bbox_xyxy_original_px": [
+          706.0,
+          1327.0,
+          1281.0,
+          2012.0
+        ]
+      },
+      "training_sample_count": 0,
+      "include_in_training_samples": false,
+      "movement_pixels_reference": 16.333014452669477
+    },
+    {
+      "class_id": 2,
+      "class_name": "keyboard",
+      "status": "unchanged",
+      "status_zh": "不变",
+      "indicates_change": false,
+      "movement_distance": 0.0023367826416828825,
+      "matching_rule": "same_class_single_instance",
+      "near_threshold": false,
+      "before": {
+        "annotation_id": "IMG20261127222649:class2",
+        "source_line": 2,
+        "bbox_yolo": [
+          0.48589965397923873,
+          0.7828584558823529,
+          0.3600346020761246,
+          0.19806985294117646
+        ],
+        "bbox_xyxy_original_px": [
+          1767.9999999999998,
+          2976.0,
+          3848.9999999999995,
+          3838.0
+        ]
+      },
+      "after": {
+        "annotation_id": "IMG20261127222654:class2",
+        "source_line": 2,
+        "bbox_yolo": [
+          0.4834558823529412,
+          0.7849934895833334,
+          0.3590686274509804,
+          0.2021484375
+        ],
+        "bbox_xyxy_original_px": [
+          1240.0000000000002,
+          2101.0,
+          2705.0,
+          2722.0
+        ]
+      },
+      "training_sample_count": 1,
+      "include_in_training_samples": true,
+      "movement_pixels_reference": 16.907119637727913
+    },
+    {
+      "class_id": 3,
+      "class_name": "laptop",
+      "status": "unchanged",
+      "status_zh": "不变",
+      "indicates_change": false,
+      "movement_distance": 0.003350916540569484,
+      "matching_rule": "same_class_single_instance",
+      "near_threshold": false,
+      "before": {
+        "annotation_id": "IMG20261127222649:class3",
+        "source_line": 1,
+        "bbox_yolo": [
+          0.4829584775086505,
+          0.48046875,
+          0.34584775086505193,
+          0.2711397058823529
+        ],
+        "bbox_xyxy_original_px": [
+          1791.9999999999998,
+          1501.0,
+          3791.0,
+          2680.9999999999995
+        ]
+      },
+      "after": {
+        "annotation_id": "IMG20261127222654:class3",
+        "source_line": 1,
+        "bbox_yolo": [
+          0.48247549019607844,
+          0.4860026041666667,
+          0.3448529411764706,
+          0.2721354166666667
+        ],
+        "bbox_xyxy_original_px": [
+          1265.0,
+          1075.0,
+          2672.0,
+          1911.0
+        ]
+      },
+      "training_sample_count": 0,
+      "include_in_training_samples": false,
+      "movement_pixels_reference": 24.244594185554547
+    },
+    {
+      "class_id": 4,
+      "class_name": "mouse",
+      "status": "unchanged",
+      "status_zh": "不变",
+      "indicates_change": false,
+      "movement_distance": 0.004591193919480479,
+      "matching_rule": "same_class_single_instance",
+      "near_threshold": false,
+      "before": {
+        "annotation_id": "IMG20261127222649:class4",
+        "source_line": 3,
+        "bbox_yolo": [
+          0.7665224913494809,
+          0.5593979779411765,
+          0.10501730103806228,
+          0.14866727941176472
+        ],
+        "bbox_xyxy_original_px": [
+          4126.999999999999,
+          2111.0,
+          4734.0,
+          2758.0
+        ]
+      },
+      "after": {
+        "annotation_id": "IMG20261127222654:class4",
+        "source_line": 3,
+        "bbox_yolo": [
+          0.7654411764705882,
+          0.56689453125,
+          0.10490196078431373,
+          0.15006510416666666
+        ],
+        "bbox_xyxy_original_px": [
+          2908.9999999999995,
+          1511.0,
+          3337.0,
+          1972.0
+        ]
+      },
+      "training_sample_count": 0,
+      "include_in_training_samples": false,
+      "movement_pixels_reference": 33.21826493060688
+    },
+    {
+      "class_id": 5,
+      "class_name": "pen",
+      "status": "moved",
+      "status_zh": "移动",
+      "indicates_change": true,
+      "movement_distance": 0.21125710264203168,
+      "matching_rule": "same_class_single_instance",
+      "near_threshold": false,
+      "before": {
+        "annotation_id": "IMG20261127222649:class5",
+        "source_line": 4,
+        "bbox_yolo": [
+          0.48538062283737027,
+          0.7828584558823529,
+          0.1389273356401384,
+          0.17417279411764705
+        ],
+        "bbox_xyxy_original_px": [
+          2404.0000000000005,
+          3028.0,
+          3207.0,
+          3785.9999999999995
+        ]
+      },
+      "after": {
+        "annotation_id": "IMG20261127222654:class5",
+        "source_line": 5,
+        "bbox_yolo": [
+          0.3125,
+          0.51708984375,
+          0.15294117647058825,
+          0.0380859375
+        ],
+        "bbox_xyxy_original_px": [
+          963.0,
+          1530.0,
+          1587.0,
+          1647.0
+        ]
+      },
+      "training_sample_count": 2,
+      "include_in_training_samples": true,
+      "movement_pixels_reference": 1528.490089311998
+    }
+  ],
+  "before": {
+    "image_id": "IMG20261127222649",
+    "image": "images/original/IMG20261127222649.jpg",
+    "label": "labels/original/IMG20261127222649.txt",
+    "original_size": [
+      5780,
+      4352
+    ],
+    "source_image": "images/original/IMG20261127222649.jpg",
+    "source_label": "labels/original/IMG20261127222649.txt"
+  },
+  "after": {
+    "image_id": "IMG20261127222654",
+    "image": "images/original/IMG20261127222654.jpg",
+    "label": "labels/original/IMG20261127222654.txt",
+    "original_size": [
+      4080,
+      3072
+    ],
+    "source_image": "images/original/IMG20261127222654.jpg",
+    "source_label": "labels/original/IMG20261127222654.txt"
+  },
+  "no_change_by_rule": false,
+  "independent_no_change_capture_verified": false,
+  "training_sample_count": 4,
+  "source_batch": "original",
+  "capture_setup_id": "original",
+  "comparison_size": [
+    5780,
+    4352
+  ]
+}

@@ -1,0 +1,1215 @@
+{
+  "input_archive": "data.zip",
+  "input_archive_sha256": "b2264d44129fe272c4d6ede6ca8cd0f44f1f7080f6b292ca878494f184eda260",
+  "old_dataset_archive": "archive/dataset_final_before_supplement_20261129",
+  "original_photograph_bytes_preserved": true,
+  "yolo_txt_bytes_preserved": true,
+  "old_pair_ids_and_statuses_preserved": true,
+  "old_boxes_and_movement_distances_preserved": true,
+  "new_pairing_source": "Explicit before/after filename; 5 groups x 10 pairs",
+  "class_mapping_source": "Existing user-confirmed mapping, visually checked against supplement contact sheets; supplement has no classes.yaml",
+  "deduplication": "SHA256 of original raster files; 0 exact duplicates within supplement or against originals",
+  "supplement_members": [
+    {
+      "archive_member": "data/images/G1/G1_P01_after_IMG_1938.jpg",
+      "stored_path": "images/G1/G1_P01_after_IMG_1938.jpg",
+      "sha256": "de878c548547389fbae9b3ccc2b2813d426bc857af90c8f9d807f57acfffa920",
+      "bytes": 2836459
+    },
+    {
+      "archive_member": "data/images/G1/G1_P01_before_IMG_1937.jpg",
+      "stored_path": "images/G1/G1_P01_before_IMG_1937.jpg",
+      "sha256": "d12a21642c8fb0716a4dd3d6437eddb48aee8f9b880fa318150869b552803e96",
+      "bytes": 2820376
+    },
+    {
+      "archive_member": "data/images/G1/G1_P02_after_IMG_1947.jpg",
+      "stored_path": "images/G1/G1_P02_after_IMG_1947.jpg",
+      "sha256": "0e9137831d351b7be26a62be90934ec0e605458d6467df86eb5fb329a28e02f1",
+      "bytes": 2885267
+    },
+    {
+      "archive_member": "data/images/G1/G1_P02_before_IMG_1946.jpg",
+      "stored_path": "images/G1/G1_P02_before_IMG_1946.jpg",
+      "sha256": "1953e19ce0cc791d0d881b23882e78ebe8da6e93ae7151915255d6102d4a1221",
+      "bytes": 2929508
+    },
+    {
+      "archive_member": "data/images/G1/G1_P03_after_IMG_1949.jpg",
+      "stored_path": "images/G1/G1_P03_after_IMG_1949.jpg",
+      "sha256": "f9642ff95d59a35c09649d29fcf9fd02b6ea87fa56baf86fe50ee9f5efaf292b",
+      "bytes": 2901834
+    },
+    {
+      "archive_member": "data/images/G1/G1_P03_before_IMG_1948.jpg",
+      "stored_path": "images/G1/G1_P03_before_IMG_1948.jpg",
+      "sha256": "cebc9e49e71cd1dc9f8602f70f2cd6d82aa0d5a09fc0606e4e0fb4fffa239444",
+      "bytes": 2893050
+    },
+    {
+      "archive_member": "data/images/G1/G1_P04_after_IMG_1951.jpg",
+      "stored_path": "images/G1/G1_P04_after_IMG_1951.jpg",
+      "sha256": "a78de0f2c256c538058bbe326880206d697a0fcb3a16d26de6f3a170a401d572",
+      "bytes": 2973289
+    },
+    {
+      "archive_member": "data/images/G1/G1_P04_before_IMG_1950.jpg",
+      "stored_path": "images/G1/G1_P04_before_IMG_1950.jpg",
+      "sha256": "12ab0791873047c4a8ae07cec8762617e5ce60301c0e340a0e9f9bfd22cfa81a",
+      "bytes": 2996917
+    },
+    {
+      "archive_member": "data/images/G1/G1_P05_after_IMG_1953.jpg",
+      "stored_path": "images/G1/G1_P05_after_IMG_1953.jpg",
+      "sha256": "bfc26e6872260e2596d84c81457d594c463890f174ce43f96d459cc99f190b40",
+      "bytes": 2908406
+    },
+    {
+      "archive_member": "data/images/G1/G1_P05_before_IMG_1952.jpg",
+      "stored_path": "images/G1/G1_P05_before_IMG_1952.jpg",
+      "sha256": "6c346f3faebe448523682ab039485484bea6c8248c5dae692e6fe41d202593b0",
+      "bytes": 3004866
+    },
+    {
+      "archive_member": "data/images/G1/G1_P06_after_IMG_1955.jpg",
+      "stored_path": "images/G1/G1_P06_after_IMG_1955.jpg",
+      "sha256": "ea3c51dafaf4e30c154aa135b7a769b86899154d4ffcfc577bd6a4dc30a1654a",
+      "bytes": 2977839
+    },
+    {
+      "archive_member": "data/images/G1/G1_P06_before_IMG_1954.jpg",
+      "stored_path": "images/G1/G1_P06_before_IMG_1954.jpg",
+      "sha256": "aa85c8f54dab8dca2b497031493d776aebc736af06b16c44758c7edf3470bc36",
+      "bytes": 2848744
+    },
+    {
+      "archive_member": "data/images/G1/G1_P07_after_IMG_1957.jpg",
+      "stored_path": "images/G1/G1_P07_after_IMG_1957.jpg",
+      "sha256": "aa3fa299927320d8d4d8809fc80af8abf622a8ce0c6626d06f9f525f20556338",
+      "bytes": 2989322
+    },
+    {
+      "archive_member": "data/images/G1/G1_P07_before_IMG_1956.jpg",
+      "stored_path": "images/G1/G1_P07_before_IMG_1956.jpg",
+      "sha256": "c82afae5e73a4b6ba990f670556ca30a630a602a737310616749b10e8ec0dd84",
+      "bytes": 2929601
+    },
+    {
+      "archive_member": "data/images/G1/G1_P08_after_IMG_1959.jpg",
+      "stored_path": "images/G1/G1_P08_after_IMG_1959.jpg",
+      "sha256": "e8f35531ffb100a84bb6734f4aeb4efc3bc3eac5d0f5eed8ef52b317d9677cf1",
+      "bytes": 2992853
+    },
+    {
+      "archive_member": "data/images/G1/G1_P08_before_IMG_1958.jpg",
+      "stored_path": "images/G1/G1_P08_before_IMG_1958.jpg",
+      "sha256": "8f261a37ec7e3230a0a579701d12684f5304780735b2283e417ca5e7d22baf66",
+      "bytes": 2956082
+    },
+    {
+      "archive_member": "data/images/G1/G1_P09_after_IMG_1961.jpg",
+      "stored_path": "images/G1/G1_P09_after_IMG_1961.jpg",
+      "sha256": "62c63ff0147a919a9ea05b0d46f60601a5a5cd61656fcfdb2820d1854acf98ad",
+      "bytes": 2814509
+    },
+    {
+      "archive_member": "data/images/G1/G1_P09_before_IMG_1960.jpg",
+      "stored_path": "images/G1/G1_P09_before_IMG_1960.jpg",
+      "sha256": "894482f637bb767d4d74b5e2c4ae5a8111114bea78ded658e28190a12d3c9a99",
+      "bytes": 3012763
+    },
+    {
+      "archive_member": "data/images/G1/G1_P10_after_IMG_1963.jpg",
+      "stored_path": "images/G1/G1_P10_after_IMG_1963.jpg",
+      "sha256": "a40db39d36bb4d4f74401ab86f1f546a289c9d26c639a5855acdb9c52fadb6b8",
+      "bytes": 2821820
+    },
+    {
+      "archive_member": "data/images/G1/G1_P10_before_IMG_1962.jpg",
+      "stored_path": "images/G1/G1_P10_before_IMG_1962.jpg",
+      "sha256": "4aabc36cd077b339b9a04d686c159216bfe9562e2877ab7ef0f125e6fe867955",
+      "bytes": 2792593
+    },
+    {
+      "archive_member": "data/images/G2/G2_P01_after_IMG_1978.jpg",
+      "stored_path": "images/G2/G2_P01_after_IMG_1978.jpg",
+      "sha256": "630733bec285f6a8553c04c34f80e096ea0e956d7eab8bfddcab13deb8c5238a",
+      "bytes": 2852868
+    },
+    {
+      "archive_member": "data/images/G2/G2_P01_before_IMG_1977.jpg",
+      "stored_path": "images/G2/G2_P01_before_IMG_1977.jpg",
+      "sha256": "2363f35661783f822c927336b2c8b061137081c7bee84d74f23166498d601112",
+      "bytes": 2837805
+    },
+    {
+      "archive_member": "data/images/G2/G2_P02_after_IMG_1980.jpg",
+      "stored_path": "images/G2/G2_P02_after_IMG_1980.jpg",
+      "sha256": "542371344ddf24d34e2da045220eaf84e5c053cff15804bf5d37c13faeab92ec",
+      "bytes": 2787269
+    },
+    {
+      "archive_member": "data/images/G2/G2_P02_before_IMG_1979.jpg",
+      "stored_path": "images/G2/G2_P02_before_IMG_1979.jpg",
+      "sha256": "f0cbb57e7db248e2cfa7b38b2539d73162a3c250e34b20f6d1c47a300154c469",
+      "bytes": 2855500
+    },
+    {
+      "archive_member": "data/images/G2/G2_P03_after_IMG_1982.jpg",
+      "stored_path": "images/G2/G2_P03_after_IMG_1982.jpg",
+      "sha256": "775dd8acef534c588bbda221ffda3d002431cd59c618829a1ec5221a906b53d6",
+      "bytes": 2846981
+    },
+    {
+      "archive_member": "data/images/G2/G2_P03_before_IMG_1981.jpg",
+      "stored_path": "images/G2/G2_P03_before_IMG_1981.jpg",
+      "sha256": "926eac93fbf33c48e232886f8bf6d365306dd48bb2e4de929d9e6ba5570564ad",
+      "bytes": 2822211
+    },
+    {
+      "archive_member": "data/images/G2/G2_P04_after_IMG_1985.jpg",
+      "stored_path": "images/G2/G2_P04_after_IMG_1985.jpg",
+      "sha256": "0b94985fc88f2abf4149187723cb1f8a58be90a5c965872d8c00048b5b11ad30",
+      "bytes": 2779148
+    },
+    {
+      "archive_member": "data/images/G2/G2_P04_before_IMG_1984.jpg",
+      "stored_path": "images/G2/G2_P04_before_IMG_1984.jpg",
+      "sha256": "f3c51785834640148e7c356ae106b8fc5dd922d2c2a4348a41fa57242dd247c8",
+      "bytes": 2908823
+    },
+    {
+      "archive_member": "data/images/G2/G2_P05_after_IMG_1987.jpg",
+      "stored_path": "images/G2/G2_P05_after_IMG_1987.jpg",
+      "sha256": "5f92b89ea6882e4eb5b882b03289bccb2b76ce8c04562c537e0d135c794756e8",
+      "bytes": 2916239
+    },
+    {
+      "archive_member": "data/images/G2/G2_P05_before_IMG_1986.jpg",
+      "stored_path": "images/G2/G2_P05_before_IMG_1986.jpg",
+      "sha256": "825b390f25c856fa726c8a8d5e94c63bb7bed59aaaf46a38135bc2686d9491e0",
+      "bytes": 2823602
+    },
+    {
+      "archive_member": "data/images/G2/G2_P06_after_IMG_1989.jpg",
+      "stored_path": "images/G2/G2_P06_after_IMG_1989.jpg",
+      "sha256": "43cd10bee44f7671574718e591bcfb4d73dc7fe5c577095622ae0e089295a82d",
+      "bytes": 2912865
+    },
+    {
+      "archive_member": "data/images/G2/G2_P06_before_IMG_1988.jpg",
+      "stored_path": "images/G2/G2_P06_before_IMG_1988.jpg",
+      "sha256": "f0dc469cf7c5d071bd982ca99b6d2270e7604725cfc8d618bd89ddd6a350c3f4",
+      "bytes": 2840644
+    },
+    {
+      "archive_member": "data/images/G2/G2_P07_after_IMG_1991.jpg",
+      "stored_path": "images/G2/G2_P07_after_IMG_1991.jpg",
+      "sha256": "6dfcc1eab26699b51a0702cbfe3b4fbe6d52da212f841b61b575d74ba74ea014",
+      "bytes": 2671252
+    },
+    {
+      "archive_member": "data/images/G2/G2_P07_before_IMG_1990.jpg",
+      "stored_path": "images/G2/G2_P07_before_IMG_1990.jpg",
+      "sha256": "c44280b5423cb9193bde099628f732f9333c17dd21c1678695c14fd43bed7ce8",
+      "bytes": 2791063
+    },
+    {
+      "archive_member": "data/images/G2/G2_P08_after_IMG_1993.jpg",
+      "stored_path": "images/G2/G2_P08_after_IMG_1993.jpg",
+      "sha256": "4fd9e691d6a7df4c34e93c8d2ca1bfddbe1be91e278e8c8b8facae9fc14874dc",
+      "bytes": 2859268
+    },
+    {
+      "archive_member": "data/images/G2/G2_P08_before_IMG_1992.jpg",
+      "stored_path": "images/G2/G2_P08_before_IMG_1992.jpg",
+      "sha256": "b2d84b31ffb45f7e3e6cf24f332cb6393f4567d70f9966ebfc6fedfe0cd96659",
+      "bytes": 2742671
+    },
+    {
+      "archive_member": "data/images/G2/G2_P09_after_IMG_1995.jpg",
+      "stored_path": "images/G2/G2_P09_after_IMG_1995.jpg",
+      "sha256": "c63cf46d9e2d9d155d2f9cdd7f6e6d1b9315258ccc6104feb8c050ae9f18b1a1",
+      "bytes": 2694102
+    },
+    {
+      "archive_member": "data/images/G2/G2_P09_before_IMG_1994.jpg",
+      "stored_path": "images/G2/G2_P09_before_IMG_1994.jpg",
+      "sha256": "6c7fc77dcafd7c24ec60a756d9e243d8e11d7549286d8460cf3aba6fd414d37e",
+      "bytes": 2723782
+    },
+    {
+      "archive_member": "data/images/G2/G2_P10_after_IMG_1997.jpg",
+      "stored_path": "images/G2/G2_P10_after_IMG_1997.jpg",
+      "sha256": "cef6e2497aa922c011a0b1e0eb8268a0820efe0605de4a0f8f8e046f4423a478",
+      "bytes": 2787858
+    },
+    {
+      "archive_member": "data/images/G2/G2_P10_before_IMG_1996.jpg",
+      "stored_path": "images/G2/G2_P10_before_IMG_1996.jpg",
+      "sha256": "d3970eb0f2c851119d3078c7c9cae70ffd16fa9552b39a2c519c52a16c01e39b",
+      "bytes": 2788290
+    },
+    {
+      "archive_member": "data/images/G3/G3_P01_after_IMG_1999.jpg",
+      "stored_path": "images/G3/G3_P01_after_IMG_1999.jpg",
+      "sha256": "391a5d3fa5a662e90b738e7d3bf2ad21d18c6b07555cad8ac892751bfa5a26f0",
+      "bytes": 3034349
+    },
+    {
+      "archive_member": "data/images/G3/G3_P01_before_IMG_1998.jpg",
+      "stored_path": "images/G3/G3_P01_before_IMG_1998.jpg",
+      "sha256": "a753eb5e19ae6e8c3cc25607a917e9b4e58db7b551ba442fbdec4fab7310eb55",
+      "bytes": 2998372
+    },
+    {
+      "archive_member": "data/images/G3/G3_P02_after_IMG_2002.jpg",
+      "stored_path": "images/G3/G3_P02_after_IMG_2002.jpg",
+      "sha256": "b800ebf54b02b994d11542d8cceacbc909008aaca3461c93b82da6d595f7e98a",
+      "bytes": 2988126
+    },
+    {
+      "archive_member": "data/images/G3/G3_P02_before_IMG_2001.jpg",
+      "stored_path": "images/G3/G3_P02_before_IMG_2001.jpg",
+      "sha256": "e60eaaf7a72685fb1c813cb2cfec9d8e3a813813b4f6edd623e28885bdbd97df",
+      "bytes": 3035315
+    },
+    {
+      "archive_member": "data/images/G3/G3_P03_after_IMG_2004.jpg",
+      "stored_path": "images/G3/G3_P03_after_IMG_2004.jpg",
+      "sha256": "6625b709af0e252b699e5501fffcdd57ab267332b42bdbbbed4b37a3ad6b8ffe",
+      "bytes": 3007853
+    },
+    {
+      "archive_member": "data/images/G3/G3_P03_before_IMG_2003.jpg",
+      "stored_path": "images/G3/G3_P03_before_IMG_2003.jpg",
+      "sha256": "9a0dec309f22da0a77b5b950bd5e0a6a37c879620b41fe252d27e2391944283d",
+      "bytes": 2998084
+    },
+    {
+      "archive_member": "data/images/G3/G3_P04_after_IMG_2006.jpg",
+      "stored_path": "images/G3/G3_P04_after_IMG_2006.jpg",
+      "sha256": "bb772c15e7fdbd0bc300501e64d76795631121a32d71f39249a1ad7fbe2452b6",
+      "bytes": 2991375
+    },
+    {
+      "archive_member": "data/images/G3/G3_P04_before_IMG_2005.jpg",
+      "stored_path": "images/G3/G3_P04_before_IMG_2005.jpg",
+      "sha256": "8afae0a4a3f71316c4f6c5785cee126d595d1dedaf34afba322505ae293d2396",
+      "bytes": 2987024
+    },
+    {
+      "archive_member": "data/images/G3/G3_P05_after_IMG_2008.jpg",
+      "stored_path": "images/G3/G3_P05_after_IMG_2008.jpg",
+      "sha256": "c2ed16f545798cca716d3ccc8ec670c43798029c98aec31545d29fbcdd7802e5",
+      "bytes": 3013785
+    },
+    {
+      "archive_member": "data/images/G3/G3_P05_before_IMG_2007.jpg",
+      "stored_path": "images/G3/G3_P05_before_IMG_2007.jpg",
+      "sha256": "14295eaec3d13ec815fee16e4c60e8ce155f125193449b3e4c5a7c2a02e561da",
+      "bytes": 3002954
+    },
+    {
+      "archive_member": "data/images/G3/G3_P06_after_IMG_2010.jpg",
+      "stored_path": "images/G3/G3_P06_after_IMG_2010.jpg",
+      "sha256": "b5be018fecd1d038b98fd19c3136a267979afbd623da25cfd472588cee2ed8bd",
+      "bytes": 2976345
+    },
+    {
+      "archive_member": "data/images/G3/G3_P06_before_IMG_2009.jpg",
+      "stored_path": "images/G3/G3_P06_before_IMG_2009.jpg",
+      "sha256": "d6045b8c2dbbcefe43cde73ef010c8655700b5afb629f0e10b62e326614f9c00",
+      "bytes": 3017604
+    },
+    {
+      "archive_member": "data/images/G3/G3_P07_after_IMG_2012.jpg",
+      "stored_path": "images/G3/G3_P07_after_IMG_2012.jpg",
+      "sha256": "3b8eedbcf07ced609ba0a8edc0611141acaa5c92b5c5a27b115f2dca21a32e8e",
+      "bytes": 2976696
+    },
+    {
+      "archive_member": "data/images/G3/G3_P07_before_IMG_2011.jpg",
+      "stored_path": "images/G3/G3_P07_before_IMG_2011.jpg",
+      "sha256": "89b3373f4cd776567f63e7cf8e38092cb148d3bf39661bb4caeab77dd982b389",
+      "bytes": 2987836
+    },
+    {
+      "archive_member": "data/images/G3/G3_P08_after_IMG_2014.jpg",
+      "stored_path": "images/G3/G3_P08_after_IMG_2014.jpg",
+      "sha256": "2a554f7b27d030ed4cbc1f75feca31df3106781fab03a34f03ba4c0ab601338e",
+      "bytes": 2961786
+    },
+    {
+      "archive_member": "data/images/G3/G3_P08_before_IMG_2013.jpg",
+      "stored_path": "images/G3/G3_P08_before_IMG_2013.jpg",
+      "sha256": "c77d9b699271f2953f4b12b8d1f05186d14578cd8ebb1b729e578155451ef045",
+      "bytes": 2927533
+    },
+    {
+      "archive_member": "data/images/G3/G3_P09_after_IMG_2016.jpg",
+      "stored_path": "images/G3/G3_P09_after_IMG_2016.jpg",
+      "sha256": "6b5c8fd0456b345f469457032ef1df6b9b3ff59181abc92c8d2bd5e127ad18f0",
+      "bytes": 2750238
+    },
+    {
+      "archive_member": "data/images/G3/G3_P09_before_IMG_2015.jpg",
+      "stored_path": "images/G3/G3_P09_before_IMG_2015.jpg",
+      "sha256": "a6295b228603c29db604759970476905439890e8e03a1ba0bcc510e544301770",
+      "bytes": 2809959
+    },
+    {
+      "archive_member": "data/images/G3/G3_P10_after_IMG_2018.jpg",
+      "stored_path": "images/G3/G3_P10_after_IMG_2018.jpg",
+      "sha256": "918de6d019805914265a59f3bba2c0f999bcff41dfae06c10d6effc70a24ed28",
+      "bytes": 2714512
+    },
+    {
+      "archive_member": "data/images/G3/G3_P10_before_IMG_2017.jpg",
+      "stored_path": "images/G3/G3_P10_before_IMG_2017.jpg",
+      "sha256": "a7128ff467eebaf4202f1f2ce20c97a0a35226b4a6717a9d6c635de982aae9a3",
+      "bytes": 2860539
+    },
+    {
+      "archive_member": "data/images/G4/G4_P01_after_IMG_2020.jpg",
+      "stored_path": "images/G4/G4_P01_after_IMG_2020.jpg",
+      "sha256": "98b158d5c3cf61bc38bb26427de7c5b356de00ebdba31b271ee253bc6905bd96",
+      "bytes": 2219193
+    },
+    {
+      "archive_member": "data/images/G4/G4_P01_before_IMG_2019.jpg",
+      "stored_path": "images/G4/G4_P01_before_IMG_2019.jpg",
+      "sha256": "9d1468e41603ee84fc5975a0a0387b5cdf15b575ec4e3a51b6a17532e4e79a4a",
+      "bytes": 2176466
+    },
+    {
+      "archive_member": "data/images/G4/G4_P02_after_IMG_2022.jpg",
+      "stored_path": "images/G4/G4_P02_after_IMG_2022.jpg",
+      "sha256": "01367866b2301f1b12a1c6eb1971057b8499bbd8ab0f938ef3cab3701779e35d",
+      "bytes": 2274202
+    },
+    {
+      "archive_member": "data/images/G4/G4_P02_before_IMG_2021.jpg",
+      "stored_path": "images/G4/G4_P02_before_IMG_2021.jpg",
+      "sha256": "b0d1939c58fd4adabfa8a6a530aec5b57852e91145c084263b953ba86391983c",
+      "bytes": 2255121
+    },
+    {
+      "archive_member": "data/images/G4/G4_P03_after_IMG_2024.jpg",
+      "stored_path": "images/G4/G4_P03_after_IMG_2024.jpg",
+      "sha256": "96090d3f36000d813d9139d47748d0c4d657a0f36b5124e2c42a9386ce93290f",
+      "bytes": 2243987
+    },
+    {
+      "archive_member": "data/images/G4/G4_P03_before_IMG_2023.jpg",
+      "stored_path": "images/G4/G4_P03_before_IMG_2023.jpg",
+      "sha256": "e831e5f9fe64dc99a84b8c116c4c18d4f156038841a4b70882a11ead0cbb5e5a",
+      "bytes": 2309561
+    },
+    {
+      "archive_member": "data/images/G4/G4_P04_after_IMG_2026.jpg",
+      "stored_path": "images/G4/G4_P04_after_IMG_2026.jpg",
+      "sha256": "7d55ef0f655342435ae138fde96eed8e7236525c95c281db0992dcdf9bc56d5c",
+      "bytes": 2222802
+    },
+    {
+      "archive_member": "data/images/G4/G4_P04_before_IMG_2025.jpg",
+      "stored_path": "images/G4/G4_P04_before_IMG_2025.jpg",
+      "sha256": "e3c7b725c542c5fb8ffe24865acc36dca331fc89aa7eb5bc6eca82cd68940a12",
+      "bytes": 2301111
+    },
+    {
+      "archive_member": "data/images/G4/G4_P05_after_IMG_2028.jpg",
+      "stored_path": "images/G4/G4_P05_after_IMG_2028.jpg",
+      "sha256": "097d5d5c8ef6a313c2c1f5f9b079ee5f9bc0f401edff0dec00d97cebaa0a3347",
+      "bytes": 2317054
+    },
+    {
+      "archive_member": "data/images/G4/G4_P05_before_IMG_2027.jpg",
+      "stored_path": "images/G4/G4_P05_before_IMG_2027.jpg",
+      "sha256": "69703cd7fefeb5e03898a3abd8eb170cdd1a0571b0bdb01661adaa8f18c59ea8",
+      "bytes": 2262486
+    },
+    {
+      "archive_member": "data/images/G4/G4_P06_after_IMG_2030.jpg",
+      "stored_path": "images/G4/G4_P06_after_IMG_2030.jpg",
+      "sha256": "3d02224ddf1e2d552c50c26f17957afa7810a57ca3369cc433912e4c15e2d97e",
+      "bytes": 2311146
+    },
+    {
+      "archive_member": "data/images/G4/G4_P06_before_IMG_2029.jpg",
+      "stored_path": "images/G4/G4_P06_before_IMG_2029.jpg",
+      "sha256": "ca135ceb8acf4af482c75489b6924424b1c2fa710d7cc1e2c2885374f32a4030",
+      "bytes": 2417218
+    },
+    {
+      "archive_member": "data/images/G4/G4_P07_after_IMG_2032.jpg",
+      "stored_path": "images/G4/G4_P07_after_IMG_2032.jpg",
+      "sha256": "23777c21fdebbb7903a3a109941ccac6f6ca22f08e306985974f51543d83a0c0",
+      "bytes": 2313253
+    },
+    {
+      "archive_member": "data/images/G4/G4_P07_before_IMG_2031.jpg",
+      "stored_path": "images/G4/G4_P07_before_IMG_2031.jpg",
+      "sha256": "4145fcf98224e16c5f51b0a892079648f71139bc23975c26316e0502efe05d47",
+      "bytes": 2402500
+    },
+    {
+      "archive_member": "data/images/G4/G4_P08_after_IMG_2034.jpg",
+      "stored_path": "images/G4/G4_P08_after_IMG_2034.jpg",
+      "sha256": "0d8edc4d0e610525f1eb96f2d98c95a1b73e8214c2a489c96db51e64c175fa43",
+      "bytes": 2395644
+    },
+    {
+      "archive_member": "data/images/G4/G4_P08_before_IMG_2033.jpg",
+      "stored_path": "images/G4/G4_P08_before_IMG_2033.jpg",
+      "sha256": "48d02179bc41da8c247103621ad9dac00215109abb84812e419a18b35c8d4aae",
+      "bytes": 2356578
+    },
+    {
+      "archive_member": "data/images/G4/G4_P09_after_IMG_2036.jpg",
+      "stored_path": "images/G4/G4_P09_after_IMG_2036.jpg",
+      "sha256": "1308fbc9738080be1d035286b8c79960b16e53480a87b1abfcadb3a48a950e41",
+      "bytes": 2532711
+    },
+    {
+      "archive_member": "data/images/G4/G4_P09_before_IMG_2035.jpg",
+      "stored_path": "images/G4/G4_P09_before_IMG_2035.jpg",
+      "sha256": "47236be7ac566c1a7e8c9423a7d6fcd6778ac7b7ed31d475eacea334f1e7ae9d",
+      "bytes": 2364087
+    },
+    {
+      "archive_member": "data/images/G4/G4_P10_after_IMG_2038.jpg",
+      "stored_path": "images/G4/G4_P10_after_IMG_2038.jpg",
+      "sha256": "55b13470b575319b709cb074457ae601ec5c5d32bca0158052a92bb115d9aed7",
+      "bytes": 2459397
+    },
+    {
+      "archive_member": "data/images/G4/G4_P10_before_IMG_2037.jpg",
+      "stored_path": "images/G4/G4_P10_before_IMG_2037.jpg",
+      "sha256": "0779e8906c65e651bba3db31c3836dde46d88b79a1dd57e20949294cc63bcfc2",
+      "bytes": 2403734
+    },
+    {
+      "archive_member": "data/images/G5/G5_P01_after_IMG_2040.jpg",
+      "stored_path": "images/G5/G5_P01_after_IMG_2040.jpg",
+      "sha256": "715496b998664c178efe8a7258366c4f31a40c99b1d98426b0b834dcf6b53fc1",
+      "bytes": 2391120
+    },
+    {
+      "archive_member": "data/images/G5/G5_P01_before_IMG_2039.jpg",
+      "stored_path": "images/G5/G5_P01_before_IMG_2039.jpg",
+      "sha256": "751b5269933827cdf638ef3390f78e34ef40adf6b364bf55924a778be3ddc5b5",
+      "bytes": 2666043
+    },
+    {
+      "archive_member": "data/images/G5/G5_P02_after_IMG_2042.jpg",
+      "stored_path": "images/G5/G5_P02_after_IMG_2042.jpg",
+      "sha256": "f556087091e8b2df756631e56e04be7ba260ead64a6402436891a72286e4ebaf",
+      "bytes": 2636689
+    },
+    {
+      "archive_member": "data/images/G5/G5_P02_before_IMG_2041.jpg",
+      "stored_path": "images/G5/G5_P02_before_IMG_2041.jpg",
+      "sha256": "ed3d2c5201668c6ef275a4480e3c418ffc8f7ead23df31d0ceb97fdb0c60bb4a",
+      "bytes": 2665676
+    },
+    {
+      "archive_member": "data/images/G5/G5_P03_after_IMG_2044.jpg",
+      "stored_path": "images/G5/G5_P03_after_IMG_2044.jpg",
+      "sha256": "58cecd4e6ab323fc086f4de8bf161141d2cf2c2de6d489a6ce392daf743dc24b",
+      "bytes": 2601605
+    },
+    {
+      "archive_member": "data/images/G5/G5_P03_before_IMG_2043.jpg",
+      "stored_path": "images/G5/G5_P03_before_IMG_2043.jpg",
+      "sha256": "a1c95808ec184a3dc6bd74dcf8f53a3a9f4147d4f777bbda25eb3ce3897e87ec",
+      "bytes": 2678801
+    },
+    {
+      "archive_member": "data/images/G5/G5_P04_after_IMG_2046.jpg",
+      "stored_path": "images/G5/G5_P04_after_IMG_2046.jpg",
+      "sha256": "3b50fa05d56da48024a577bdf079e2807aeff0dce9f6e5acfb28b7dfad2802fa",
+      "bytes": 2680233
+    },
+    {
+      "archive_member": "data/images/G5/G5_P04_before_IMG_2045.jpg",
+      "stored_path": "images/G5/G5_P04_before_IMG_2045.jpg",
+      "sha256": "cc8e16981f749efefe36cd804be71645dbef16cd7f3a160b88063164a954470e",
+      "bytes": 2616781
+    },
+    {
+      "archive_member": "data/images/G5/G5_P05_after_IMG_2049.jpg",
+      "stored_path": "images/G5/G5_P05_after_IMG_2049.jpg",
+      "sha256": "ba8539512f7843c761f2cb870251d239e608be679c19a73d8404b4ba86eae917",
+      "bytes": 2673502
+    },
+    {
+      "archive_member": "data/images/G5/G5_P05_before_IMG_2048.jpg",
+      "stored_path": "images/G5/G5_P05_before_IMG_2048.jpg",
+      "sha256": "217454b7192ac264c6ebb3cb764ee506b61289cdc5f7288d83b20b0d1ca931dc",
+      "bytes": 2823193
+    },
+    {
+      "archive_member": "data/images/G5/G5_P06_after_IMG_2051.jpg",
+      "stored_path": "images/G5/G5_P06_after_IMG_2051.jpg",
+      "sha256": "e3ae9c820540561e833e545be26762c36ad084909e5c75c42782418db5dea4f1",
+      "bytes": 2633791
+    },
+    {
+      "archive_member": "data/images/G5/G5_P06_before_IMG_2050.jpg",
+      "stored_path": "images/G5/G5_P06_before_IMG_2050.jpg",
+      "sha256": "979f80d94d5c9320cb4ec013f13f47310bc6318a036e36ba439829455a9ee741",
+      "bytes": 2714582
+    },
+    {
+      "archive_member": "data/images/G5/G5_P07_after_IMG_2053.jpg",
+      "stored_path": "images/G5/G5_P07_after_IMG_2053.jpg",
+      "sha256": "e7e371d148fdff7577e541f5d34d2dd996c974b7c40500e2ea772f3a81943d2b",
+      "bytes": 2594973
+    },
+    {
+      "archive_member": "data/images/G5/G5_P07_before_IMG_2052.jpg",
+      "stored_path": "images/G5/G5_P07_before_IMG_2052.jpg",
+      "sha256": "97370e2c7249b106d822f2582bc5c6dcea3124d087715dab590e6a67edbf8cd8",
+      "bytes": 2621637
+    },
+    {
+      "archive_member": "data/images/G5/G5_P08_after_IMG_2055.jpg",
+      "stored_path": "images/G5/G5_P08_after_IMG_2055.jpg",
+      "sha256": "fe1bfac1a61f58245e23702cdf25cb3a244c3692ee322889889599a531e0590d",
+      "bytes": 2671814
+    },
+    {
+      "archive_member": "data/images/G5/G5_P08_before_IMG_2054.jpg",
+      "stored_path": "images/G5/G5_P08_before_IMG_2054.jpg",
+      "sha256": "2671ddbdc11b22fc2969f02eea2659413b38b013aafd1f03335e9cc1e9f4b0b7",
+      "bytes": 2606781
+    },
+    {
+      "archive_member": "data/images/G5/G5_P09_after_IMG_2057.jpg",
+      "stored_path": "images/G5/G5_P09_after_IMG_2057.jpg",
+      "sha256": "68794707f04f17f832c7cb0602b0ccc7674094640f4749409e6b9ea56b7c9bec",
+      "bytes": 2574577
+    },
+    {
+      "archive_member": "data/images/G5/G5_P09_before_IMG_2056.jpg",
+      "stored_path": "images/G5/G5_P09_before_IMG_2056.jpg",
+      "sha256": "e2c62a8f47380c67260db16e7183e567043952f27e9a9304bddfcfd60b91ab22",
+      "bytes": 2701198
+    },
+    {
+      "archive_member": "data/images/G5/G5_P10_after_IMG_2059.jpg",
+      "stored_path": "images/G5/G5_P10_after_IMG_2059.jpg",
+      "sha256": "c0e1d457e58dbeef043ad7e319cef22b56409dce5acc30f45bb65880793d5d49",
+      "bytes": 2658322
+    },
+    {
+      "archive_member": "data/images/G5/G5_P10_before_IMG_2058.jpg",
+      "stored_path": "images/G5/G5_P10_before_IMG_2058.jpg",
+      "sha256": "49d14b73f8079b09624bcb1c8c1b7b72f5e85ec92feb0a8b1e567e6298b3ac62",
+      "bytes": 2598329
+    },
+    {
+      "archive_member": "data/labels/G1/G1_P01_after_IMG_1938.txt",
+      "stored_path": "labels/G1/G1_P01_after_IMG_1938.txt",
+      "sha256": "103ecea4fce18044040b270625a3a81098736f8eb3b0dc735195f2eff773786d",
+      "bytes": 477
+    },
+    {
+      "archive_member": "data/labels/G1/G1_P01_before_IMG_1937.txt",
+      "stored_path": "labels/G1/G1_P01_before_IMG_1937.txt",
+      "sha256": "f4f67b52434becd488d8057bdfc3d7bef699459bc6f5d9fc13a805a2f43a0a38",
+      "bytes": 474
+    },
+    {
+      "archive_member": "data/labels/G1/G1_P02_after_IMG_1947.txt",
+      "stored_path": "labels/G1/G1_P02_after_IMG_1947.txt",
+      "sha256": "5127e128e297394af13aa3cee050db6b3aa622d987eb26d0e4aa7864fb11a941",
+      "bytes": 475
+    },
+    {
+      "archive_member": "data/labels/G1/G1_P02_before_IMG_1946.txt",
+      "stored_path": "labels/G1/G1_P02_before_IMG_1946.txt",
+      "sha256": "14277a85ad7fb2e8df7fa348975d80ffbcc55aece8741484b2f2994a560b92d4",
+      "bytes": 476
+    },
+    {
+      "archive_member": "data/labels/G1/G1_P03_after_IMG_1949.txt",
+      "stored_path": "labels/G1/G1_P03_after_IMG_1949.txt",
+      "sha256": "27ecc638f7de6c376ac71f22a24b0b4a56caafe88cc80034fea54190c87f4b8f",
+      "bytes": 471
+    },
+    {
+      "archive_member": "data/labels/G1/G1_P03_before_IMG_1948.txt",
+      "stored_path": "labels/G1/G1_P03_before_IMG_1948.txt",
+      "sha256": "26e996e10e2b037dcb27491b872ec58ab67164f537e405dc295c7f8dff9e0f9c",
+      "bytes": 478
+    },
+    {
+      "archive_member": "data/labels/G1/G1_P04_after_IMG_1951.txt",
+      "stored_path": "labels/G1/G1_P04_after_IMG_1951.txt",
+      "sha256": "b72695215658d6e3964b211285f8fc1fea40d606afc93349e3e0eb7d0121390d",
+      "bytes": 452
+    },
+    {
+      "archive_member": "data/labels/G1/G1_P04_before_IMG_1950.txt",
+      "stored_path": "labels/G1/G1_P04_before_IMG_1950.txt",
+      "sha256": "218a4e7c9f207eb8e0ca365067b1e73438608bf3639024e304dc8ae8aa0b0091",
+      "bytes": 479
+    },
+    {
+      "archive_member": "data/labels/G1/G1_P05_after_IMG_1953.txt",
+      "stored_path": "labels/G1/G1_P05_after_IMG_1953.txt",
+      "sha256": "4bbe3b49989758e028e068725fac1ae208ff73ba93f55803b0e6fedf3785afad",
+      "bytes": 467
+    },
+    {
+      "archive_member": "data/labels/G1/G1_P05_before_IMG_1952.txt",
+      "stored_path": "labels/G1/G1_P05_before_IMG_1952.txt",
+      "sha256": "2e8609621c1491fc5408c8f9c276ceb08353b2066921c85484961896a962de98",
+      "bytes": 470
+    },
+    {
+      "archive_member": "data/labels/G1/G1_P06_after_IMG_1955.txt",
+      "stored_path": "labels/G1/G1_P06_after_IMG_1955.txt",
+      "sha256": "e6edf9f476f921053a3735c5f883cc1fd9a61bd513e32d9084f8f01832f268cf",
+      "bytes": 480
+    },
+    {
+      "archive_member": "data/labels/G1/G1_P06_before_IMG_1954.txt",
+      "stored_path": "labels/G1/G1_P06_before_IMG_1954.txt",
+      "sha256": "cf4392cc0fa31e390fb7e9abe8aa774fd1e77a97b4c777ca9e5268c7b858cf9b",
+      "bytes": 465
+    },
+    {
+      "archive_member": "data/labels/G1/G1_P07_after_IMG_1957.txt",
+      "stored_path": "labels/G1/G1_P07_after_IMG_1957.txt",
+      "sha256": "b8ef7e49dc72d92f4bf00f784b48ea2e2876fd8af327e119ae7f8883c2e5c86e",
+      "bytes": 479
+    },
+    {
+      "archive_member": "data/labels/G1/G1_P07_before_IMG_1956.txt",
+      "stored_path": "labels/G1/G1_P07_before_IMG_1956.txt",
+      "sha256": "ee3fa19f243b23b8bd01e74d964fdd6e726db780570363326fb0e0268888d110",
+      "bytes": 480
+    },
+    {
+      "archive_member": "data/labels/G1/G1_P08_after_IMG_1959.txt",
+      "stored_path": "labels/G1/G1_P08_after_IMG_1959.txt",
+      "sha256": "3213d50c83918228bf58ac7a4749269c45f46b96ac8d1496b9a1b4fd744f147c",
+      "bytes": 477
+    },
+    {
+      "archive_member": "data/labels/G1/G1_P08_before_IMG_1958.txt",
+      "stored_path": "labels/G1/G1_P08_before_IMG_1958.txt",
+      "sha256": "53ae10ecc8236c0ca2665eaae1c560861d51562b96c8fe4080b9a1fadcbd3547",
+      "bytes": 400
+    },
+    {
+      "archive_member": "data/labels/G1/G1_P09_after_IMG_1961.txt",
+      "stored_path": "labels/G1/G1_P09_after_IMG_1961.txt",
+      "sha256": "17ddf3e278a82e6a20e5369a84efcb6f1792cc3858104edca2cb0d1290206764",
+      "bytes": 240
+    },
+    {
+      "archive_member": "data/labels/G1/G1_P09_before_IMG_1960.txt",
+      "stored_path": "labels/G1/G1_P09_before_IMG_1960.txt",
+      "sha256": "352299325f9fb9ae872519621703809422bec7e46ba6e27c2abf811b9b8325c0",
+      "bytes": 297
+    },
+    {
+      "archive_member": "data/labels/G1/G1_P10_after_IMG_1963.txt",
+      "stored_path": "labels/G1/G1_P10_after_IMG_1963.txt",
+      "sha256": "7d3c7550147484cf9406e0cb760be54d50089475dcbffad13f5acdd581bc0ace",
+      "bytes": 150
+    },
+    {
+      "archive_member": "data/labels/G1/G1_P10_before_IMG_1962.txt",
+      "stored_path": "labels/G1/G1_P10_before_IMG_1962.txt",
+      "sha256": "3a282dcda371ed787989a579726ae165dab28b85bc626673d4f1cc25147f0bb3",
+      "bytes": 238
+    },
+    {
+      "archive_member": "data/labels/G2/G2_P01_after_IMG_1978.txt",
+      "stored_path": "labels/G2/G2_P01_after_IMG_1978.txt",
+      "sha256": "892acddfc01dbc7a1365217c699eed75e9bdfb6b7763ce04071b6257b9ba35c2",
+      "bytes": 461
+    },
+    {
+      "archive_member": "data/labels/G2/G2_P01_before_IMG_1977.txt",
+      "stored_path": "labels/G2/G2_P01_before_IMG_1977.txt",
+      "sha256": "6636cd093d7d11fa4e19904b8a839b1eb97dd8ecafa54b754b6cdb2992b6f8f7",
+      "bytes": 482
+    },
+    {
+      "archive_member": "data/labels/G2/G2_P02_after_IMG_1980.txt",
+      "stored_path": "labels/G2/G2_P02_after_IMG_1980.txt",
+      "sha256": "96e878209798947cf081d274c95b5ab48eec13e36521803a4892d9bf44b23500",
+      "bytes": 461
+    },
+    {
+      "archive_member": "data/labels/G2/G2_P02_before_IMG_1979.txt",
+      "stored_path": "labels/G2/G2_P02_before_IMG_1979.txt",
+      "sha256": "3f4884b2e5a8c7453d3359473653192555ceb4ec3ec5f6f14106b257d2809070",
+      "bytes": 465
+    },
+    {
+      "archive_member": "data/labels/G2/G2_P03_after_IMG_1982.txt",
+      "stored_path": "labels/G2/G2_P03_after_IMG_1982.txt",
+      "sha256": "41e7a94fba85bc0d5e23f182cad66cba9ec40387d2e0c890ec73c78655d0d1f9",
+      "bytes": 480
+    },
+    {
+      "archive_member": "data/labels/G2/G2_P03_before_IMG_1981.txt",
+      "stored_path": "labels/G2/G2_P03_before_IMG_1981.txt",
+      "sha256": "f34b46cf1ac2bdf5d7b9a8d3df5c491a26b33a9a4218685c283a63df64b8b347",
+      "bytes": 468
+    },
+    {
+      "archive_member": "data/labels/G2/G2_P04_after_IMG_1985.txt",
+      "stored_path": "labels/G2/G2_P04_after_IMG_1985.txt",
+      "sha256": "81aa63be3fe76e5100cacc668abc5f0da1a887e7dca9a0577a25027faac51ba0",
+      "bytes": 397
+    },
+    {
+      "archive_member": "data/labels/G2/G2_P04_before_IMG_1984.txt",
+      "stored_path": "labels/G2/G2_P04_before_IMG_1984.txt",
+      "sha256": "8c9fc0c3bd3fd9004847aa98245ee7412af7502429fefa0e1eb58eefe5b7d869",
+      "bytes": 402
+    },
+    {
+      "archive_member": "data/labels/G2/G2_P05_after_IMG_1987.txt",
+      "stored_path": "labels/G2/G2_P05_after_IMG_1987.txt",
+      "sha256": "d867a6b59057859e857db149a17560258f4007dbf1ade7282f7bc85ceef9a08c",
+      "bytes": 400
+    },
+    {
+      "archive_member": "data/labels/G2/G2_P05_before_IMG_1986.txt",
+      "stored_path": "labels/G2/G2_P05_before_IMG_1986.txt",
+      "sha256": "a5bac77d0a8e03b0fb38304cf836e02af13f916a91eb02fc5550234cd052f2ea",
+      "bytes": 394
+    },
+    {
+      "archive_member": "data/labels/G2/G2_P06_after_IMG_1989.txt",
+      "stored_path": "labels/G2/G2_P06_after_IMG_1989.txt",
+      "sha256": "a27c1010746cd0f33885753dd431e7fcfaea667fcd137d396781685479a1fd31",
+      "bytes": 317
+    },
+    {
+      "archive_member": "data/labels/G2/G2_P06_before_IMG_1988.txt",
+      "stored_path": "labels/G2/G2_P06_before_IMG_1988.txt",
+      "sha256": "91f3dfd73a75d2375b4cd009f3503405dd5c4cdc696c6a87743b821955780a0b",
+      "bytes": 316
+    },
+    {
+      "archive_member": "data/labels/G2/G2_P07_after_IMG_1991.txt",
+      "stored_path": "labels/G2/G2_P07_after_IMG_1991.txt",
+      "sha256": "0f4e1db28d45861743ce282195be1ba45e94e9b943c86d76a92d9ebc0b2983e5",
+      "bytes": 242
+    },
+    {
+      "archive_member": "data/labels/G2/G2_P07_before_IMG_1990.txt",
+      "stored_path": "labels/G2/G2_P07_before_IMG_1990.txt",
+      "sha256": "321442552023a4b171e4519f977d1486804abe3570caeac9548f38de52d1dbc5",
+      "bytes": 242
+    },
+    {
+      "archive_member": "data/labels/G2/G2_P08_after_IMG_1993.txt",
+      "stored_path": "labels/G2/G2_P08_after_IMG_1993.txt",
+      "sha256": "c338eb9ac4b21cf84c454747df007d10585f9756cfb6f92d4a74b1bbd28f7092",
+      "bytes": 240
+    },
+    {
+      "archive_member": "data/labels/G2/G2_P08_before_IMG_1992.txt",
+      "stored_path": "labels/G2/G2_P08_before_IMG_1992.txt",
+      "sha256": "d9f1d7bcd2e4ec037d3e641fff0d1b70c865e1e07009ad714440c222f7b06e43",
+      "bytes": 159
+    },
+    {
+      "archive_member": "data/labels/G2/G2_P09_after_IMG_1995.txt",
+      "stored_path": "labels/G2/G2_P09_after_IMG_1995.txt",
+      "sha256": "a54eab636c477e603792d7e1704e25350150ec278de41de8b1592424da5dba41",
+      "bytes": 159
+    },
+    {
+      "archive_member": "data/labels/G2/G2_P09_before_IMG_1994.txt",
+      "stored_path": "labels/G2/G2_P09_before_IMG_1994.txt",
+      "sha256": "ccd3aa0d2abc08a3e87176258bd27acbadcfa0359e880260b2df997499c14b72",
+      "bytes": 239
+    },
+    {
+      "archive_member": "data/labels/G2/G2_P10_after_IMG_1997.txt",
+      "stored_path": "labels/G2/G2_P10_after_IMG_1997.txt",
+      "sha256": "42dd521c6af9553db200f9301a04506096c27e53c4d11ed0f98042958d07ea2a",
+      "bytes": 156
+    },
+    {
+      "archive_member": "data/labels/G2/G2_P10_before_IMG_1996.txt",
+      "stored_path": "labels/G2/G2_P10_before_IMG_1996.txt",
+      "sha256": "15cc2f2a0a166783b100d58e975a2e16bacf634acabe7a9cdea3268536297d3c",
+      "bytes": 226
+    },
+    {
+      "archive_member": "data/labels/G3/G3_P01_after_IMG_1999.txt",
+      "stored_path": "labels/G3/G3_P01_after_IMG_1999.txt",
+      "sha256": "4fd0089f52466b202b868eb99786418298da78edd7ec546507ecd1c2a0c67a10",
+      "bytes": 477
+    },
+    {
+      "archive_member": "data/labels/G3/G3_P01_before_IMG_1998.txt",
+      "stored_path": "labels/G3/G3_P01_before_IMG_1998.txt",
+      "sha256": "d0caa58e36dc0745d55f45cd31d1a7a0bcc1369863b1f023cc4aa70b8a6eed9d",
+      "bytes": 479
+    },
+    {
+      "archive_member": "data/labels/G3/G3_P02_after_IMG_2002.txt",
+      "stored_path": "labels/G3/G3_P02_after_IMG_2002.txt",
+      "sha256": "64795853e3ee3c3e8c1f22a1dc202db5599f3fe4d3c0abdfd22b26129a1eca1f",
+      "bytes": 477
+    },
+    {
+      "archive_member": "data/labels/G3/G3_P02_before_IMG_2001.txt",
+      "stored_path": "labels/G3/G3_P02_before_IMG_2001.txt",
+      "sha256": "0da80382ff66ec33894a4a83248fa190cca9577cd6f2cd2f8698933dfeba3434",
+      "bytes": 478
+    },
+    {
+      "archive_member": "data/labels/G3/G3_P03_after_IMG_2004.txt",
+      "stored_path": "labels/G3/G3_P03_after_IMG_2004.txt",
+      "sha256": "f65f7a80e2870c4adacc1bda5efb046d718d9a84a5db675a92a1576d1d28be15",
+      "bytes": 480
+    },
+    {
+      "archive_member": "data/labels/G3/G3_P03_before_IMG_2003.txt",
+      "stored_path": "labels/G3/G3_P03_before_IMG_2003.txt",
+      "sha256": "508b2bb018dfbf369e8096b03884fdd6c93fabe50a0133262b2257b99ead30f9",
+      "bytes": 480
+    },
+    {
+      "archive_member": "data/labels/G3/G3_P04_after_IMG_2006.txt",
+      "stored_path": "labels/G3/G3_P04_after_IMG_2006.txt",
+      "sha256": "1733ce83968e652c080ee95c763de6c8764be1309ad3f592c38466d3d270a74c",
+      "bytes": 481
+    },
+    {
+      "archive_member": "data/labels/G3/G3_P04_before_IMG_2005.txt",
+      "stored_path": "labels/G3/G3_P04_before_IMG_2005.txt",
+      "sha256": "57c1fbfacfba3665da65b53a33233bb2d125aecb522a3c816271d88d37073565",
+      "bytes": 477
+    },
+    {
+      "archive_member": "data/labels/G3/G3_P05_after_IMG_2008.txt",
+      "stored_path": "labels/G3/G3_P05_after_IMG_2008.txt",
+      "sha256": "684ac0897f48009b8c1dce50a511e87b9ab07b4eae438c6f6ff94acff9067038",
+      "bytes": 471
+    },
+    {
+      "archive_member": "data/labels/G3/G3_P05_before_IMG_2007.txt",
+      "stored_path": "labels/G3/G3_P05_before_IMG_2007.txt",
+      "sha256": "fe71c7583cd4f95502300c16274b1c1f1b195369d797e924ad46cc53464a26c2",
+      "bytes": 479
+    },
+    {
+      "archive_member": "data/labels/G3/G3_P06_after_IMG_2010.txt",
+      "stored_path": "labels/G3/G3_P06_after_IMG_2010.txt",
+      "sha256": "07020255642ae73b80d471e25a69f0f0be1682582bebf64280cfdbebb3c20a6a",
+      "bytes": 468
+    },
+    {
+      "archive_member": "data/labels/G3/G3_P06_before_IMG_2009.txt",
+      "stored_path": "labels/G3/G3_P06_before_IMG_2009.txt",
+      "sha256": "b9874ca760c01bc035c0629ecb243a83e504756a0c8cb94ee7776392f0937f4c",
+      "bytes": 475
+    },
+    {
+      "archive_member": "data/labels/G3/G3_P07_after_IMG_2012.txt",
+      "stored_path": "labels/G3/G3_P07_after_IMG_2012.txt",
+      "sha256": "4026d31fbe4e3ad74804e4c855d4380e1346f232ef22066136802a0b7a3454cc",
+      "bytes": 481
+    },
+    {
+      "archive_member": "data/labels/G3/G3_P07_before_IMG_2011.txt",
+      "stored_path": "labels/G3/G3_P07_before_IMG_2011.txt",
+      "sha256": "930639a02280e09210a389f45e504007cd4a2622a5b7af81b21f66746a9d9f02",
+      "bytes": 479
+    },
+    {
+      "archive_member": "data/labels/G3/G3_P08_after_IMG_2014.txt",
+      "stored_path": "labels/G3/G3_P08_after_IMG_2014.txt",
+      "sha256": "f45f6df0c2ba4a5ab2925e2434e4228471ead0d0d1d63a2dc0965c1b5430ecb2",
+      "bytes": 402
+    },
+    {
+      "archive_member": "data/labels/G3/G3_P08_before_IMG_2013.txt",
+      "stored_path": "labels/G3/G3_P08_before_IMG_2013.txt",
+      "sha256": "64edb8a80e051a30474accf1054e68fedbec2d1a6f1479d530adbc1899e95350",
+      "bytes": 320
+    },
+    {
+      "archive_member": "data/labels/G3/G3_P09_after_IMG_2016.txt",
+      "stored_path": "labels/G3/G3_P09_after_IMG_2016.txt",
+      "sha256": "758774fa940008a495198a055fa46ccf5c75b8c3c5d7867f508c7e2e375094cb",
+      "bytes": 320
+    },
+    {
+      "archive_member": "data/labels/G3/G3_P09_before_IMG_2015.txt",
+      "stored_path": "labels/G3/G3_P09_before_IMG_2015.txt",
+      "sha256": "100768aa313d19cc361571166739c0730e461630a2d1ad98be9b83496e09826d",
+      "bytes": 402
+    },
+    {
+      "archive_member": "data/labels/G3/G3_P10_after_IMG_2018.txt",
+      "stored_path": "labels/G3/G3_P10_after_IMG_2018.txt",
+      "sha256": "8c99d8549507a14c20add6d8af75d2ec0840c1d130d7bba71f1a3d44465905a5",
+      "bytes": 321
+    },
+    {
+      "archive_member": "data/labels/G3/G3_P10_before_IMG_2017.txt",
+      "stored_path": "labels/G3/G3_P10_before_IMG_2017.txt",
+      "sha256": "7f39bce4889be27507a1b10eca9a7772985f5acfcbeaf257be65e9f5aa4a0edc",
+      "bytes": 397
+    },
+    {
+      "archive_member": "data/labels/G4/G4_P01_after_IMG_2020.txt",
+      "stored_path": "labels/G4/G4_P01_after_IMG_2020.txt",
+      "sha256": "3ab2143cba822915563a45ab8187fe15c7b6eafb97491c1a3be304dba9a4ef23",
+      "bytes": 474
+    },
+    {
+      "archive_member": "data/labels/G4/G4_P01_before_IMG_2019.txt",
+      "stored_path": "labels/G4/G4_P01_before_IMG_2019.txt",
+      "sha256": "80692e19ed6a7e1e8b6043c708fd36853666c772dcabab70002a6b24bd28c819",
+      "bytes": 475
+    },
+    {
+      "archive_member": "data/labels/G4/G4_P02_after_IMG_2022.txt",
+      "stored_path": "labels/G4/G4_P02_after_IMG_2022.txt",
+      "sha256": "2c6ac3ed17402642f88474e736ba14d1776c00d715ac838358834ff809103844",
+      "bytes": 478
+    },
+    {
+      "archive_member": "data/labels/G4/G4_P02_before_IMG_2021.txt",
+      "stored_path": "labels/G4/G4_P02_before_IMG_2021.txt",
+      "sha256": "01ce97e2e01613433f6aefc0d45edb075dcd11b7821331b1f4bfa54439bf70a0",
+      "bytes": 478
+    },
+    {
+      "archive_member": "data/labels/G4/G4_P03_after_IMG_2024.txt",
+      "stored_path": "labels/G4/G4_P03_after_IMG_2024.txt",
+      "sha256": "361920b0debf4d0a01b5856e034037b706bbae42c79c189afb528b2fe2eff5d2",
+      "bytes": 396
+    },
+    {
+      "archive_member": "data/labels/G4/G4_P03_before_IMG_2023.txt",
+      "stored_path": "labels/G4/G4_P03_before_IMG_2023.txt",
+      "sha256": "f5dc3902c41aca8748911ab86e2ec64e24bbb95201462168e9e7e5efdab0287d",
+      "bytes": 399
+    },
+    {
+      "archive_member": "data/labels/G4/G4_P04_after_IMG_2026.txt",
+      "stored_path": "labels/G4/G4_P04_after_IMG_2026.txt",
+      "sha256": "2d7093ec262152df5ca5d160fff28f7b38e76a895cd1b80e34fc0da94c6eb01e",
+      "bytes": 399
+    },
+    {
+      "archive_member": "data/labels/G4/G4_P04_before_IMG_2025.txt",
+      "stored_path": "labels/G4/G4_P04_before_IMG_2025.txt",
+      "sha256": "c758e30eb59b3e66b203cc5c7c6885f8c92ddfe9bc259a481a625fc20b5699b2",
+      "bytes": 385
+    },
+    {
+      "archive_member": "data/labels/G4/G4_P05_after_IMG_2028.txt",
+      "stored_path": "labels/G4/G4_P05_after_IMG_2028.txt",
+      "sha256": "20a8b71ab22064d31a8a7921589d1dc30a27d2442b5522bc15f016ed87fb92c7",
+      "bytes": 239
+    },
+    {
+      "archive_member": "data/labels/G4/G4_P05_before_IMG_2027.txt",
+      "stored_path": "labels/G4/G4_P05_before_IMG_2027.txt",
+      "sha256": "283c7654b0e07110a582b2eb9c1829e1fab285961042a142eb2551436fc629ef",
+      "bytes": 223
+    },
+    {
+      "archive_member": "data/labels/G4/G4_P06_after_IMG_2030.txt",
+      "stored_path": "labels/G4/G4_P06_after_IMG_2030.txt",
+      "sha256": "107c4d55fbbebe15107df54e3d0e5f2ebc1a10aaba071d83861334c9bb8e7004",
+      "bytes": 227
+    },
+    {
+      "archive_member": "data/labels/G4/G4_P06_before_IMG_2029.txt",
+      "stored_path": "labels/G4/G4_P06_before_IMG_2029.txt",
+      "sha256": "25cea977506872e79fbf9c2c82f12c90c4eb2efc7e6a6feafbd320033f3d451c",
+      "bytes": 219
+    },
+    {
+      "archive_member": "data/labels/G4/G4_P07_after_IMG_2032.txt",
+      "stored_path": "labels/G4/G4_P07_after_IMG_2032.txt",
+      "sha256": "cd8b7d49421e0caeb182b96cecf5fd8a7acfbc4a5a67edc1d802cf562db83fb3",
+      "bytes": 241
+    },
+    {
+      "archive_member": "data/labels/G4/G4_P07_before_IMG_2031.txt",
+      "stored_path": "labels/G4/G4_P07_before_IMG_2031.txt",
+      "sha256": "2b9a405709b0e0937f8d7addb53806f63a58ca3a5408e91d8051653152eb3f92",
+      "bytes": 215
+    },
+    {
+      "archive_member": "data/labels/G4/G4_P08_after_IMG_2034.txt",
+      "stored_path": "labels/G4/G4_P08_after_IMG_2034.txt",
+      "sha256": "28cfd7abd56e389ebf0130d97dabcd594fb8d65172ddc18ee7b6ca4db9db070f",
+      "bytes": 319
+    },
+    {
+      "archive_member": "data/labels/G4/G4_P08_before_IMG_2033.txt",
+      "stored_path": "labels/G4/G4_P08_before_IMG_2033.txt",
+      "sha256": "c41804f683962aba9bcb15ab11acb90193597d2dc6a0df7c92a6e3e24c77dea3",
+      "bytes": 238
+    },
+    {
+      "archive_member": "data/labels/G4/G4_P09_after_IMG_2036.txt",
+      "stored_path": "labels/G4/G4_P09_after_IMG_2036.txt",
+      "sha256": "2b7ffd14adee0884e928e8e98e954e856b092fbb79366c18a0996a61bf19e568",
+      "bytes": 80
+    },
+    {
+      "archive_member": "data/labels/G4/G4_P09_before_IMG_2035.txt",
+      "stored_path": "labels/G4/G4_P09_before_IMG_2035.txt",
+      "sha256": "5a5125d5b63ec48eb555754bace029e556e27faf8f6849e59ad9ba1bcf218a57",
+      "bytes": 159
+    },
+    {
+      "archive_member": "data/labels/G4/G4_P10_after_IMG_2038.txt",
+      "stored_path": "labels/G4/G4_P10_after_IMG_2038.txt",
+      "sha256": "0e2012e7319a8ccbcedec2a93611f495833af7605ece76315d5fa3fefff0984c",
+      "bytes": 157
+    },
+    {
+      "archive_member": "data/labels/G4/G4_P10_before_IMG_2037.txt",
+      "stored_path": "labels/G4/G4_P10_before_IMG_2037.txt",
+      "sha256": "2575ac575171da69a8d1e31814c4d573f00774527ab8bdebbcb82df96d6619d9",
+      "bytes": 238
+    },
+    {
+      "archive_member": "data/labels/G5/G5_P01_after_IMG_2040.txt",
+      "stored_path": "labels/G5/G5_P01_after_IMG_2040.txt",
+      "sha256": "884c694ad5a395ac3ed40a5f6566aeec0928248de3f6e85c8a1ea5d0ec336947",
+      "bytes": 480
+    },
+    {
+      "archive_member": "data/labels/G5/G5_P01_before_IMG_2039.txt",
+      "stored_path": "labels/G5/G5_P01_before_IMG_2039.txt",
+      "sha256": "582dae11b132b01deb49585f0c752e776c02c9fd22a4f7ad8e000a36c85c971e",
+      "bytes": 478
+    },
+    {
+      "archive_member": "data/labels/G5/G5_P02_after_IMG_2042.txt",
+      "stored_path": "labels/G5/G5_P02_after_IMG_2042.txt",
+      "sha256": "91e66fde3cb256a316261f78cd310a90028e1f634c3ea2328f3fd81c53accc86",
+      "bytes": 467
+    },
+    {
+      "archive_member": "data/labels/G5/G5_P02_before_IMG_2041.txt",
+      "stored_path": "labels/G5/G5_P02_before_IMG_2041.txt",
+      "sha256": "0396db884887b10dd9d365c4dc5fa7b4bcdb505d8d44a782d96dc13ce7d5b8b3",
+      "bytes": 478
+    },
+    {
+      "archive_member": "data/labels/G5/G5_P03_after_IMG_2044.txt",
+      "stored_path": "labels/G5/G5_P03_after_IMG_2044.txt",
+      "sha256": "0d5606dddf185095766f28d6e65694a546b12307446fc04f491b853e07345787",
+      "bytes": 481
+    },
+    {
+      "archive_member": "data/labels/G5/G5_P03_before_IMG_2043.txt",
+      "stored_path": "labels/G5/G5_P03_before_IMG_2043.txt",
+      "sha256": "95b612b213bc5af85f79dd988bb36cacfa4d9ca4a828ce17b1e7b2d8d023f122",
+      "bytes": 475
+    },
+    {
+      "archive_member": "data/labels/G5/G5_P04_after_IMG_2046.txt",
+      "stored_path": "labels/G5/G5_P04_after_IMG_2046.txt",
+      "sha256": "e79b6d3ab1720357fe6d75d1073181116de24d33332fb733cf023f9d5555b11d",
+      "bytes": 475
+    },
+    {
+      "archive_member": "data/labels/G5/G5_P04_before_IMG_2045.txt",
+      "stored_path": "labels/G5/G5_P04_before_IMG_2045.txt",
+      "sha256": "2a56813c0057091b69544641000fe8b01796034d064b09f205923c90920c1949",
+      "bytes": 475
+    },
+    {
+      "archive_member": "data/labels/G5/G5_P05_after_IMG_2049.txt",
+      "stored_path": "labels/G5/G5_P05_after_IMG_2049.txt",
+      "sha256": "988b13086f5e70a9cb8e6c3cc7fa56e836b9bce0b5c2a018e2dcf02eb9515c90",
+      "bytes": 395
+    },
+    {
+      "archive_member": "data/labels/G5/G5_P05_before_IMG_2048.txt",
+      "stored_path": "labels/G5/G5_P05_before_IMG_2048.txt",
+      "sha256": "06b29becca176ac3c0c386953737925f5264e45162ac733e0b728a6fafb88a62",
+      "bytes": 379
+    },
+    {
+      "archive_member": "data/labels/G5/G5_P06_after_IMG_2051.txt",
+      "stored_path": "labels/G5/G5_P06_after_IMG_2051.txt",
+      "sha256": "6fe95e9c55ce78056c759d1ce49ab30d59d40956559fc0351e17e477500feb1b",
+      "bytes": 398
+    },
+    {
+      "archive_member": "data/labels/G5/G5_P06_before_IMG_2050.txt",
+      "stored_path": "labels/G5/G5_P06_before_IMG_2050.txt",
+      "sha256": "6eddc5721ee959bd5d41bff611cbaae378d46faa0831ef3b793d33f3bb9d050e",
+      "bytes": 387
+    },
+    {
+      "archive_member": "data/labels/G5/G5_P07_after_IMG_2053.txt",
+      "stored_path": "labels/G5/G5_P07_after_IMG_2053.txt",
+      "sha256": "02cc2dce3d347d71d67a3b5b0fa863eafd3440eea870ecce07b3edf25d14be1a",
+      "bytes": 292
+    },
+    {
+      "archive_member": "data/labels/G5/G5_P07_before_IMG_2052.txt",
+      "stored_path": "labels/G5/G5_P07_before_IMG_2052.txt",
+      "sha256": "d652b49f0752184315ebbe7f4ef82f17f2856a3c72e7a0bfb57a762bfaf157af",
+      "bytes": 308
+    },
+    {
+      "archive_member": "data/labels/G5/G5_P08_after_IMG_2055.txt",
+      "stored_path": "labels/G5/G5_P08_after_IMG_2055.txt",
+      "sha256": "4fdcd4d23e5d7e67a562313f48c0a350ee29121053fcdae872de5c054a0b0207",
+      "bytes": 307
+    },
+    {
+      "archive_member": "data/labels/G5/G5_P08_before_IMG_2054.txt",
+      "stored_path": "labels/G5/G5_P08_before_IMG_2054.txt",
+      "sha256": "f247d6250ff833a0d3e35bf1c3dea08ec59c3876f6fa37e081240fd7f319e045",
+      "bytes": 238
+    },
+    {
+      "archive_member": "data/labels/G5/G5_P09_after_IMG_2057.txt",
+      "stored_path": "labels/G5/G5_P09_after_IMG_2057.txt",
+      "sha256": "fe31c1dbc0d21b11a320e1abe9ca0042d07d75973d63596ca4ddd6a6a81ee346",
+      "bytes": 237
+    },
+    {
+      "archive_member": "data/labels/G5/G5_P09_before_IMG_2056.txt",
+      "stored_path": "labels/G5/G5_P09_before_IMG_2056.txt",
+      "sha256": "d3f045b7de1106ffbc77d13ba1a909822974a683c199004caa65022a56b5eaa4",
+      "bytes": 321
+    },
+    {
+      "archive_member": "data/labels/G5/G5_P10_after_IMG_2059.txt",
+      "stored_path": "labels/G5/G5_P10_after_IMG_2059.txt",
+      "sha256": "a33513b4c662728162f470e0d3124f5952ecabd93d505106e39fce33f971cae6",
+      "bytes": 303
+    },
+    {
+      "archive_member": "data/labels/G5/G5_P10_before_IMG_2058.txt",
+      "stored_path": "labels/G5/G5_P10_before_IMG_2058.txt",
+      "sha256": "7758ae7a9c9181b9c4a9b0416bb5f50b183fc359b99f0726c959ca6231807e10",
+      "bytes": 396
+    }
+  ],
+  "zip_removal_condition": "Only after extracted bytes and final dataset have independently passed verification"
+}

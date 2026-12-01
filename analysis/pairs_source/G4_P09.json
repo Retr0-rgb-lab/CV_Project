@@ -1,0 +1,120 @@
+{
+  "pair_id": "G4_P09",
+  "capture_group_id": "supplement_same_desk_group01",
+  "capture_setup_id": "G4",
+  "session_id": "supplement_G4",
+  "split": "unassigned",
+  "source_batch": "supplement_data_zip",
+  "label_state": "auto_derived_draft",
+  "human_verified": false,
+  "rule_version": "center_diagonal_v1",
+  "movement_threshold": 0.02,
+  "comparison_size": [
+    4032,
+    3024
+  ],
+  "before": {
+    "image_id": "G4_P09_before_IMG_2035",
+    "image": "images/G4/G4_P09_before_IMG_2035.jpg",
+    "label": "labels/G4/G4_P09_before_IMG_2035.txt",
+    "original_size": [
+      4032,
+      3024
+    ],
+    "source_image": "images/G4/G4_P09_before_IMG_2035.jpg",
+    "source_label": "labels/G4/G4_P09_before_IMG_2035.txt"
+  },
+  "after": {
+    "image_id": "G4_P09_after_IMG_2036",
+    "image": "images/G4/G4_P09_after_IMG_2036.jpg",
+    "label": "labels/G4/G4_P09_after_IMG_2036.txt",
+    "original_size": [
+      4032,
+      3024
+    ],
+    "source_image": "images/G4/G4_P09_after_IMG_2036.jpg",
+    "source_label": "labels/G4/G4_P09_after_IMG_2036.txt"
+  },
+  "pairing_method": "explicit_before_after_filename",
+  "augmentation_only": false,
+  "events": [
+    {
+      "class_id": 2,
+      "class_name": "keyboard",
+      "status": "removed",
+      "status_zh": "移除",
+      "indicates_change": true,
+      "movement_distance": null,
+      "movement_pixels_reference": null,
+      "matching_rule": "same_class_single_instance",
+      "near_threshold": false,
+      "before": {
+        "annotation_id": "G4_P09_before_IMG_2035:class2",
+        "source_line": 2,
+        "bbox_yolo": [
+          0.29836309523809523,
+          0.621031746031746,
+          0.23809523809523808,
+          0.4556878306878307
+        ],
+        "bbox_xyxy_original_px": [
+          723.0,
+          1189.0,
+          1683.0,
+          2567.0
+        ]
+      },
+      "after": null,
+      "training_sample_count": 3,
+      "include_in_training_samples": true
+    },
+    {
+      "class_id": 3,
+      "class_name": "laptop",
+      "status": "unchanged",
+      "status_zh": "不变",
+      "indicates_change": false,
+      "movement_distance": 0.0005952380952380931,
+      "movement_pixels_reference": 2.9999999999999893,
+      "matching_rule": "same_class_single_instance",
+      "near_threshold": false,
+      "before": {
+        "annotation_id": "G4_P09_before_IMG_2035:class3",
+        "source_line": 1,
+        "bbox_yolo": [
+          0.6648065476190477,
+          0.48214285714285715,
+          0.3881448412698413,
+          0.29365079365079366
+        ],
+        "bbox_xyxy_original_px": [
+          1898.0000000000002,
+          1014.0000000000001,
+          3463.0000000000005,
+          1902.0
+        ]
+      },
+      "after": {
+        "annotation_id": "G4_P09_after_IMG_2036:class3",
+        "source_line": 1,
+        "bbox_yolo": [
+          0.6648065476190477,
+          0.48115079365079366,
+          0.38913690476190477,
+          0.2916666666666667
+        ],
+        "bbox_xyxy_original_px": [
+          1896.0000000000002,
+          1014.0000000000001,
+          3465.0,
+          1896.0
+        ]
+      },
+      "training_sample_count": 1,
+      "include_in_training_samples": true
+    }
+  ],
+  "no_change_by_rule": false,
+  "independent_no_change_capture_verified": false,
+  "training_sample_count": 4
+}

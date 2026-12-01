@@ -1,0 +1,66 @@
+# AGENTS.md
+
+DeskCheck — COMP4423 计算机视觉小组项目。对比同一张桌子的前后两张照片，报告物体变化（新增 / 移除 / 移动 / 不变），含目标检测器、变化推理与本地应用。
+
+## 核心规则（组内约定，优先级高于个人习惯）
+
+1. **实验结果、数据、想法都要被记录。** 任何一次测量、跑批、排查、试错与结论都要落盘成文字，不能只留在对话里。数据本身（清单、统计、图表）也要存成机器可读的文件，不能只有截图。
+2. **每个 Task 的过程记录在 `docs/progress/taskN/`**（Task 1–6 各一个目录，对应课程要求的六个 Task）。目录内按需放实验日志、结果表、图表、决策记录。文件名带日期与主题，便于回溯。
+3. **分工模型：数据集共享 → 各自训练模型 → 共同的 Application → 三方方案对比与评估。** 三位成员共用同一份数据集与同一套状态规则，但各自训练自己的检测器；最后合成一个共用 Application，同时跑三人的模型做横向对比与评估。改动共享的部分（数据、规则、评测脚本）必须三人同步，改动个人部分（模型、训练配置）保持独立。
+
+## 环境与命令
+
+无标准 Python 清单文件，脚本直接用 `python3` 跑。
+
+- 基础依赖（系统 Python 3.14）：`pip install numpy pillow matplotlib`
+- 检测相关（独立 venv，避免污染系统）：`pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu` + `pip install ultralytics`
+- 生成标签与清单：`python3 tools/build_labels.py`
+- 切分并自检：`python3 tools/make_splits.py --apply`
+- 阈值标定：`python3 tools/calibrate_threshold.py`
+- 渲染可视化：`python3 tools/render_annotations.py --data data --out .`
+- 打包提交物：`python3 tools/build_dataset_zip.py --data data --out dist`
+- 无 lint / typecheck / 单元测试框架；**"测试"= 跑 `make_splits.py` 的覆盖与冲突校验**，任何改动后必须重跑并确认：三个 split 均 6/6 类 + 4/4 状态、图像跨 split 冲突 0、比例约 60/20/20。
+
+## 项目结构
+
+- `data/` — 数据唯一真源：`images/<组>/*.jpg` + `labels/<组>/*.txt`（YOLO 格式）
+- `annotations/` — 派生产物：`pairs.csv`（每对一行）、`events.csv`/`events.json`（每物体事件一行）、`collection_log.csv`（物理上动了什么）
+- `splits/` — `train.txt`/`val.txt`/`test.txt`（图像相对路径）+ `split.csv`
+- `analysis/` — 质检证据：剔除清单、标注抖动、手部筛查、阈值标定图
+- `figures/pairs/` — before\|after 对照图（类别框 + 对应关系连线 + 状态）
+- `plans/` — 规则与方案文档（`final-project-scope-2026-11-19.md` 是状态规则的唯一依据）
+- `docs/progress/taskN/` — 各 Task 的过程记录
+- `tools/` — 13 个管线脚本（合并 / 建标签 / 切分 / 标定 / 渲染 / 打包）
+- `models/` — COCO 预训练权重（Task 2 的 baseline 对比用）
+- `dist/` — 提交包
+
+## 不可动摇的不变量
+
+改任何东西前先读 `plans/final-project-scope-2026-11-19.md`，以下结论已冻结：
+
+- **状态集合**：新增 / 移除 / 移动 / 不变。change = {新增, 移除, 移动}，no-change = {不变}
+- **移动度**：`d = sqrt((x_b-x_a)² + (y_b-y_a)²) / sqrt(W²+H²)`，阈值 **τ = 0.03**
+- **d 必须在归一化坐标下计算**（用每张图自身的尺寸换算像素）。把不同分辨率的框各自换算成像素再相减会把"坐标系不同"误判成"物体移动"
+- **状态由脚本从标注框派生**，人工不手改标签；标注只画框、标类别、指明对应关系
+- **类别 id 固定**：`bottle / calculator / keyboard / laptop / mouse / pen`（标注工具里 `bottle` 即水杯，`calcualtor` 是拼写错误，靠 `dataset_format.CLASS_ALIASES` 做名字级映射）
+- **命名**：`{组}_P{两位序号}_{before|after}_{原名}.jpg`，文件名不得包含类别或状态（不得泄漏答案）
+- **切分**：按 capture group 整体切；同一张图不得跨 split；每个 split 必须覆盖全部 6 类与 4 种状态；目标 60/20/20
+- **标注抖动大的组只进 train**（其事件 GT 不可靠，仅用于检测器训练）
+
+## 代码风格
+
+- Python 3，标准库 + numpy + PIL；脚本用 `argparse`，`main()` 入口，全部从仓库根目录运行
+- 注释与 docstring 用中文，与现有文档一致
+- 每个脚本顶部写清用途、输入、输出
+- 新脚本先跑 `--help` 自检；改动既有脚本后必须重跑 `make_splits.py --apply` 并检查校验输出
+- 阈值、类别表、split 策略等共享常量一律放进 `tools/dataset_format.py`，不要散落在各脚本里
+
+## 安全与数据
+
+- 不提交密钥、`.env`、个人身份信息
+- 数据集已确认无 EXIF/GPS；新增图像须复查"手入镜"与"可识别人"（用 `tools/scan_hands.py`）
+- 原始数据压缩包不留在工作区，内容并入 `data/` 后删除，来源记录在 `PROVENANCE.md`
+
+## 版本控制
+
+当前目录**尚未初始化 git**。如需版本控制，先 `git init` 并把 `data/`、`dist/`、`figures/` 加入 `.gitignore`（体量大且可由脚本重建），代码、文档、记录进版本库。提交信息用中文或 conventional commits，保持"一次变更一件事"。
