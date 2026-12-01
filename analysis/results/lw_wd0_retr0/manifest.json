@@ -1,0 +1,104 @@
+{
+ "arm": "lw_wd0",
+ "desc": "③ 分组权重衰减: backbone 权重衰减置 0(协议同 abl_onestage)",
+ "tags": [
+  "ablation",
+  "layerwise"
+ ],
+ "member": "retr0",
+ "started_at": "2026-12-01T21:45:39",
+ "argv": [
+  "/mnt/e/College_Projects/CV/tools/run_experiment.py",
+  "--arm",
+  "lw_wd0",
+  "--member",
+  "retr0"
+ ],
+ "env": {
+  "python": "3.14.3",
+  "torch": "2.11.0+cu128",
+  "cuda_available": true,
+  "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+  "ultralytics": "8.4.224"
+ },
+ "git": {
+  "commit": "6cfe74dd8d55f0297a6a8a643c6ff7bfe3df65f6",
+  "dirty": true
+ },
+ "data": {
+  "data_yaml": "data.yaml",
+  "n_train": 148,
+  "n_val": 50,
+  "n_test": 52,
+  "train_subset": null
+ },
+ "stages": [
+  {
+   "stage": "stage2",
+   "model_in": "/mnt/e/College_Projects/CV/models/yolov8n.pt",
+   "args": {
+    "imgsz": 1280,
+    "batch": 8,
+    "optimizer": "AdamW",
+    "lrf": 0.01,
+    "momentum": 0.9,
+    "weight_decay": 0.0005,
+    "nbs": 16,
+    "patience": 20,
+    "cache": "ram",
+    "workers": 0,
+    "seed": 0,
+    "deterministic": true,
+    "amp": true,
+    "multi_scale": false,
+    "mosaic": 0.0,
+    "close_mosaic": 0,
+    "mixup": 0.0,
+    "copy_paste": 0.0,
+    "fliplr": 0.0,
+    "flipud": 0.0,
+    "degrees": 0.0,
+    "translate": 0.0,
+    "scale": 0.2,
+    "shear": 0.0,
+    "perspective": 0.0,
+    "hsv_h": 0.015,
+    "hsv_s": 0.7,
+    "hsv_v": 0.4,
+    "epochs": 130,
+    "freeze": null,
+    "lr0": 0.001,
+    "warmup_epochs": 3
+   },
+   "run_dir": "analysis/runs/retr0/lw_wd0__20261201-214539/stage2",
+   "elapsed_sec": 847.9,
+   "best": {
+    "epochs_run": 117,
+    "epoch": 97.0,
+    "time": 654.479,
+    "train/box_loss": 0.1374,
+    "train/cls_loss": 0.12459,
+    "train/dfl_loss": 0.77526,
+    "metrics/precision(B)": 0.97372,
+    "metrics/recall(B)": 0.96228,
+    "metrics/mAP50(B)": 0.9963,
+    "metrics/mAP50-95(B)": 0.92269,
+    "val/box_loss": 0.32194,
+    "val/cls_loss": 0.25773,
+    "val/dfl_loss": 0.84754,
+    "lr/pg0": 0.000268923,
+    "lr/pg1": 0.000268923,
+    "lr/pg2": 0.000268923,
+    "lr/pg3": 0.000268923,
+    "lr/pg4": 0.000268923
+   }
+  }
+ ],
+ "layerwise": {
+  "stage": "stage2",
+  "config": {
+   "bb_wd_mult": 0.0
+  }
+ },
+ "finished_at": "2026-12-01T21:59:55"
+}

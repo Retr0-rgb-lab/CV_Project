@@ -296,8 +296,9 @@ def main() -> None:
     for st, kv in plan:
         run_dir = os.path.join(out_dir, st)
         print(f"\n>>> 阶段 {st} 开始 (model={model_in}, data={os.path.relpath(data_yaml_used, REPO)})")
-        # stage1 的模型来自 COCO 权重; stage2 来自 stage1 的 best.pt
-        if st == "stage2":
+        # stage1 的模型来自 COCO 权重; stage2 来自 stage1 的 best.pt。
+        # 单阶段臂(abl_onestage / lw_*)没有 stage1, 模型保持 COCO 权重。
+        if st == "stage2" and os.path.isdir(os.path.join(out_dir, "stage1")):
             best = os.path.join(out_dir, "stage1", "weights", "best.pt")
             if not os.path.exists(best):
                 ap.error(f"找不到阶段1权重: {best}")

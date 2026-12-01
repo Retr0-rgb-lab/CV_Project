@@ -47,6 +47,21 @@ def mem_available_mb() -> int:
     return -1
 
 
+def read_imgsz(run_dir: str, default: int = 1280) -> int:
+    """从归档的 args.yaml 里读训练用的 imgsz(评测必须与训练一致)。"""
+    p = os.path.join(run_dir, "stage2", "args.yaml")
+    if os.path.exists(p):
+        try:
+            import yaml
+            with open(p, encoding="utf-8") as f:
+                v = yaml.safe_load(f)
+            if isinstance(v, dict) and v.get("imgsz"):
+                return int(v["imgsz"])
+        except Exception:
+            pass
+    return default
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description="后台跑一个 DeskCheck 实验臂(带内存看门狗)")
     ap.add_argument("--arm", required=True, help="实验臂名(见 tools/train_arms.py --list)")
@@ -62,7 +77,10 @@ def main() -> None:
     ap.add_argument("--consecutive", type=int, default=3,
                     help="连续几次低于阈值才动手(默认 3, 避免瞬时抖动误杀)")
     ap.add_argument("--eval", action="store_true",
-                    help="训练完自动评测 val 与 test(与 run_experiment.py --eval 同义)")
+                    help="训练结束后评测 val 与 test(检测层 + 状态层)。"
+                         "评测在训练进程退出后单独启动, 避免看门狗在评测阶段误杀")
+    ap.add_argument("--app-conf", type=float, default=0.25,
+                    help="状态级评测的应用置信度阈值(默认 0.25)")
     ap.add_argument("--follow", action="store_true", help="训练结束后把日志尾部打印出来")
     args = ap.parse_args()
 
@@ -73,8 +91,10 @@ def main() -> None:
         cmd += ["--epochs", str(args.epochs)]
     if args.workers is not None:
         cmd += ["--workers", str(args.workers)]
-    if args.eval:
-        cmd += ["--eval"]
+    # 注意: **不**把 --eval 传给 run_experiment.py。
+    # 评测在训练进程尾声进行时, 内存会正常地掉到 ~984MB, 低于看门狗阈值 ->
+    # 训练会被误杀(2026-12-01 已发生过一次)。改成: 训练进程退出、看门狗随之结束后,
+    # 再由本脚本单独启动评测进程 —— 那时已经没有看门狗在盯着了。
 
     stamp = datetime.now().strftime("%Y%m%d-%H%M%S")
     out_dir = os.path.join(RUNS_ROOT, args.member, f"{args.arm}__host_{stamp}")
@@ -125,16 +145,49 @@ def main() -> None:
 
     print(f"\n训练结束, 退出码={rc}, 用时 {int(time.time()-t0)}s")
 
-    # 把宿主日志复制进本次 run 的归档目录, 便于事后回溯(归档目录名带时间戳, 这里取最新的一个)
+    # 把宿主日志复制进本次 run 的归档目录, 便于事后回溯。
+    # 注意排除 "__host_" 开头的目录 —— 那是本脚本自己建的日志目录, 里面没有 stage*/weights。
     run_dirs = sorted(
         (os.path.join(RUNS_ROOT, args.member, d)
          for d in os.listdir(os.path.join(RUNS_ROOT, args.member))
-         if d.startswith(args.arm + "__")),
+         if d.startswith(args.arm + "__") and "__host_" not in d),
         key=os.path.getmtime)
-    if run_dirs:
-        dst = os.path.join(run_dirs[-1], "train_host.log")
-        shutil.copy2(log_path, dst)
-        print(f"宿主日志已复制到: {os.path.relpath(dst, REPO)}")
+    if not run_dirs:
+        print("找不到本次 run 的归档目录, 评测跳过")
+        return
+    run_dir = run_dirs[-1]
+    shutil.copy2(log_path, os.path.join(run_dir, "train_host.log"))
+    print(f"宿主日志已复制到: {os.path.relpath(os.path.join(run_dir, 'train_host.log'), REPO)}")
+
+    # ---- 训练结束后再评测(此时看门狗已退出, 不会再误杀) ----
+    if args.eval:
+        best_pt = os.path.join(run_dir, "stage2", "weights", "best.pt")
+        if not os.path.exists(best_pt):
+            print(f"找不到权重 {best_pt}, 评测跳过")
+            return
+        imgsz = read_imgsz(run_dir)
+        print(f"\n>>> 评测开始 (imgsz={imgsz})")
+        for split in ("val", "test"):
+            cmd = [python, os.path.join(REPO, "tools", "eval_detector.py"),
+                   "--model", best_pt, "--split", split,
+                   "--out", os.path.join(run_dir, f"eval_{split}.csv"),
+                   "--imgsz", str(imgsz),
+                   "--save-preds", os.path.join(run_dir, f"preds_{split}.csv"),
+                   "--run-name", f"{args.arm}__{args.member}__{split}"]
+            print(f">>> 检测层 {split}")
+            subprocess.run(cmd, cwd=REPO, check=False)
+        # 状态层: 检测层与状态层用同一份预测明细, 保证口径一致
+        cmd = [python, os.path.join(REPO, "tools", "eval_states.py"),
+               "--split", "val", "test",
+               "--pred-csv", os.path.join(run_dir, "preds_val.csv"),
+               "--pred-csv", os.path.join(run_dir, "preds_test.csv"),
+               "--app-conf", str(args.app_conf),
+               "--out", os.path.join(run_dir, "states_valtest.csv"),
+               "--errors-out", os.path.join(run_dir, "state_errors_valtest.csv"),
+               "--json", os.path.join(run_dir, "states_valtest.json")]
+        print(">>> 状态层 val+test")
+        subprocess.run(cmd, cwd=REPO, check=False)
+        print(">>> 评测完成")
 
     if args.follow:
         with open(log_path, encoding="utf-8", errors="replace") as f:

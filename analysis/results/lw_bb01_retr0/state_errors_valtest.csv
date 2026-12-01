@@ -1,0 +1,15 @@
+pair_id,group,split,class,gt_status,pred_status,gt_d,pred_d,pred_conf_before,pred_conf_after,n_det_before,n_det_after,possible_cause
+G2_P05,G2,test,calculator,不变,(无事件),0.0004,,,,,,漏检(该类两图都没检出)
+G2_P06,G2,test,calculator,不变,(无事件),0.0006,,,,,,漏检(该类两图都没检出)
+G2_P07,G2,test,calculator,不变,(无事件),0.0003,,,,,,漏检(该类两图都没检出)
+G4_P01,G4,test,keyboard,不变,(无事件),0.0008,,,,,,漏检(该类两图都没检出)
+G4_P02,G4,test,keyboard,不变,(无事件),0.0004,,,,,,漏检(该类两图都没检出)
+G4_P03,G4,test,keyboard,不变,(无事件),0.0009,,,,,,漏检(该类两图都没检出)
+G4_P04,G4,test,keyboard,不变,(无事件),0.0006,,,,,,漏检(该类两图都没检出)
+G4_P05,G4,test,keyboard,移动,新增,0.2243,,,0.81731,0,2,"疑似 before 漏检(GT 有该物体且 before 有框, 但 before 未检出)"
+HK_P20,HK,test,laptop,不变,(无事件),0.0014,,,,,,漏检(该类两图都没检出)
+HK_P22,HK,val,pen,不变,(无事件),0.0,,,,,,漏检(该类两图都没检出)
+HK_P29,HK,val,calculator,不变,移除,0.0048,,0.34761,,1,0,"疑似 after 漏检(GT 有该物体且 after 有框, 但 after 未检出)"
+HK_P37,HK,val,pen,不变,(无事件),0.0007,,,,,,漏检(该类两图都没检出)
+HK_P51,HK,test,calculator,(无事件),不变,,0.0009296687723622957,0.256,0.34852,2,2,"误检(GT 中该类不存在, 两图都检出了)"
+HK_P52,HK,test,calculator,(无事件),不变,,0.0006720776078187328,0.85502,0.88242,2,2,"误检(GT 中该类不存在, 两图都检出了)"

@@ -64,6 +64,9 @@ def configure(**kwargs) -> None:
     for k, v in kwargs.items():
         if k not in CONFIG:
             raise KeyError(f"未知的分层参数: {k}(可用: {', '.join(CONFIG)})")
+        if k == "lr_log":
+            CONFIG[k] = v            # 路径, 保持字符串
+            continue
         CONFIG[k] = float(v)
 
 
