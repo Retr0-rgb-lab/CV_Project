@@ -416,7 +416,9 @@ def write_splits(out_dir: str, pairs, split_map: dict | None = None) -> None:
     for p in pairs:
         sp = (split_map or SPLIT_MAP).get(p["pair_id"]) or SPLIT_BY_GROUP.get(p["group"], "train")
         for fn in (p["before"], p["after"]):
-            by_split[sp].add(f'images/{p["group"]}/{os.path.splitext(fn)[0]}.jpg')
+            # ultralytics 按 CWD 解析清单里的路径, 因此必须写完整的绝对路径;
+            # 写相对路径(images/...)会被解析成 <CWD>/images/... 而全部读不到。
+            by_split[sp].add(p["before_path"] if fn == p["before"] else p["after_path"])
     for sp, items in by_split.items():
         with open(os.path.join(out_dir, f"{sp}.txt"), "w", encoding="utf-8") as f:
             for it in sorted(items):

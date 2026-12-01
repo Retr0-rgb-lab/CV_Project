@@ -1,0 +1,123 @@
+{
+ "tau": 0.03,
+ "groups": {
+  "G1": {
+   "n_static_objects": 45,
+   "d_median": 0.00136,
+   "d_p95": 0.00433,
+   "d_max": 0.00695,
+   "px_median": 6.9,
+   "px_p95": 21.8,
+   "px_max": 35.0
+  },
+  "G10": {
+   "n_static_objects": 47,
+   "d_median": 0.01229,
+   "d_p95": 0.03093,
+   "d_max": 0.03588,
+   "px_median": 62.0,
+   "px_p95": 155.9,
+   "px_max": 180.8
+  },
+  "G2": {
+   "n_static_objects": 35,
+   "d_median": 0.00044,
+   "d_p95": 0.00166,
+   "d_max": 0.00182,
+   "px_median": 2.2,
+   "px_p95": 8.4,
+   "px_max": 9.2
+  },
+  "G3": {
+   "n_static_objects": 47,
+   "d_median": 0.0006,
+   "d_p95": 0.00124,
+   "d_max": 0.0017,
+   "px_median": 3.0,
+   "px_p95": 6.2,
+   "px_max": 8.6
+  },
+  "G4": {
+   "n_static_objects": 31,
+   "d_median": 0.00044,
+   "d_p95": 0.00204,
+   "d_max": 0.00209,
+   "px_median": 2.2,
+   "px_p95": 10.3,
+   "px_max": 10.5
+  },
+  "G5": {
+   "n_static_objects": 41,
+   "d_median": 0.00056,
+   "d_p95": 0.00154,
+   "d_max": 0.00196,
+   "px_median": 2.8,
+   "px_p95": 7.8,
+   "px_max": 9.9
+  },
+  "G6": {
+   "n_static_objects": 47,
+   "d_median": 0.01567,
+   "d_p95": 0.02862,
+   "d_max": 0.0385,
+   "px_median": 79.0,
+   "px_p95": 144.2,
+   "px_max": 194.1
+  },
+  "G7": {
+   "n_static_objects": 48,
+   "d_median": 0.01304,
+   "d_p95": 0.05283,
+   "d_max": 0.07128,
+   "px_median": 65.7,
+   "px_p95": 266.2,
+   "px_max": 359.2
+  },
+  "G8": {
+   "n_static_objects": 47,
+   "d_median": 0.01505,
+   "d_p95": 0.03277,
+   "d_max": 0.03453,
+   "px_median": 75.8,
+   "px_p95": 165.1,
+   "px_max": 174.1
+  },
+  "G9": {
+   "n_static_objects": 47,
+   "d_median": 0.00967,
+   "d_p95": 0.03512,
+   "d_max": 0.03968,
+   "px_median": 48.7,
+   "px_p95": 177.0,
+   "px_max": 200.0
+  },
+  "HK": {
+   "n_static_objects": 118,
+   "d_median": 0.00187,
+   "d_p95": 0.00792,
+   "d_max": 0.01071,
+   "px_median": 9.4,
+   "px_p95": 39.9,
+   "px_max": 54.0
+  }
+ },
+ "note": "static = 采集日志未记录物理变化的物体",
+ "state_flip_risk": {
+  "n": 30,
+  "pct_of_static": 5.42,
+  "by_group": {
+   "G10": 4,
+   "G6": 2,
+   "G7": 12,
+   "G8": 6,
+   "G9": 6
+  }
+ },
+ "duplicate_boxes": {
+  "n_images_with_dup": 100,
+  "n_dup_pairs": 567,
+  "gap_px_median": 3.0,
+  "gap_px_max": 16.0,
+  "note": "同图同类出现多个框; 间距很小 => 同一物体被重复标注, 训练前需合并"
+ }
+}

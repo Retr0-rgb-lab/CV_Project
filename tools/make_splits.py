@@ -283,8 +283,9 @@ def main() -> None:
                 if assign[name] != sp:
                     continue
                 for p in ps:
-                    f.write(f'images/{p["group"]}/{p["before"]}\n')
-                    f.write(f'images/{p["group"]}/{p["after"]}\n')
+                    # 必须写绝对路径: ultralytics 按 CWD 解析清单, 相对路径会导致 0 张图被读到
+                    f.write(os.path.abspath(os.path.join("data", "images", p["group"], p["before"])) + "\n")
+                    f.write(os.path.abspath(os.path.join("data", "images", p["group"], p["after"])) + "\n")
     print("\n已写入 splits/{train,val,test}.txt 与 splits/split.csv")
 
 

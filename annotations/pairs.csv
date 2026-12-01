@@ -92,7 +92,7 @@ G8_P10,G8,,G8_P10_before_221933.jpg,G8_P10_after_221934.jpg,6,0,无,不变
 G9_P01,G9,,G9_P01_before_222041.jpg,G9_P01_after_222047.jpg,6,1,移动,不变;移动
 G9_P02,G9,,G9_P02_before_222103.jpg,G9_P02_after_222108.jpg,6,4,移动,不变;移动
 G9_P03,G9,,G9_P03_before_222121.jpg,G9_P03_after_222126.jpg,6,1,移动,不变;移动
-G9_P04,G9,,G9_P04_before_222134.jpg,G9_P04_after_222140.jpg,6,4,移动,不变;移动
+G9_P04,G9,,G9_P04_before_222134.jpg,G9_P04_after_222140.jpg,6,5,移动,不变;移动
 G9_P05,G9,,G9_P05_before_222507.jpg,G9_P05_after_222520.jpg,6,2,新增;移除,不变;新增;移除
 G9_P06,G9,,G9_P06_before_222609.jpg,G9_P06_after_222625.jpg,6,1,新增,不变;新增
 G9_P07,G9,,G9_P07_before_222643.jpg,G9_P07_after_222701.jpg,6,1,移除,不变;移除
