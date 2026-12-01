@@ -268,9 +268,12 @@ def main() -> None:
     if os.path.exists("data.yaml"):
         shutil.copy2("data.yaml", os.path.join(out_dir, "data.yaml"))
 
+    plans_dir = "docs/plans" if os.path.isdir("docs/plans") else "plans"
     for fn in ("final-project-scope-2026-11-19.md", "dataset-review-2026-11-23.md",
                "data-format-spec.md", "data-capture-plan-2026-11-23.md"):
-        shutil.copy2(os.path.join("plans", fn), os.path.join(out_dir, "docs", fn))
+        src = os.path.join(plans_dir, fn)
+        if os.path.exists(src):
+            shutil.copy2(src, os.path.join(out_dir, "docs", fn))
     shutil.copy2(os.path.join("analysis", "threshold_calibration.png"),
                  os.path.join(out_dir, "docs", "threshold_calibration.png"))
     # 可视化(带框图/对照图)体积大且可随时由 tools/render_annotations.py 重生成,

@@ -28,7 +28,7 @@ DeskCheck — COMP4423 计算机视觉小组项目。对比同一张桌子的前
 - `splits/` — `train.txt`/`val.txt`/`test.txt`（图像相对路径）+ `split.csv`
 - `analysis/` — 质检证据：剔除清单、标注抖动、手部筛查、阈值标定图
 - `figures/pairs/` — before\|after 对照图（类别框 + 对应关系连线 + 状态）
-- `plans/` — 规则与方案文档（`final-project-scope-2026-11-19.md` 是状态规则的唯一依据）
+- `docs/plans/` — 规则与方案文档（`final-project-scope-2026-11-19.md` 是状态规则的唯一依据）
 - `docs/progress/taskN/` — 各 Task 的过程记录
 - `tools/` — 13 个管线脚本（合并 / 建标签 / 切分 / 标定 / 渲染 / 打包）
 - `models/` — COCO 预训练权重（Task 2 的 baseline 对比用）
@@ -36,7 +36,7 @@ DeskCheck — COMP4423 计算机视觉小组项目。对比同一张桌子的前
 
 ## 不可动摇的不变量
 
-改任何东西前先读 `plans/final-project-scope-2026-11-19.md`，以下结论已冻结：
+改任何东西前先读 `docs/plans/final-project-scope-2026-11-19.md`，以下结论已冻结：
 
 - **状态集合**：新增 / 移除 / 移动 / 不变。change = {新增, 移除, 移动}，no-change = {不变}
 - **移动度**：`d = sqrt((x_b-x_a)² + (y_b-y_a)²) / sqrt(W²+H²)`，阈值 **τ = 0.03**

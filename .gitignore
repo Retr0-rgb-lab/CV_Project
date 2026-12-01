@@ -8,6 +8,9 @@
 # 第三方预训练权重（COCO），ultralytics 会自动下载到缓存
 /models/*.pt
 
+# 组内方案与决策记录（不进版本库，仅本地保存）
+/docs/plans/
+
 # Python
 __pycache__/
 *.py[cod]

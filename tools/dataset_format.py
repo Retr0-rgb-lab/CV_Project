@@ -50,7 +50,7 @@ def canonical_class(name: str) -> str | None:
     n = CLASS_ALIASES.get(n, n)
     return n if n in CLASS_ID else None
 
-TAU = 0.03                      # 移动阈值（已冻结，见 plans/final-project-scope-2026-11-19.md）
+TAU = 0.03                      # 移动阈值（已冻结，见 docs/plans/final-project-scope-2026-11-19.md）
 IMG_W, IMG_H = 4032, 3024          # 默认值; 实际以每张图自身尺寸为准
 DIAG = math.sqrt(IMG_W ** 2 + IMG_H ** 2)      # 5040.0 (4032x3024)
 
