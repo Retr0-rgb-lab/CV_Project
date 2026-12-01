@@ -1,0 +1,290 @@
+{
+ "run_name": "CV",
+ "split": "val",
+ "imgsz": 1280,
+ "app_conf": 0.25,
+ "tau": 0.03,
+ "n_images": 50,
+ "mapping": {
+  "model_names_len": 80,
+  "mapped": {
+   "39": "bottle",
+   "40": "bottle",
+   "41": "bottle",
+   "63": "laptop",
+   "64": "mouse",
+   "66": "keyboard"
+  },
+  "ignored_classes": [
+   [
+    0,
+    "person"
+   ],
+   [
+    1,
+    "bicycle"
+   ],
+   [
+    2,
+    "car"
+   ],
+   [
+    3,
+    "motorcycle"
+   ],
+   [
+    4,
+    "airplane"
+   ],
+   [
+    5,
+    "bus"
+   ],
+   [
+    6,
+    "train"
+   ],
+   [
+    7,
+    "truck"
+   ],
+   [
+    8,
+    "boat"
+   ],
+   [
+    9,
+    "traffic light"
+   ],
+   [
+    10,
+    "fire hydrant"
+   ],
+   [
+    11,
+    "stop sign"
+   ],
+   [
+    12,
+    "parking meter"
+   ],
+   [
+    13,
+    "bench"
+   ],
+   [
+    14,
+    "bird"
+   ],
+   [
+    15,
+    "cat"
+   ],
+   [
+    16,
+    "dog"
+   ],
+   [
+    17,
+    "horse"
+   ],
+   [
+    18,
+    "sheep"
+   ],
+   [
+    19,
+    "cow"
+   ]
+  ],
+  "n_ignored": 74,
+  "coco_zero_shot": true
+ },
+ "size_bins": {
+  "<16px": {
+   "n_gt": 0,
+   "n_hit": 0,
+   "recall": NaN
+  },
+  "16-32px": {
+   "n_gt": 4,
+   "n_hit": 0,
+   "recall": 0.0
+  },
+  ">32px": {
+   "n_gt": 253,
+   "n_hit": 130,
+   "recall": 0.5138339920948617
+  }
+ },
+ "rows": [
+  {
+   "class": "bottle",
+   "class_cn": "水杯",
+   "n_gt": 48,
+   "n_det": 199,
+   "ap50": 0.9963895889011309,
+   "ap75": 0.9963895889011309,
+   "ap50_95": 0.9222290744327909,
+   "precision_f1": 1.0,
+   "recall_f1": 0.9583333333333334,
+   "conf_f1": 0.18882755935192108,
+   "recall_at_app_conf": 0.8958333333333334,
+   "center_err_p50": 0.0014074080185226302,
+   "center_err_p95": 0.004391588590914105,
+   "center_err_max": 0.004669726325999473,
+   "center_err_over_tau_pct": 0.0,
+   "n_center_samples": 48,
+   "run_name": "CV",
+   "split": "val",
+   "imgsz": 1280,
+   "app_conf": 0.25,
+   "tau": 0.03,
+   "n_images": 50
+  },
+  {
+   "class": "calculator",
+   "class_cn": "计算器",
+   "n_gt": 42,
+   "n_det": 0,
+   "ap50": 0.0,
+   "ap75": 0.0,
+   "ap50_95": 0.0,
+   "precision_f1": 0.0,
+   "recall_f1": 0.0,
+   "conf_f1": 0.0,
+   "recall_at_app_conf": 0.0,
+   "center_err_p50": null,
+   "center_err_p95": null,
+   "center_err_max": null,
+   "center_err_over_tau_pct": null,
+   "n_center_samples": 0,
+   "run_name": "CV",
+   "split": "val",
+   "imgsz": 1280,
+   "app_conf": 0.25,
+   "tau": 0.03,
+   "n_images": 50
+  },
+  {
+   "class": "keyboard",
+   "class_cn": "键盘",
+   "n_gt": 40,
+   "n_det": 61,
+   "ap50": 0.9702970297029703,
+   "ap75": 0.9702970297029703,
+   "ap50_95": 0.8863649002262862,
+   "precision_f1": 1.0,
+   "recall_f1": 0.975,
+   "conf_f1": 0.018749527633190155,
+   "recall_at_app_conf": 0.525,
+   "center_err_p50": 0.00417604200323461,
+   "center_err_p95": 0.01209232087653641,
+   "center_err_max": 0.013805460825435559,
+   "center_err_over_tau_pct": 0.0,
+   "n_center_samples": 39,
+   "run_name": "CV",
+   "split": "val",
+   "imgsz": 1280,
+   "app_conf": 0.25,
+   "tau": 0.03,
+   "n_images": 50
+  },
+  {
+   "class": "laptop",
+   "class_cn": "电脑",
+   "n_gt": 38,
+   "n_det": 164,
+   "ap50": 0.8949015703223809,
+   "ap75": 0.8949015703223809,
+   "ap50_95": 0.7232240690489249,
+   "precision_f1": 0.8260869565217391,
+   "recall_f1": 1.0,
+   "conf_f1": 0.2062378227710724,
+   "recall_at_app_conf": 0.9473684210526315,
+   "center_err_p50": 0.010080531111355887,
+   "center_err_p95": 0.024001655672837626,
+   "center_err_max": 0.02607604792641556,
+   "center_err_over_tau_pct": 0.0,
+   "n_center_samples": 38,
+   "run_name": "CV",
+   "split": "val",
+   "imgsz": 1280,
+   "app_conf": 0.25,
+   "tau": 0.03,
+   "n_images": 50
+  },
+  {
+   "class": "mouse",
+   "class_cn": "鼠标",
+   "n_gt": 44,
+   "n_det": 137,
+   "ap50": 0.8050628321859444,
+   "ap75": 0.8050628321859444,
+   "ap50_95": 0.7430660603314124,
+   "precision_f1": 0.782608695652174,
+   "recall_f1": 0.8181818181818182,
+   "conf_f1": 0.14065305888652802,
+   "recall_at_app_conf": 0.6818181818181818,
+   "center_err_p50": 0.0007087019420332455,
+   "center_err_p95": 0.004059855226008651,
+   "center_err_max": 0.005551442735491192,
+   "center_err_over_tau_pct": 0.0,
+   "n_center_samples": 39,
+   "run_name": "CV",
+   "split": "val",
+   "imgsz": 1280,
+   "app_conf": 0.25,
+   "tau": 0.03,
+   "n_images": 50
+  },
+  {
+   "class": "pen",
+   "class_cn": "笔",
+   "n_gt": 45,
+   "n_det": 0,
+   "ap50": 0.0,
+   "ap75": 0.0,
+   "ap50_95": 0.0,
+   "precision_f1": 0.0,
+   "recall_f1": 0.0,
+   "conf_f1": 0.0,
+   "recall_at_app_conf": 0.0,
+   "center_err_p50": null,
+   "center_err_p95": null,
+   "center_err_max": null,
+   "center_err_over_tau_pct": null,
+   "n_center_samples": 0,
+   "run_name": "CV",
+   "split": "val",
+   "imgsz": 1280,
+   "app_conf": 0.25,
+   "tau": 0.03,
+   "n_images": 50
+  },
+  {
+   "class": "ALL(macro)",
+   "class_cn": "总体",
+   "n_gt": 257,
+   "n_det": 561,
+   "ap50": 0.6111085035187377,
+   "ap75": 0.6111085035187377,
+   "ap50_95": 0.5458140173399024,
+   "precision_f1": 0.6014492753623188,
+   "recall_f1": 0.6252525252525253,
+   "conf_f1": 0.0,
+   "recall_at_app_conf": 0.5058365758754864,
+   "center_err_p50": 0.004093170768786593,
+   "center_err_p95": 0.011136355091574198,
+   "center_err_max": 0.02607604792641556,
+   "center_err_over_tau_pct": 0.0,
+   "n_center_samples": 164,
+   "run_name": "CV",
+   "split": "val",
+   "imgsz": 1280,
+   "app_conf": 0.25,
+   "tau": 0.03,
+   "n_images": 50
+  }
+ ]
+}

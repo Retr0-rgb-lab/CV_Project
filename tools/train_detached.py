@@ -54,8 +54,10 @@ def main() -> None:
                     help="成员标识, 归档到 analysis/runs/<member>/")
     ap.add_argument("--epochs", type=int, help="覆盖 epoch 数(冒烟测试用)")
     ap.add_argument("--workers", type=int, help="覆盖 DataLoader 进程数")
-    ap.add_argument("--threshold-mb", type=int, default=2000,
-                    help="MemAvailable 低于该值即停掉训练(默认 2000)")
+    ap.add_argument("--threshold-mb", type=int, default=1200,
+                    help="MemAvailable 低于该值即停掉训练(默认 1200)。"
+                         "取值参考: 复现崩溃时 MemAvailable 跌到 0.20GB 时 Xwayland 才开始"
+                         "分配失败, 1200MB 留了足够缓冲; 调太高会误杀正常的评测阶段")
     ap.add_argument("--poll", type=int, default=5, help="看门狗轮询间隔秒")
     ap.add_argument("--consecutive", type=int, default=3,
                     help="连续几次低于阈值才动手(默认 3, 避免瞬时抖动误杀)")
