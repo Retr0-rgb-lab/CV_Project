@@ -2481,7 +2481,7 @@
   {
    "pair_id": "G10_P01",
    "group": "G10",
-   "split": "test",
+   "split": "train",
    "before": "G10_P01_before_232409.jpg",
    "after": "G10_P01_after_232412.jpg",
    "class": "bottle",
@@ -2527,7 +2527,7 @@
   {
    "pair_id": "G10_P01",
    "group": "G10",
-   "split": "test",
+   "split": "train",
    "before": "G10_P01_before_232409.jpg",
    "after": "G10_P01_after_232412.jpg",
    "class": "calculator",
@@ -2573,7 +2573,7 @@
   {
    "pair_id": "G10_P01",
    "group": "G10",
-   "split": "test",
+   "split": "train",
    "before": "G10_P01_before_232409.jpg",
    "after": "G10_P01_after_232412.jpg",
    "class": "keyboard",
@@ -2619,7 +2619,7 @@
   {
    "pair_id": "G10_P01",
    "group": "G10",
-   "split": "test",
+   "split": "train",
    "before": "G10_P01_before_232409.jpg",
    "after": "G10_P01_after_232412.jpg",
    "class": "laptop",
@@ -2665,7 +2665,7 @@
   {
    "pair_id": "G10_P01",
    "group": "G10",
-   "split": "test",
+   "split": "train",
    "before": "G10_P01_before_232409.jpg",
    "after": "G10_P01_after_232412.jpg",
    "class": "mouse",
@@ -2711,7 +2711,7 @@
   {
    "pair_id": "G10_P01",
    "group": "G10",
-   "split": "test",
+   "split": "train",
    "before": "G10_P01_before_232409.jpg",
    "after": "G10_P01_after_232412.jpg",
    "class": "pen",
@@ -2757,7 +2757,7 @@
   {
    "pair_id": "G10_P02",
    "group": "G10",
-   "split": "test",
+   "split": "train",
    "before": "G10_P02_before_232427.jpg",
    "after": "G10_P02_after_232432.jpg",
    "class": "bottle",
@@ -2803,7 +2803,7 @@
   {
    "pair_id": "G10_P02",
    "group": "G10",
-   "split": "test",
+   "split": "train",
    "before": "G10_P02_before_232427.jpg",
    "after": "G10_P02_after_232432.jpg",
    "class": "calculator",
@@ -2849,7 +2849,7 @@
   {
    "pair_id": "G10_P02",
    "group": "G10",
-   "split": "test",
+   "split": "train",
    "before": "G10_P02_before_232427.jpg",
    "after": "G10_P02_after_232432.jpg",
    "class": "keyboard",
@@ -2895,7 +2895,7 @@
   {
    "pair_id": "G10_P02",
    "group": "G10",
-   "split": "test",
+   "split": "train",
    "before": "G10_P02_before_232427.jpg",
    "after": "G10_P02_after_232432.jpg",
    "class": "laptop",
@@ -2941,7 +2941,7 @@
   {
    "pair_id": "G10_P02",
    "group": "G10",
-   "split": "test",
+   "split": "train",
    "before": "G10_P02_before_232427.jpg",
    "after": "G10_P02_after_232432.jpg",
    "class": "mouse",
@@ -2987,7 +2987,7 @@
   {
    "pair_id": "G10_P02",
    "group": "G10",
-   "split": "test",
+   "split": "train",
    "before": "G10_P02_before_232427.jpg",
    "after": "G10_P02_after_232432.jpg",
    "class": "pen",
@@ -3033,7 +3033,7 @@
   {
    "pair_id": "G10_P03",
    "group": "G10",
-   "split": "test",
+   "split": "train",
    "before": "G10_P03_before_232441.jpg",
    "after": "G10_P03_after_232445.jpg",
    "class": "bottle",
@@ -3079,7 +3079,7 @@
   {
    "pair_id": "G10_P03",
    "group": "G10",
-   "split": "test",
+   "split": "train",
    "before": "G10_P03_before_232441.jpg",
    "after": "G10_P03_after_232445.jpg",
    "class": "calculator",
@@ -3125,7 +3125,7 @@
   {
    "pair_id": "G10_P03",
    "group": "G10",
-   "split": "test",
+   "split": "train",
    "before": "G10_P03_before_232441.jpg",
    "after": "G10_P03_after_232445.jpg",
    "class": "keyboard",
@@ -3171,7 +3171,7 @@
   {
    "pair_id": "G10_P03",
    "group": "G10",
-   "split": "test",
+   "split": "train",
    "before": "G10_P03_before_232441.jpg",
    "after": "G10_P03_after_232445.jpg",
    "class": "laptop",
@@ -3217,7 +3217,7 @@
   {
    "pair_id": "G10_P03",
    "group": "G10",
-   "split": "test",
+   "split": "train",
    "before": "G10_P03_before_232441.jpg",
    "after": "G10_P03_after_232445.jpg",
    "class": "mouse",
@@ -3263,7 +3263,7 @@
   {
    "pair_id": "G10_P03",
    "group": "G10",
-   "split": "test",
+   "split": "train",
    "before": "G10_P03_before_232441.jpg",
    "after": "G10_P03_after_232445.jpg",
    "class": "pen",
@@ -3309,7 +3309,7 @@
   {
    "pair_id": "G10_P04",
    "group": "G10",
-   "split": "test",
+   "split": "train",
    "before": "G10_P04_before_232513.jpg",
    "after": "G10_P04_after_232518.jpg",
    "class": "bottle",
@@ -3355,7 +3355,7 @@
   {
    "pair_id": "G10_P04",
    "group": "G10",
-   "split": "test",
+   "split": "train",
    "before": "G10_P04_before_232513.jpg",
    "after": "G10_P04_after_232518.jpg",
    "class": "calculator",
@@ -3401,7 +3401,7 @@
   {
    "pair_id": "G10_P04",
    "group": "G10",
-   "split": "test",
+   "split": "train",
    "before": "G10_P04_before_232513.jpg",
    "after": "G10_P04_after_232518.jpg",
    "class": "keyboard",
@@ -3447,7 +3447,7 @@
   {
    "pair_id": "G10_P04",
    "group": "G10",
-   "split": "test",
+   "split": "train",
    "before": "G10_P04_before_232513.jpg",
    "after": "G10_P04_after_232518.jpg",
    "class": "laptop",
@@ -3493,7 +3493,7 @@
   {
    "pair_id": "G10_P04",
    "group": "G10",
-   "split": "test",
+   "split": "train",
    "before": "G10_P04_before_232513.jpg",
    "after": "G10_P04_after_232518.jpg",
    "class": "mouse",
@@ -3539,7 +3539,7 @@
   {
    "pair_id": "G10_P04",
    "group": "G10",
-   "split": "test",
+   "split": "train",
    "before": "G10_P04_before_232513.jpg",
    "after": "G10_P04_after_232518.jpg",
    "class": "pen",
@@ -3585,7 +3585,7 @@
   {
    "pair_id": "G10_P05",
    "group": "G10",
-   "split": "test",
+   "split": "train",
    "before": "G10_P05_before_232547.jpg",
    "after": "G10_P05_after_232556.jpg",
    "class": "bottle",
@@ -3613,7 +3613,7 @@
   {
    "pair_id": "G10_P05",
    "group": "G10",
-   "split": "test",
+   "split": "train",
    "before": "G10_P05_before_232547.jpg",
    "after": "G10_P05_after_232556.jpg",
    "class": "calculator",
@@ -3659,7 +3659,7 @@
   {
    "pair_id": "G10_P05",
    "group": "G10",
-   "split": "test",
+   "split": "train",
    "before": "G10_P05_before_232547.jpg",
    "after": "G10_P05_after_232556.jpg",
    "class": "keyboard",
@@ -3705,7 +3705,7 @@
   {
    "pair_id": "G10_P05",
    "group": "G10",
-   "split": "test",
+   "split": "train",
    "before": "G10_P05_before_232547.jpg",
    "after": "G10_P05_after_232556.jpg",
    "class": "laptop",
@@ -3751,7 +3751,7 @@
   {
    "pair_id": "G10_P05",
    "group": "G10",
-   "split": "test",
+   "split": "train",
    "before": "G10_P05_before_232547.jpg",
    "after": "G10_P05_after_232556.jpg",
    "class": "mouse",
@@ -3779,7 +3779,7 @@
   {
    "pair_id": "G10_P05",
    "group": "G10",
-   "split": "test",
+   "split": "train",
    "before": "G10_P05_before_232547.jpg",
    "after": "G10_P05_after_232556.jpg",
    "class": "pen",
@@ -3825,7 +3825,7 @@
   {
    "pair_id": "G10_P06",
    "group": "G10",
-   "split": "test",
+   "split": "train",
    "before": "G10_P06_before_232622.jpg",
    "after": "G10_P06_after_232633.jpg",
    "class": "bottle",
@@ -3871,7 +3871,7 @@
   {
    "pair_id": "G10_P06",
    "group": "G10",
-   "split": "test",
+   "split": "train",
    "before": "G10_P06_before_232622.jpg",
    "after": "G10_P06_after_232633.jpg",
    "class": "calculator",
@@ -3899,7 +3899,7 @@
   {
    "pair_id": "G10_P06",
    "group": "G10",
-   "split": "test",
+   "split": "train",
    "before": "G10_P06_before_232622.jpg",
    "after": "G10_P06_after_232633.jpg",
    "class": "keyboard",
@@ -3945,7 +3945,7 @@
   {
    "pair_id": "G10_P06",
    "group": "G10",
-   "split": "test",
+   "split": "train",
    "before": "G10_P06_before_232622.jpg",
    "after": "G10_P06_after_232633.jpg",
    "class": "laptop",
@@ -3991,7 +3991,7 @@
   {
    "pair_id": "G10_P06",
    "group": "G10",
-   "split": "test",
+   "split": "train",
    "before": "G10_P06_before_232622.jpg",
    "after": "G10_P06_after_232633.jpg",
    "class": "mouse",
@@ -4037,7 +4037,7 @@
   {
    "pair_id": "G10_P06",
    "group": "G10",
-   "split": "test",
+   "split": "train",
    "before": "G10_P06_before_232622.jpg",
    "after": "G10_P06_after_232633.jpg",
    "class": "pen",
@@ -4083,7 +4083,7 @@
   {
    "pair_id": "G10_P07",
    "group": "G10",
-   "split": "test",
+   "split": "train",
    "before": "G10_P07_before_232707.jpg",
    "after": "G10_P07_after_232713.jpg",
    "class": "bottle",
@@ -4129,7 +4129,7 @@
   {
    "pair_id": "G10_P07",
    "group": "G10",
-   "split": "test",
+   "split": "train",
    "before": "G10_P07_before_232707.jpg",
    "after": "G10_P07_after_232713.jpg",
    "class": "calculator",
@@ -4175,7 +4175,7 @@
   {
    "pair_id": "G10_P07",
    "group": "G10",
-   "split": "test",
+   "split": "train",
    "before": "G10_P07_before_232707.jpg",
    "after": "G10_P07_after_232713.jpg",
    "class": "keyboard",
@@ -4221,7 +4221,7 @@
   {
    "pair_id": "G10_P07",
    "group": "G10",
-   "split": "test",
+   "split": "train",
    "before": "G10_P07_before_232707.jpg",
    "after": "G10_P07_after_232713.jpg",
    "class": "laptop",
@@ -4267,7 +4267,7 @@
   {
    "pair_id": "G10_P07",
    "group": "G10",
-   "split": "test",
+   "split": "train",
    "before": "G10_P07_before_232707.jpg",
    "after": "G10_P07_after_232713.jpg",
    "class": "mouse",
@@ -4313,7 +4313,7 @@
   {
    "pair_id": "G10_P07",
    "group": "G10",
-   "split": "test",
+   "split": "train",
    "before": "G10_P07_before_232707.jpg",
    "after": "G10_P07_after_232713.jpg",
    "class": "pen",
@@ -4341,7 +4341,7 @@
   {
    "pair_id": "G10_P08",
    "group": "G10",
-   "split": "test",
+   "split": "train",
    "before": "G10_P08_before_232740.jpg",
    "after": "G10_P08_after_232851.jpg",
    "class": "bottle",
@@ -4369,7 +4369,7 @@
   {
    "pair_id": "G10_P08",
    "group": "G10",
-   "split": "test",
+   "split": "train",
    "before": "G10_P08_before_232740.jpg",
    "after": "G10_P08_after_232851.jpg",
    "class": "calculator",
@@ -4415,7 +4415,7 @@
   {
    "pair_id": "G10_P08",
    "group": "G10",
-   "split": "test",
+   "split": "train",
    "before": "G10_P08_before_232740.jpg",
    "after": "G10_P08_after_232851.jpg",
    "class": "keyboard",
@@ -4443,7 +4443,7 @@
   {
    "pair_id": "G10_P08",
    "group": "G10",
-   "split": "test",
+   "split": "train",
    "before": "G10_P08_before_232740.jpg",
    "after": "G10_P08_after_232851.jpg",
    "class": "laptop",
@@ -4489,7 +4489,7 @@
   {
    "pair_id": "G10_P08",
    "group": "G10",
-   "split": "test",
+   "split": "train",
    "before": "G10_P08_before_232740.jpg",
    "after": "G10_P08_after_232851.jpg",
    "class": "mouse",
@@ -4535,7 +4535,7 @@
   {
    "pair_id": "G10_P08",
    "group": "G10",
-   "split": "test",
+   "split": "train",
    "before": "G10_P08_before_232740.jpg",
    "after": "G10_P08_after_232851.jpg",
    "class": "pen",
@@ -4581,7 +4581,7 @@
   {
    "pair_id": "G10_P09",
    "group": "G10",
-   "split": "test",
+   "split": "train",
    "before": "G10_P09_before_232944.jpg",
    "after": "G10_P09_after_233003.jpg",
    "class": "bottle",
@@ -4627,7 +4627,7 @@
   {
    "pair_id": "G10_P09",
    "group": "G10",
-   "split": "test",
+   "split": "train",
    "before": "G10_P09_before_232944.jpg",
    "after": "G10_P09_after_233003.jpg",
    "class": "calculator",
@@ -4673,7 +4673,7 @@
   {
    "pair_id": "G10_P09",
    "group": "G10",
-   "split": "test",
+   "split": "train",
    "before": "G10_P09_before_232944.jpg",
    "after": "G10_P09_after_233003.jpg",
    "class": "keyboard",
@@ -4719,7 +4719,7 @@
   {
    "pair_id": "G10_P09",
    "group": "G10",
-   "split": "test",
+   "split": "train",
    "before": "G10_P09_before_232944.jpg",
    "after": "G10_P09_after_233003.jpg",
    "class": "laptop",
@@ -4765,7 +4765,7 @@
   {
    "pair_id": "G10_P09",
    "group": "G10",
-   "split": "test",
+   "split": "train",
    "before": "G10_P09_before_232944.jpg",
    "after": "G10_P09_after_233003.jpg",
    "class": "mouse",
@@ -4811,7 +4811,7 @@
   {
    "pair_id": "G10_P09",
    "group": "G10",
-   "split": "test",
+   "split": "train",
    "before": "G10_P09_before_232944.jpg",
    "after": "G10_P09_after_233003.jpg",
    "class": "pen",
@@ -4857,7 +4857,7 @@
   {
    "pair_id": "G10_P10",
    "group": "G10",
-   "split": "test",
+   "split": "train",
    "before": "G10_P10_before_233040.jpg",
    "after": "G10_P10_after_233041.jpg",
    "class": "bottle",
@@ -4903,7 +4903,7 @@
   {
    "pair_id": "G10_P10",
    "group": "G10",
-   "split": "test",
+   "split": "train",
    "before": "G10_P10_before_233040.jpg",
    "after": "G10_P10_after_233041.jpg",
    "class": "calculator",
@@ -4949,7 +4949,7 @@
   {
    "pair_id": "G10_P10",
    "group": "G10",
-   "split": "test",
+   "split": "train",
    "before": "G10_P10_before_233040.jpg",
    "after": "G10_P10_after_233041.jpg",
    "class": "keyboard",
@@ -4995,7 +4995,7 @@
   {
    "pair_id": "G10_P10",
    "group": "G10",
-   "split": "test",
+   "split": "train",
    "before": "G10_P10_before_233040.jpg",
    "after": "G10_P10_after_233041.jpg",
    "class": "laptop",
@@ -5041,7 +5041,7 @@
   {
    "pair_id": "G10_P10",
    "group": "G10",
-   "split": "test",
+   "split": "train",
    "before": "G10_P10_before_233040.jpg",
    "after": "G10_P10_after_233041.jpg",
    "class": "mouse",
@@ -5087,7 +5087,7 @@
   {
    "pair_id": "G10_P10",
    "group": "G10",
-   "split": "test",
+   "split": "train",
    "before": "G10_P10_before_233040.jpg",
    "after": "G10_P10_after_233041.jpg",
    "class": "pen",
@@ -5133,7 +5133,7 @@
   {
    "pair_id": "G2_P01",
    "group": "G2",
-   "split": "val",
+   "split": "test",
    "before": "G2_P01_before_IMG_1977.jpg",
    "after": "G2_P01_after_IMG_1978.jpg",
    "class": "bottle",
@@ -5179,7 +5179,7 @@
   {
    "pair_id": "G2_P01",
    "group": "G2",
-   "split": "val",
+   "split": "test",
    "before": "G2_P01_before_IMG_1977.jpg",
    "after": "G2_P01_after_IMG_1978.jpg",
    "class": "calculator",
@@ -5225,7 +5225,7 @@
   {
    "pair_id": "G2_P01",
    "group": "G2",
-   "split": "val",
+   "split": "test",
    "before": "G2_P01_before_IMG_1977.jpg",
    "after": "G2_P01_after_IMG_1978.jpg",
    "class": "keyboard",
@@ -5271,7 +5271,7 @@
   {
    "pair_id": "G2_P01",
    "group": "G2",
-   "split": "val",
+   "split": "test",
    "before": "G2_P01_before_IMG_1977.jpg",
    "after": "G2_P01_after_IMG_1978.jpg",
    "class": "laptop",
@@ -5317,7 +5317,7 @@
   {
    "pair_id": "G2_P01",
    "group": "G2",
-   "split": "val",
+   "split": "test",
    "before": "G2_P01_before_IMG_1977.jpg",
    "after": "G2_P01_after_IMG_1978.jpg",
    "class": "mouse",
@@ -5363,7 +5363,7 @@
   {
    "pair_id": "G2_P01",
    "group": "G2",
-   "split": "val",
+   "split": "test",
    "before": "G2_P01_before_IMG_1977.jpg",
    "after": "G2_P01_after_IMG_1978.jpg",
    "class": "pen",
@@ -5409,7 +5409,7 @@
   {
    "pair_id": "G2_P02",
    "group": "G2",
-   "split": "val",
+   "split": "test",
    "before": "G2_P02_before_IMG_1979.jpg",
    "after": "G2_P02_after_IMG_1980.jpg",
    "class": "bottle",
@@ -5455,7 +5455,7 @@
   {
    "pair_id": "G2_P02",
    "group": "G2",
-   "split": "val",
+   "split": "test",
    "before": "G2_P02_before_IMG_1979.jpg",
    "after": "G2_P02_after_IMG_1980.jpg",
    "class": "calculator",
@@ -5501,7 +5501,7 @@
   {
    "pair_id": "G2_P02",
    "group": "G2",
-   "split": "val",
+   "split": "test",
    "before": "G2_P02_before_IMG_1979.jpg",
    "after": "G2_P02_after_IMG_1980.jpg",
    "class": "keyboard",
@@ -5547,7 +5547,7 @@
   {
    "pair_id": "G2_P02",
    "group": "G2",
-   "split": "val",
+   "split": "test",
    "before": "G2_P02_before_IMG_1979.jpg",
    "after": "G2_P02_after_IMG_1980.jpg",
    "class": "laptop",
@@ -5593,7 +5593,7 @@
   {
    "pair_id": "G2_P02",
    "group": "G2",
-   "split": "val",
+   "split": "test",
    "before": "G2_P02_before_IMG_1979.jpg",
    "after": "G2_P02_after_IMG_1980.jpg",
    "class": "mouse",
@@ -5639,7 +5639,7 @@
   {
    "pair_id": "G2_P02",
    "group": "G2",
-   "split": "val",
+   "split": "test",
    "before": "G2_P02_before_IMG_1979.jpg",
    "after": "G2_P02_after_IMG_1980.jpg",
    "class": "pen",
@@ -5685,7 +5685,7 @@
   {
    "pair_id": "G2_P03",
    "group": "G2",
-   "split": "val",
+   "split": "test",
    "before": "G2_P03_before_IMG_1981.jpg",
    "after": "G2_P03_after_IMG_1982.jpg",
    "class": "bottle",
@@ -5731,7 +5731,7 @@
   {
    "pair_id": "G2_P03",
    "group": "G2",
-   "split": "val",
+   "split": "test",
    "before": "G2_P03_before_IMG_1981.jpg",
    "after": "G2_P03_after_IMG_1982.jpg",
    "class": "calculator",
@@ -5777,7 +5777,7 @@
   {
    "pair_id": "G2_P03",
    "group": "G2",
-   "split": "val",
+   "split": "test",
    "before": "G2_P03_before_IMG_1981.jpg",
    "after": "G2_P03_after_IMG_1982.jpg",
    "class": "keyboard",
@@ -5823,7 +5823,7 @@
   {
    "pair_id": "G2_P03",
    "group": "G2",
-   "split": "val",
+   "split": "test",
    "before": "G2_P03_before_IMG_1981.jpg",
    "after": "G2_P03_after_IMG_1982.jpg",
    "class": "laptop",
@@ -5869,7 +5869,7 @@
   {
    "pair_id": "G2_P03",
    "group": "G2",
-   "split": "val",
+   "split": "test",
    "before": "G2_P03_before_IMG_1981.jpg",
    "after": "G2_P03_after_IMG_1982.jpg",
    "class": "mouse",
@@ -5915,7 +5915,7 @@
   {
    "pair_id": "G2_P03",
    "group": "G2",
-   "split": "val",
+   "split": "test",
    "before": "G2_P03_before_IMG_1981.jpg",
    "after": "G2_P03_after_IMG_1982.jpg",
    "class": "pen",
@@ -5961,7 +5961,7 @@
   {
    "pair_id": "G2_P04",
    "group": "G2",
-   "split": "val",
+   "split": "test",
    "before": "G2_P04_before_IMG_1984.jpg",
    "after": "G2_P04_after_IMG_1985.jpg",
    "class": "bottle",
@@ -6007,7 +6007,7 @@
   {
    "pair_id": "G2_P04",
    "group": "G2",
-   "split": "val",
+   "split": "test",
    "before": "G2_P04_before_IMG_1984.jpg",
    "after": "G2_P04_after_IMG_1985.jpg",
    "class": "calculator",
@@ -6053,7 +6053,7 @@
   {
    "pair_id": "G2_P04",
    "group": "G2",
-   "split": "val",
+   "split": "test",
    "before": "G2_P04_before_IMG_1984.jpg",
    "after": "G2_P04_after_IMG_1985.jpg",
    "class": "laptop",
@@ -6099,7 +6099,7 @@
   {
    "pair_id": "G2_P04",
    "group": "G2",
-   "split": "val",
+   "split": "test",
    "before": "G2_P04_before_IMG_1984.jpg",
    "after": "G2_P04_after_IMG_1985.jpg",
    "class": "mouse",
@@ -6145,7 +6145,7 @@
   {
    "pair_id": "G2_P04",
    "group": "G2",
-   "split": "val",
+   "split": "test",
    "before": "G2_P04_before_IMG_1984.jpg",
    "after": "G2_P04_after_IMG_1985.jpg",
    "class": "pen",
@@ -6191,7 +6191,7 @@
   {
    "pair_id": "G2_P05",
    "group": "G2",
-   "split": "val",
+   "split": "test",
    "before": "G2_P05_before_IMG_1986.jpg",
    "after": "G2_P05_after_IMG_1987.jpg",
    "class": "bottle",
@@ -6237,7 +6237,7 @@
   {
    "pair_id": "G2_P05",
    "group": "G2",
-   "split": "val",
+   "split": "test",
    "before": "G2_P05_before_IMG_1986.jpg",
    "after": "G2_P05_after_IMG_1987.jpg",
    "class": "calculator",
@@ -6283,7 +6283,7 @@
   {
    "pair_id": "G2_P05",
    "group": "G2",
-   "split": "val",
+   "split": "test",
    "before": "G2_P05_before_IMG_1986.jpg",
    "after": "G2_P05_after_IMG_1987.jpg",
    "class": "laptop",
@@ -6329,7 +6329,7 @@
   {
    "pair_id": "G2_P05",
    "group": "G2",
-   "split": "val",
+   "split": "test",
    "before": "G2_P05_before_IMG_1986.jpg",
    "after": "G2_P05_after_IMG_1987.jpg",
    "class": "mouse",
@@ -6375,7 +6375,7 @@
   {
    "pair_id": "G2_P05",
    "group": "G2",
-   "split": "val",
+   "split": "test",
    "before": "G2_P05_before_IMG_1986.jpg",
    "after": "G2_P05_after_IMG_1987.jpg",
    "class": "pen",
@@ -6421,7 +6421,7 @@
   {
    "pair_id": "G2_P06",
    "group": "G2",
-   "split": "val",
+   "split": "test",
    "before": "G2_P06_before_IMG_1988.jpg",
    "after": "G2_P06_after_IMG_1989.jpg",
    "class": "calculator",
@@ -6467,7 +6467,7 @@
   {
    "pair_id": "G2_P06",
    "group": "G2",
-   "split": "val",
+   "split": "test",
    "before": "G2_P06_before_IMG_1988.jpg",
    "after": "G2_P06_after_IMG_1989.jpg",
    "class": "laptop",
@@ -6513,7 +6513,7 @@
   {
    "pair_id": "G2_P06",
    "group": "G2",
-   "split": "val",
+   "split": "test",
    "before": "G2_P06_before_IMG_1988.jpg",
    "after": "G2_P06_after_IMG_1989.jpg",
    "class": "mouse",
@@ -6559,7 +6559,7 @@
   {
    "pair_id": "G2_P06",
    "group": "G2",
-   "split": "val",
+   "split": "test",
    "before": "G2_P06_before_IMG_1988.jpg",
    "after": "G2_P06_after_IMG_1989.jpg",
    "class": "pen",
@@ -6605,7 +6605,7 @@
   {
    "pair_id": "G2_P07",
    "group": "G2",
-   "split": "val",
+   "split": "test",
    "before": "G2_P07_before_IMG_1990.jpg",
    "after": "G2_P07_after_IMG_1991.jpg",
    "class": "calculator",
@@ -6651,7 +6651,7 @@
   {
    "pair_id": "G2_P07",
    "group": "G2",
-   "split": "val",
+   "split": "test",
    "before": "G2_P07_before_IMG_1990.jpg",
    "after": "G2_P07_after_IMG_1991.jpg",
    "class": "keyboard",
@@ -6697,7 +6697,7 @@
   {
    "pair_id": "G2_P07",
    "group": "G2",
-   "split": "val",
+   "split": "test",
    "before": "G2_P07_before_IMG_1990.jpg",
    "after": "G2_P07_after_IMG_1991.jpg",
    "class": "mouse",
@@ -6743,7 +6743,7 @@
   {
    "pair_id": "G2_P08",
    "group": "G2",
-   "split": "val",
+   "split": "test",
    "before": "G2_P08_before_IMG_1992.jpg",
    "after": "G2_P08_after_IMG_1993.jpg",
    "class": "calculator",
@@ -6771,7 +6771,7 @@
   {
    "pair_id": "G2_P08",
    "group": "G2",
-   "split": "val",
+   "split": "test",
    "before": "G2_P08_before_IMG_1992.jpg",
    "after": "G2_P08_after_IMG_1993.jpg",
    "class": "mouse",
@@ -6817,7 +6817,7 @@
   {
    "pair_id": "G2_P08",
    "group": "G2",
-   "split": "val",
+   "split": "test",
    "before": "G2_P08_before_IMG_1992.jpg",
    "after": "G2_P08_after_IMG_1993.jpg",
    "class": "pen",
@@ -6863,7 +6863,7 @@
   {
    "pair_id": "G2_P09",
    "group": "G2",
-   "split": "val",
+   "split": "test",
    "before": "G2_P09_before_IMG_1994.jpg",
    "after": "G2_P09_after_IMG_1995.jpg",
    "class": "calculator",
@@ -6909,7 +6909,7 @@
   {
    "pair_id": "G2_P09",
    "group": "G2",
-   "split": "val",
+   "split": "test",
    "before": "G2_P09_before_IMG_1994.jpg",
    "after": "G2_P09_after_IMG_1995.jpg",
    "class": "mouse",
@@ -6955,7 +6955,7 @@
   {
    "pair_id": "G2_P09",
    "group": "G2",
-   "split": "val",
+   "split": "test",
    "before": "G2_P09_before_IMG_1994.jpg",
    "after": "G2_P09_after_IMG_1995.jpg",
    "class": "pen",
@@ -6983,7 +6983,7 @@
   {
    "pair_id": "G2_P10",
    "group": "G2",
-   "split": "val",
+   "split": "test",
    "before": "G2_P10_before_IMG_1996.jpg",
    "after": "G2_P10_after_IMG_1997.jpg",
    "class": "calculator",
@@ -7029,7 +7029,7 @@
   {
    "pair_id": "G2_P10",
    "group": "G2",
-   "split": "val",
+   "split": "test",
    "before": "G2_P10_before_IMG_1996.jpg",
    "after": "G2_P10_after_IMG_1997.jpg",
    "class": "laptop",
@@ -7075,7 +7075,7 @@
   {
    "pair_id": "G2_P10",
    "group": "G2",
-   "split": "val",
+   "split": "test",
    "before": "G2_P10_before_IMG_1996.jpg",
    "after": "G2_P10_after_IMG_1997.jpg",
    "class": "mouse",
@@ -7103,7 +7103,7 @@
   {
    "pair_id": "G3_P01",
    "group": "G3",
-   "split": "test",
+   "split": "val",
    "before": "G3_P01_before_IMG_1998.jpg",
    "after": "G3_P01_after_IMG_1999.jpg",
    "class": "bottle",
@@ -7149,7 +7149,7 @@
   {
    "pair_id": "G3_P01",
    "group": "G3",
-   "split": "test",
+   "split": "val",
    "before": "G3_P01_before_IMG_1998.jpg",
    "after": "G3_P01_after_IMG_1999.jpg",
    "class": "calculator",
@@ -7195,7 +7195,7 @@
   {
    "pair_id": "G3_P01",
    "group": "G3",
-   "split": "test",
+   "split": "val",
    "before": "G3_P01_before_IMG_1998.jpg",
    "after": "G3_P01_after_IMG_1999.jpg",
    "class": "keyboard",
@@ -7241,7 +7241,7 @@
   {
    "pair_id": "G3_P01",
    "group": "G3",
-   "split": "test",
+   "split": "val",
    "before": "G3_P01_before_IMG_1998.jpg",
    "after": "G3_P01_after_IMG_1999.jpg",
    "class": "laptop",
@@ -7287,7 +7287,7 @@
   {
    "pair_id": "G3_P01",
    "group": "G3",
-   "split": "test",
+   "split": "val",
    "before": "G3_P01_before_IMG_1998.jpg",
    "after": "G3_P01_after_IMG_1999.jpg",
    "class": "mouse",
@@ -7333,7 +7333,7 @@
   {
    "pair_id": "G3_P01",
    "group": "G3",
-   "split": "test",
+   "split": "val",
    "before": "G3_P01_before_IMG_1998.jpg",
    "after": "G3_P01_after_IMG_1999.jpg",
    "class": "pen",
@@ -7379,7 +7379,7 @@
   {
    "pair_id": "G3_P02",
    "group": "G3",
-   "split": "test",
+   "split": "val",
    "before": "G3_P02_before_IMG_2001.jpg",
    "after": "G3_P02_after_IMG_2002.jpg",
    "class": "bottle",
@@ -7425,7 +7425,7 @@
   {
    "pair_id": "G3_P02",
    "group": "G3",
-   "split": "test",
+   "split": "val",
    "before": "G3_P02_before_IMG_2001.jpg",
    "after": "G3_P02_after_IMG_2002.jpg",
    "class": "calculator",
@@ -7471,7 +7471,7 @@
   {
    "pair_id": "G3_P02",
    "group": "G3",
-   "split": "test",
+   "split": "val",
    "before": "G3_P02_before_IMG_2001.jpg",
    "after": "G3_P02_after_IMG_2002.jpg",
    "class": "keyboard",
@@ -7517,7 +7517,7 @@
   {
    "pair_id": "G3_P02",
    "group": "G3",
-   "split": "test",
+   "split": "val",
    "before": "G3_P02_before_IMG_2001.jpg",
    "after": "G3_P02_after_IMG_2002.jpg",
    "class": "laptop",
@@ -7563,7 +7563,7 @@
   {
    "pair_id": "G3_P02",
    "group": "G3",
-   "split": "test",
+   "split": "val",
    "before": "G3_P02_before_IMG_2001.jpg",
    "after": "G3_P02_after_IMG_2002.jpg",
    "class": "mouse",
@@ -7609,7 +7609,7 @@
   {
    "pair_id": "G3_P02",
    "group": "G3",
-   "split": "test",
+   "split": "val",
    "before": "G3_P02_before_IMG_2001.jpg",
    "after": "G3_P02_after_IMG_2002.jpg",
    "class": "pen",
@@ -7655,7 +7655,7 @@
   {
    "pair_id": "G3_P03",
    "group": "G3",
-   "split": "test",
+   "split": "val",
    "before": "G3_P03_before_IMG_2003.jpg",
    "after": "G3_P03_after_IMG_2004.jpg",
    "class": "bottle",
@@ -7701,7 +7701,7 @@
   {
    "pair_id": "G3_P03",
    "group": "G3",
-   "split": "test",
+   "split": "val",
    "before": "G3_P03_before_IMG_2003.jpg",
    "after": "G3_P03_after_IMG_2004.jpg",
    "class": "calculator",
@@ -7747,7 +7747,7 @@
   {
    "pair_id": "G3_P03",
    "group": "G3",
-   "split": "test",
+   "split": "val",
    "before": "G3_P03_before_IMG_2003.jpg",
    "after": "G3_P03_after_IMG_2004.jpg",
    "class": "keyboard",
@@ -7793,7 +7793,7 @@
   {
    "pair_id": "G3_P03",
    "group": "G3",
-   "split": "test",
+   "split": "val",
    "before": "G3_P03_before_IMG_2003.jpg",
    "after": "G3_P03_after_IMG_2004.jpg",
    "class": "laptop",
@@ -7839,7 +7839,7 @@
   {
    "pair_id": "G3_P03",
    "group": "G3",
-   "split": "test",
+   "split": "val",
    "before": "G3_P03_before_IMG_2003.jpg",
    "after": "G3_P03_after_IMG_2004.jpg",
    "class": "mouse",
@@ -7885,7 +7885,7 @@
   {
    "pair_id": "G3_P03",
    "group": "G3",
-   "split": "test",
+   "split": "val",
    "before": "G3_P03_before_IMG_2003.jpg",
    "after": "G3_P03_after_IMG_2004.jpg",
    "class": "pen",
@@ -7931,7 +7931,7 @@
   {
    "pair_id": "G3_P04",
    "group": "G3",
-   "split": "test",
+   "split": "val",
    "before": "G3_P04_before_IMG_2005.jpg",
    "after": "G3_P04_after_IMG_2006.jpg",
    "class": "bottle",
@@ -7977,7 +7977,7 @@
   {
    "pair_id": "G3_P04",
    "group": "G3",
-   "split": "test",
+   "split": "val",
    "before": "G3_P04_before_IMG_2005.jpg",
    "after": "G3_P04_after_IMG_2006.jpg",
    "class": "calculator",
@@ -8023,7 +8023,7 @@
   {
    "pair_id": "G3_P04",
    "group": "G3",
-   "split": "test",
+   "split": "val",
    "before": "G3_P04_before_IMG_2005.jpg",
    "after": "G3_P04_after_IMG_2006.jpg",
    "class": "keyboard",
@@ -8069,7 +8069,7 @@
   {
    "pair_id": "G3_P04",
    "group": "G3",
-   "split": "test",
+   "split": "val",
    "before": "G3_P04_before_IMG_2005.jpg",
    "after": "G3_P04_after_IMG_2006.jpg",
    "class": "laptop",
@@ -8115,7 +8115,7 @@
   {
    "pair_id": "G3_P04",
    "group": "G3",
-   "split": "test",
+   "split": "val",
    "before": "G3_P04_before_IMG_2005.jpg",
    "after": "G3_P04_after_IMG_2006.jpg",
    "class": "mouse",
@@ -8161,7 +8161,7 @@
   {
    "pair_id": "G3_P04",
    "group": "G3",
-   "split": "test",
+   "split": "val",
    "before": "G3_P04_before_IMG_2005.jpg",
    "after": "G3_P04_after_IMG_2006.jpg",
    "class": "pen",
@@ -8207,7 +8207,7 @@
   {
    "pair_id": "G3_P05",
    "group": "G3",
-   "split": "test",
+   "split": "val",
    "before": "G3_P05_before_IMG_2007.jpg",
    "after": "G3_P05_after_IMG_2008.jpg",
    "class": "bottle",
@@ -8253,7 +8253,7 @@
   {
    "pair_id": "G3_P05",
    "group": "G3",
-   "split": "test",
+   "split": "val",
    "before": "G3_P05_before_IMG_2007.jpg",
    "after": "G3_P05_after_IMG_2008.jpg",
    "class": "calculator",
@@ -8299,7 +8299,7 @@
   {
    "pair_id": "G3_P05",
    "group": "G3",
-   "split": "test",
+   "split": "val",
    "before": "G3_P05_before_IMG_2007.jpg",
    "after": "G3_P05_after_IMG_2008.jpg",
    "class": "keyboard",
@@ -8345,7 +8345,7 @@
   {
    "pair_id": "G3_P05",
    "group": "G3",
-   "split": "test",
+   "split": "val",
    "before": "G3_P05_before_IMG_2007.jpg",
    "after": "G3_P05_after_IMG_2008.jpg",
    "class": "laptop",
@@ -8391,7 +8391,7 @@
   {
    "pair_id": "G3_P05",
    "group": "G3",
-   "split": "test",
+   "split": "val",
    "before": "G3_P05_before_IMG_2007.jpg",
    "after": "G3_P05_after_IMG_2008.jpg",
    "class": "mouse",
@@ -8437,7 +8437,7 @@
   {
    "pair_id": "G3_P05",
    "group": "G3",
-   "split": "test",
+   "split": "val",
    "before": "G3_P05_before_IMG_2007.jpg",
    "after": "G3_P05_after_IMG_2008.jpg",
    "class": "pen",
@@ -8483,7 +8483,7 @@
   {
    "pair_id": "G3_P06",
    "group": "G3",
-   "split": "test",
+   "split": "val",
    "before": "G3_P06_before_IMG_2009.jpg",
    "after": "G3_P06_after_IMG_2010.jpg",
    "class": "bottle",
@@ -8529,7 +8529,7 @@
   {
    "pair_id": "G3_P06",
    "group": "G3",
-   "split": "test",
+   "split": "val",
    "before": "G3_P06_before_IMG_2009.jpg",
    "after": "G3_P06_after_IMG_2010.jpg",
    "class": "calculator",
@@ -8575,7 +8575,7 @@
   {
    "pair_id": "G3_P06",
    "group": "G3",
-   "split": "test",
+   "split": "val",
    "before": "G3_P06_before_IMG_2009.jpg",
    "after": "G3_P06_after_IMG_2010.jpg",
    "class": "keyboard",
@@ -8621,7 +8621,7 @@
   {
    "pair_id": "G3_P06",
    "group": "G3",
-   "split": "test",
+   "split": "val",
    "before": "G3_P06_before_IMG_2009.jpg",
    "after": "G3_P06_after_IMG_2010.jpg",
    "class": "laptop",
@@ -8667,7 +8667,7 @@
   {
    "pair_id": "G3_P06",
    "group": "G3",
-   "split": "test",
+   "split": "val",
    "before": "G3_P06_before_IMG_2009.jpg",
    "after": "G3_P06_after_IMG_2010.jpg",
    "class": "mouse",
@@ -8713,7 +8713,7 @@
   {
    "pair_id": "G3_P06",
    "group": "G3",
-   "split": "test",
+   "split": "val",
    "before": "G3_P06_before_IMG_2009.jpg",
    "after": "G3_P06_after_IMG_2010.jpg",
    "class": "pen",
@@ -8759,7 +8759,7 @@
   {
    "pair_id": "G3_P07",
    "group": "G3",
-   "split": "test",
+   "split": "val",
    "before": "G3_P07_before_IMG_2011.jpg",
    "after": "G3_P07_after_IMG_2012.jpg",
    "class": "bottle",
@@ -8805,7 +8805,7 @@
   {
    "pair_id": "G3_P07",
    "group": "G3",
-   "split": "test",
+   "split": "val",
    "before": "G3_P07_before_IMG_2011.jpg",
    "after": "G3_P07_after_IMG_2012.jpg",
    "class": "calculator",
@@ -8851,7 +8851,7 @@
   {
    "pair_id": "G3_P07",
    "group": "G3",
-   "split": "test",
+   "split": "val",
    "before": "G3_P07_before_IMG_2011.jpg",
    "after": "G3_P07_after_IMG_2012.jpg",
    "class": "keyboard",
@@ -8897,7 +8897,7 @@
   {
    "pair_id": "G3_P07",
    "group": "G3",
-   "split": "test",
+   "split": "val",
    "before": "G3_P07_before_IMG_2011.jpg",
    "after": "G3_P07_after_IMG_2012.jpg",
    "class": "laptop",
@@ -8943,7 +8943,7 @@
   {
    "pair_id": "G3_P07",
    "group": "G3",
-   "split": "test",
+   "split": "val",
    "before": "G3_P07_before_IMG_2011.jpg",
    "after": "G3_P07_after_IMG_2012.jpg",
    "class": "mouse",
@@ -8989,7 +8989,7 @@
   {
    "pair_id": "G3_P07",
    "group": "G3",
-   "split": "test",
+   "split": "val",
    "before": "G3_P07_before_IMG_2011.jpg",
    "after": "G3_P07_after_IMG_2012.jpg",
    "class": "pen",
@@ -9035,7 +9035,7 @@
   {
    "pair_id": "G3_P08",
    "group": "G3",
-   "split": "test",
+   "split": "val",
    "before": "G3_P08_before_IMG_2013.jpg",
    "after": "G3_P08_after_IMG_2014.jpg",
    "class": "bottle",
@@ -9063,7 +9063,7 @@
   {
    "pair_id": "G3_P08",
    "group": "G3",
-   "split": "test",
+   "split": "val",
    "before": "G3_P08_before_IMG_2013.jpg",
    "after": "G3_P08_after_IMG_2014.jpg",
    "class": "calculator",
@@ -9109,7 +9109,7 @@
   {
    "pair_id": "G3_P08",
    "group": "G3",
-   "split": "test",
+   "split": "val",
    "before": "G3_P08_before_IMG_2013.jpg",
    "after": "G3_P08_after_IMG_2014.jpg",
    "class": "laptop",
@@ -9155,7 +9155,7 @@
   {
    "pair_id": "G3_P08",
    "group": "G3",
-   "split": "test",
+   "split": "val",
    "before": "G3_P08_before_IMG_2013.jpg",
    "after": "G3_P08_after_IMG_2014.jpg",
    "class": "mouse",
@@ -9201,7 +9201,7 @@
   {
    "pair_id": "G3_P08",
    "group": "G3",
-   "split": "test",
+   "split": "val",
    "before": "G3_P08_before_IMG_2013.jpg",
    "after": "G3_P08_after_IMG_2014.jpg",
    "class": "pen",
@@ -9247,7 +9247,7 @@
   {
    "pair_id": "G3_P09",
    "group": "G3",
-   "split": "test",
+   "split": "val",
    "before": "G3_P09_before_IMG_2015.jpg",
    "after": "G3_P09_after_IMG_2016.jpg",
    "class": "bottle",
@@ -9293,7 +9293,7 @@
   {
    "pair_id": "G3_P09",
    "group": "G3",
-   "split": "test",
+   "split": "val",
    "before": "G3_P09_before_IMG_2015.jpg",
    "after": "G3_P09_after_IMG_2016.jpg",
    "class": "calculator",
@@ -9339,7 +9339,7 @@
   {
    "pair_id": "G3_P09",
    "group": "G3",
-   "split": "test",
+   "split": "val",
    "before": "G3_P09_before_IMG_2015.jpg",
    "after": "G3_P09_after_IMG_2016.jpg",
    "class": "keyboard",
@@ -9367,7 +9367,7 @@
   {
    "pair_id": "G3_P09",
    "group": "G3",
-   "split": "test",
+   "split": "val",
    "before": "G3_P09_before_IMG_2015.jpg",
    "after": "G3_P09_after_IMG_2016.jpg",
    "class": "mouse",
@@ -9413,7 +9413,7 @@
   {
    "pair_id": "G3_P09",
    "group": "G3",
-   "split": "test",
+   "split": "val",
    "before": "G3_P09_before_IMG_2015.jpg",
    "after": "G3_P09_after_IMG_2016.jpg",
    "class": "pen",
@@ -9459,7 +9459,7 @@
   {
    "pair_id": "G3_P10",
    "group": "G3",
-   "split": "test",
+   "split": "val",
    "before": "G3_P10_before_IMG_2017.jpg",
    "after": "G3_P10_after_IMG_2018.jpg",
    "class": "bottle",
@@ -9505,7 +9505,7 @@
   {
    "pair_id": "G3_P10",
    "group": "G3",
-   "split": "test",
+   "split": "val",
    "before": "G3_P10_before_IMG_2017.jpg",
    "after": "G3_P10_after_IMG_2018.jpg",
    "class": "calculator",
@@ -9533,7 +9533,7 @@
   {
    "pair_id": "G3_P10",
    "group": "G3",
-   "split": "test",
+   "split": "val",
    "before": "G3_P10_before_IMG_2017.jpg",
    "after": "G3_P10_after_IMG_2018.jpg",
    "class": "keyboard",
@@ -9579,7 +9579,7 @@
   {
    "pair_id": "G3_P10",
    "group": "G3",
-   "split": "test",
+   "split": "val",
    "before": "G3_P10_before_IMG_2017.jpg",
    "after": "G3_P10_after_IMG_2018.jpg",
    "class": "mouse",
@@ -9625,7 +9625,7 @@
   {
    "pair_id": "G3_P10",
    "group": "G3",
-   "split": "test",
+   "split": "val",
    "before": "G3_P10_before_IMG_2017.jpg",
    "after": "G3_P10_after_IMG_2018.jpg",
    "class": "pen",
@@ -9671,7 +9671,7 @@
   {
    "pair_id": "G4_P01",
    "group": "G4",
-   "split": "train",
+   "split": "test",
    "before": "G4_P01_before_IMG_2019.jpg",
    "after": "G4_P01_after_IMG_2020.jpg",
    "class": "bottle",
@@ -9717,7 +9717,7 @@
   {
    "pair_id": "G4_P01",
    "group": "G4",
-   "split": "train",
+   "split": "test",
    "before": "G4_P01_before_IMG_2019.jpg",
    "after": "G4_P01_after_IMG_2020.jpg",
    "class": "calculator",
@@ -9763,7 +9763,7 @@
   {
    "pair_id": "G4_P01",
    "group": "G4",
-   "split": "train",
+   "split": "test",
    "before": "G4_P01_before_IMG_2019.jpg",
    "after": "G4_P01_after_IMG_2020.jpg",
    "class": "keyboard",
@@ -9809,7 +9809,7 @@
   {
    "pair_id": "G4_P01",
    "group": "G4",
-   "split": "train",
+   "split": "test",
    "before": "G4_P01_before_IMG_2019.jpg",
    "after": "G4_P01_after_IMG_2020.jpg",
    "class": "laptop",
@@ -9855,7 +9855,7 @@
   {
    "pair_id": "G4_P01",
    "group": "G4",
-   "split": "train",
+   "split": "test",
    "before": "G4_P01_before_IMG_2019.jpg",
    "after": "G4_P01_after_IMG_2020.jpg",
    "class": "mouse",
@@ -9901,7 +9901,7 @@
   {
    "pair_id": "G4_P01",
    "group": "G4",
-   "split": "train",
+   "split": "test",
    "before": "G4_P01_before_IMG_2019.jpg",
    "after": "G4_P01_after_IMG_2020.jpg",
    "class": "pen",
@@ -9947,7 +9947,7 @@
   {
    "pair_id": "G4_P02",
    "group": "G4",
-   "split": "train",
+   "split": "test",
    "before": "G4_P02_before_IMG_2021.jpg",
    "after": "G4_P02_after_IMG_2022.jpg",
    "class": "bottle",
@@ -9993,7 +9993,7 @@
   {
    "pair_id": "G4_P02",
    "group": "G4",
-   "split": "train",
+   "split": "test",
    "before": "G4_P02_before_IMG_2021.jpg",
    "after": "G4_P02_after_IMG_2022.jpg",
    "class": "calculator",
@@ -10039,7 +10039,7 @@
   {
    "pair_id": "G4_P02",
    "group": "G4",
-   "split": "train",
+   "split": "test",
    "before": "G4_P02_before_IMG_2021.jpg",
    "after": "G4_P02_after_IMG_2022.jpg",
    "class": "keyboard",
@@ -10085,7 +10085,7 @@
   {
    "pair_id": "G4_P02",
    "group": "G4",
-   "split": "train",
+   "split": "test",
    "before": "G4_P02_before_IMG_2021.jpg",
    "after": "G4_P02_after_IMG_2022.jpg",
    "class": "laptop",
@@ -10131,7 +10131,7 @@
   {
    "pair_id": "G4_P02",
    "group": "G4",
-   "split": "train",
+   "split": "test",
    "before": "G4_P02_before_IMG_2021.jpg",
    "after": "G4_P02_after_IMG_2022.jpg",
    "class": "mouse",
@@ -10177,7 +10177,7 @@
   {
    "pair_id": "G4_P02",
    "group": "G4",
-   "split": "train",
+   "split": "test",
    "before": "G4_P02_before_IMG_2021.jpg",
    "after": "G4_P02_after_IMG_2022.jpg",
    "class": "pen",
@@ -10223,7 +10223,7 @@
   {
    "pair_id": "G4_P03",
    "group": "G4",
-   "split": "train",
+   "split": "test",
    "before": "G4_P03_before_IMG_2023.jpg",
    "after": "G4_P03_after_IMG_2024.jpg",
    "class": "bottle",
@@ -10269,7 +10269,7 @@
   {
    "pair_id": "G4_P03",
    "group": "G4",
-   "split": "train",
+   "split": "test",
    "before": "G4_P03_before_IMG_2023.jpg",
    "after": "G4_P03_after_IMG_2024.jpg",
    "class": "keyboard",
@@ -10315,7 +10315,7 @@
   {
    "pair_id": "G4_P03",
    "group": "G4",
-   "split": "train",
+   "split": "test",
    "before": "G4_P03_before_IMG_2023.jpg",
    "after": "G4_P03_after_IMG_2024.jpg",
    "class": "laptop",
@@ -10361,7 +10361,7 @@
   {
    "pair_id": "G4_P03",
    "group": "G4",
-   "split": "train",
+   "split": "test",
    "before": "G4_P03_before_IMG_2023.jpg",
    "after": "G4_P03_after_IMG_2024.jpg",
    "class": "mouse",
@@ -10407,7 +10407,7 @@
   {
    "pair_id": "G4_P03",
    "group": "G4",
-   "split": "train",
+   "split": "test",
    "before": "G4_P03_before_IMG_2023.jpg",
    "after": "G4_P03_after_IMG_2024.jpg",
    "class": "pen",
@@ -10453,7 +10453,7 @@
   {
    "pair_id": "G4_P04",
    "group": "G4",
-   "split": "train",
+   "split": "test",
    "before": "G4_P04_before_IMG_2025.jpg",
    "after": "G4_P04_after_IMG_2026.jpg",
    "class": "bottle",
@@ -10499,7 +10499,7 @@
   {
    "pair_id": "G4_P04",
    "group": "G4",
-   "split": "train",
+   "split": "test",
    "before": "G4_P04_before_IMG_2025.jpg",
    "after": "G4_P04_after_IMG_2026.jpg",
    "class": "keyboard",
@@ -10545,7 +10545,7 @@
   {
    "pair_id": "G4_P04",
    "group": "G4",
-   "split": "train",
+   "split": "test",
    "before": "G4_P04_before_IMG_2025.jpg",
    "after": "G4_P04_after_IMG_2026.jpg",
    "class": "laptop",
@@ -10591,7 +10591,7 @@
   {
    "pair_id": "G4_P04",
    "group": "G4",
-   "split": "train",
+   "split": "test",
    "before": "G4_P04_before_IMG_2025.jpg",
    "after": "G4_P04_after_IMG_2026.jpg",
    "class": "mouse",
@@ -10637,7 +10637,7 @@
   {
    "pair_id": "G4_P04",
    "group": "G4",
-   "split": "train",
+   "split": "test",
    "before": "G4_P04_before_IMG_2025.jpg",
    "after": "G4_P04_after_IMG_2026.jpg",
    "class": "pen",
@@ -10683,7 +10683,7 @@
   {
    "pair_id": "G4_P05",
    "group": "G4",
-   "split": "train",
+   "split": "test",
    "before": "G4_P05_before_IMG_2027.jpg",
    "after": "G4_P05_after_IMG_2028.jpg",
    "class": "keyboard",
@@ -10729,7 +10729,7 @@
   {
    "pair_id": "G4_P05",
    "group": "G4",
-   "split": "train",
+   "split": "test",
    "before": "G4_P05_before_IMG_2027.jpg",
    "after": "G4_P05_after_IMG_2028.jpg",
    "class": "laptop",
@@ -10775,7 +10775,7 @@
   {
    "pair_id": "G4_P05",
    "group": "G4",
-   "split": "train",
+   "split": "test",
    "before": "G4_P05_before_IMG_2027.jpg",
    "after": "G4_P05_after_IMG_2028.jpg",
    "class": "pen",
@@ -10821,7 +10821,7 @@
   {
    "pair_id": "G4_P06",
    "group": "G4",
-   "split": "train",
+   "split": "test",
    "before": "G4_P06_before_IMG_2029.jpg",
    "after": "G4_P06_after_IMG_2030.jpg",
    "class": "calculator",
@@ -10867,7 +10867,7 @@
   {
    "pair_id": "G4_P06",
    "group": "G4",
-   "split": "train",
+   "split": "test",
    "before": "G4_P06_before_IMG_2029.jpg",
    "after": "G4_P06_after_IMG_2030.jpg",
    "class": "laptop",
@@ -10913,7 +10913,7 @@
   {
    "pair_id": "G4_P06",
    "group": "G4",
-   "split": "train",
+   "split": "test",
    "before": "G4_P06_before_IMG_2029.jpg",
    "after": "G4_P06_after_IMG_2030.jpg",
    "class": "pen",
@@ -10959,7 +10959,7 @@
   {
    "pair_id": "G4_P07",
    "group": "G4",
-   "split": "train",
+   "split": "test",
    "before": "G4_P07_before_IMG_2031.jpg",
    "after": "G4_P07_after_IMG_2032.jpg",
    "class": "bottle",
@@ -11005,7 +11005,7 @@
   {
    "pair_id": "G4_P07",
    "group": "G4",
-   "split": "train",
+   "split": "test",
    "before": "G4_P07_before_IMG_2031.jpg",
    "after": "G4_P07_after_IMG_2032.jpg",
    "class": "calculator",
@@ -11051,7 +11051,7 @@
   {
    "pair_id": "G4_P07",
    "group": "G4",
-   "split": "train",
+   "split": "test",
    "before": "G4_P07_before_IMG_2031.jpg",
    "after": "G4_P07_after_IMG_2032.jpg",
    "class": "laptop",
@@ -11097,7 +11097,7 @@
   {
    "pair_id": "G4_P08",
    "group": "G4",
-   "split": "train",
+   "split": "test",
    "before": "G4_P08_before_IMG_2033.jpg",
    "after": "G4_P08_after_IMG_2034.jpg",
    "class": "bottle",
@@ -11143,7 +11143,7 @@
   {
    "pair_id": "G4_P08",
    "group": "G4",
-   "split": "train",
+   "split": "test",
    "before": "G4_P08_before_IMG_2033.jpg",
    "after": "G4_P08_after_IMG_2034.jpg",
    "class": "laptop",
@@ -11189,7 +11189,7 @@
   {
    "pair_id": "G4_P08",
    "group": "G4",
-   "split": "train",
+   "split": "test",
    "before": "G4_P08_before_IMG_2033.jpg",
    "after": "G4_P08_after_IMG_2034.jpg",
    "class": "mouse",
@@ -11235,7 +11235,7 @@
   {
    "pair_id": "G4_P08",
    "group": "G4",
-   "split": "train",
+   "split": "test",
    "before": "G4_P08_before_IMG_2033.jpg",
    "after": "G4_P08_after_IMG_2034.jpg",
    "class": "pen",
@@ -11263,7 +11263,7 @@
   {
    "pair_id": "G4_P09",
    "group": "G4",
-   "split": "train",
+   "split": "test",
    "before": "G4_P09_before_IMG_2035.jpg",
    "after": "G4_P09_after_IMG_2036.jpg",
    "class": "keyboard",
@@ -11291,7 +11291,7 @@
   {
    "pair_id": "G4_P09",
    "group": "G4",
-   "split": "train",
+   "split": "test",
    "before": "G4_P09_before_IMG_2035.jpg",
    "after": "G4_P09_after_IMG_2036.jpg",
    "class": "laptop",
@@ -11337,7 +11337,7 @@
   {
    "pair_id": "G4_P10",
    "group": "G4",
-   "split": "train",
+   "split": "test",
    "before": "G4_P10_before_IMG_2037.jpg",
    "after": "G4_P10_after_IMG_2038.jpg",
    "class": "laptop",
@@ -11383,7 +11383,7 @@
   {
    "pair_id": "G4_P10",
    "group": "G4",
-   "split": "train",
+   "split": "test",
    "before": "G4_P10_before_IMG_2037.jpg",
    "after": "G4_P10_after_IMG_2038.jpg",
    "class": "mouse",
@@ -11411,7 +11411,7 @@
   {
    "pair_id": "G4_P10",
    "group": "G4",
-   "split": "train",
+   "split": "test",
    "before": "G4_P10_before_IMG_2037.jpg",
    "after": "G4_P10_after_IMG_2038.jpg",
    "class": "pen",

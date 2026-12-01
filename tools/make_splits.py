@@ -149,6 +149,10 @@ def main() -> None:
     for name, ps in groups:
         vals = [jitter_of(p) for p in ps]
         grp_jit[name] = sum(vals) / len(vals) if vals else 0.0
+    # 相机移动组: 已由组员确认为"拍摄时相机挪动过"(非画框误差)。
+    # 这类 pair 违反规范的"fixed camera"要求, 事件 GT(尤其"不变")不可靠,
+    # 只能作为检测器的额外训练数据, 绝不能进 val/test。
+    CAMERA_MOVED = {"G6", "G7", "G8", "G9", "G10"}
     JIT_MAX = 0.005      # 约 23px: 超过则该组不允许进 val/test
     print("capture group 标注抖动(越小越一致):")
     for name, _ in groups:
@@ -170,7 +174,8 @@ def main() -> None:
     assign = {}
     # 高抖动组(人工标注不一致)只允许进 train: 它的框噪声在 train 里是数据增强,
     # 但放进 val/test 会直接把事件 GT 污染掉
-    train_only = {name for name, _ in groups if grp_jit[name] > JIT_MAX}
+    train_only = {name for name, _ in groups
+                  if grp_jit[name] > JIT_MAX or name.split("_c")[0] in CAMERA_MOVED}
     for name, ps in sorted(groups, key=lambda g: -len(g[1])):
         opts = [k for k in TARGET if not (k != "train" and name in train_only)] or ["train"]
         sp = max(opts, key=lambda k: quota[k] - cur[k])
@@ -182,8 +187,13 @@ def main() -> None:
         w.writerow(["capture_group", "group", "n_pairs", "jitter", "role"])
         for name, ps in groups:
             base = name.split("_c")[0]
-            w.writerow([name, base, len(ps), round(grp_jit[name], 5),
-                        "detector-only(标注抖动大)" if name in train_only else "full"])
+            if base in CAMERA_MOVED:
+                role = "detector-only(相机移动)"
+            elif name in train_only:
+                role = "detector-only(标注抖动大)"
+            else:
+                role = "full"
+            w.writerow([name, base, len(ps), round(grp_jit[name], 5), role])
     print("\n初始贪心分配:", dict(cur), f"(总计 {sum(cur.values())}/{total})")
 
     # 覆盖校验: 每个 split 必须有全部 6 类与 4 状态
@@ -212,7 +222,10 @@ def main() -> None:
         pen = sum((6 - len({e["class"] for p in ps for e in ev_by_pair[p["pair_id"]]})) +
                   (4 - len({e["status"] for p in ps for e in ev_by_pair[p["pair_id"]]}))
                   for name, ps in groups)
-        return dev + pen * 1000
+        # 硬约束: 相机移动 / 高抖动组一旦落进 val 或 test, 直接重罚(远大于其他项)
+        viol = sum(len(ps) for name, ps in groups
+                   if name in train_only and assign[name] != "train")
+        return dev + pen * 1000 + viol * 10000
 
     cur_score = score()
     for _ in range(400):

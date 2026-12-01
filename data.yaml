@@ -1,8 +1,8 @@
 # DeskCheck 检测器训练配置
 path: /mnt/e/College_Projects/CV/data
-train: /mnt/e/College_Projects/CV/splits/train.txt
-val: /mnt/e/College_Projects/CV/splits/val.txt
-test: /mnt/e/College_Projects/CV/splits/test.txt
+train: ../splits/train.txt
+val: ../splits/val.txt
+test: ../splits/test.txt
 
 names:
   0: bottle   # 水杯
