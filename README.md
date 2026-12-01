@@ -26,10 +26,10 @@
 
 | 文件 | 说明 |
 | --- | --- |
-| [`docs/plans/final-project-scope-2026-11-19.md`](docs/docs/plans/final-project-scope-2026-11-19.md) | **状态定义与移动规则的唯一依据**。四种状态、归一化移动度 d、阈值 τ = 0.03、坐标约定、阈值决策记录 |
-| [`docs/plans/data-format-spec.md`](docs/docs/plans/data-format-spec.md) | 训练输入/输出格式规范：框是唯一真源，其余全部派生 |
-| [`docs/plans/data-capture-plan-2026-11-23.md`](docs/docs/plans/data-capture-plan-2026-11-23.md) | 拍摄方案：每组的数量、具体摆设、每对拍什么、位移幅度 |
-| [`docs/plans/dataset-review-2026-11-23.md`](docs/docs/plans/dataset-review-2026-11-23.md) | 数据审核结论、阈值标定过程、状态分布、遗留问题 |
+| [`docs/plans/final-project-scope-2026-11-19.md`](docs/plans/final-project-scope-2026-11-19.md) | **状态定义与移动规则的唯一依据**。四种状态、归一化移动度 d、阈值 τ = 0.03、坐标约定、阈值决策记录 |
+| [`docs/plans/data-format-spec.md`](docs/plans/data-format-spec.md) | 训练输入/输出格式规范：框是唯一真源，其余全部派生 |
+| [`docs/plans/data-capture-plan-2026-11-23.md`](docs/plans/data-capture-plan-2026-11-23.md) | 拍摄方案：每组的数量、具体摆设、每对拍什么、位移幅度 |
+| [`docs/plans/dataset-review-2026-11-23.md`](docs/plans/dataset-review-2026-11-23.md) | 数据审核结论、阈值标定过程、状态分布、遗留问题 |
 
 ## 规则速查
 
