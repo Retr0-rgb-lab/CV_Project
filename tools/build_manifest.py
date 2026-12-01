@@ -64,6 +64,24 @@ def read_args_yaml(path: str) -> dict:
     return out
 
 
+def last_row_time(results_csv: str) -> float:
+    """取 results.csv **最后一行**的 time 列 = 该阶段的总训练耗时。
+
+    注意: 不能用最佳行的 time —— 那是"跑到最佳 epoch 时"的时间,
+    early stopping 提前结束时两者不等(实测 stage2: 最佳行 205.5s, 总耗时 376.5s)。
+    """
+    if not os.path.exists(results_csv):
+        return 0.0
+    with open(results_csv, encoding="utf-8") as f:
+        rows = list(csv.DictReader(f))
+    if not rows:
+        return 0.0
+    try:
+        return float(rows[-1].get("time") or 0.0)
+    except (TypeError, ValueError):
+        return 0.0
+
+
 def best_row(results_csv: str) -> dict:
     """取 mAP50-95 最大的一行。"""
     if not os.path.exists(results_csv):
@@ -114,7 +132,7 @@ def main() -> None:
             "model_in": ya.get("model"),
             "args": ya,
             "run_dir": os.path.relpath(sd, REPO),
-            "elapsed_sec": round(float(best_row(os.path.join(sd, "results.csv")).get("time", 0)), 1),
+            "elapsed_sec": round(last_row_time(os.path.join(sd, "results.csv")), 1),
             "best": best_row(os.path.join(sd, "results.csv")),
         })
 

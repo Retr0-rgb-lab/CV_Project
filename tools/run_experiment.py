@@ -117,18 +117,23 @@ def mem_available_mb() -> int:
 # ----------------------------------------------------------------- 训练
 
 def train_stage(stage: str, model_in: str, args: dict, run_dir: str,
-                data_yaml: str) -> dict:
-    """跑一个训练阶段, 返回该阶段的摘要。"""
+                data_yaml: str, trainer=None) -> dict:
+    """跑一个训练阶段, 返回该阶段的摘要。
+
+    trainer 非空时使用自定义 Trainer(如按模块分层的 LayerwiseDetectionTrainer)。
+    """
     from ultralytics import YOLO
 
     os.makedirs(os.path.dirname(run_dir), exist_ok=True)
     t0 = time.time()
     model = YOLO(model_in)
+    extra = {"trainer": trainer} if trainer is not None else {}
     model.train(data=data_yaml,
                 project=os.path.dirname(run_dir),
                 name=os.path.basename(run_dir),
                 exist_ok=True,
                 verbose=False,
+                **extra,
                 **args)
     elapsed = time.time() - t0
     return {"stage": stage, "model_in": model_in, "args": args,
@@ -287,6 +292,7 @@ def main() -> None:
 
     model_in = os.path.join(REPO, BASE_MODEL)
     data_yaml_used = tmp_data_yaml or data_yaml
+    lw_stage = arm.get("layerwise_stage", "stage2")
     for st, kv in plan:
         run_dir = os.path.join(out_dir, st)
         print(f"\n>>> 阶段 {st} 开始 (model={model_in}, data={os.path.relpath(data_yaml_used, REPO)})")
@@ -296,7 +302,18 @@ def main() -> None:
             if not os.path.exists(best):
                 ap.error(f"找不到阶段1权重: {best}")
             model_in = best
-        summary = train_stage(st, model_in, kv, run_dir, data_yaml_used)
+        # 分层学习率 / 分组权重衰减: 只在指定阶段启用, 其余阶段与基线完全一致
+        trainer = None
+        if arm.get("layerwise") and st == lw_stage:
+            from train_layerwise import configure, make_trainer_class
+            configure(**arm["layerwise"])
+            # 逐 epoch 落盘各分组实际 lr —— 实测证明 warmup/调度后倍率仍然存在
+            configure(lr_log=os.path.join(out_dir, "lr_by_group.csv"))
+            trainer = make_trainer_class()
+            print(f"    分层设置: {arm['layerwise']}  (阶段 {st})")
+            print(f"    各组 lr 日志: {os.path.relpath(os.path.join(out_dir, 'lr_by_group.csv'), REPO)}")
+            manifest["layerwise"] = {"stage": st, "config": arm["layerwise"]}
+        summary = train_stage(st, model_in, kv, run_dir, data_yaml_used, trainer=trainer)
         manifest["stages"].append(summary)
         print(f"<<< 阶段 {st} 完成, 用时 {summary['elapsed_sec']}s")
         print(f"    最佳 mAP50-95={summary['best'].get('metrics/mAP50-95(B)')} "

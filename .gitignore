@@ -28,4 +28,6 @@ venv/
 .vscode/
 
 # 训练 run 产物(权重 best.pt/last.pt + 日志), 体量大且可由脚本重跑
+# 注意: 关键**表格**(manifest.json / eval_*.csv / results.csv)会另存一份到
+# analysis/results/<成员>/ 下并入库 —— 组内规则要求实验结果必须落盘可查
 /analysis/runs/

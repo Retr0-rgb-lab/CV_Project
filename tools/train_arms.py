@@ -165,12 +165,48 @@ ARMS: dict[str, dict] = {
         "kind": "train", "stage1": {"scale": 0.0}, "stage2": {"scale": 0.0},
         "tags": ["ablation", "aug"],
     },
-    # ---- 消融: 阶段策略 ----
+    # ---- 消融: 阶段策略(统一学习率全量微调, 作为三方案对比的第一档) ----
+    # 单阶段: 不冻结任何层, 统一 lr0, 由 COCO 权重直接开始。
     "abl_onestage": {
-        "desc": "消融 一步全解冻(不冻结骨干, 130ep)",
+        "desc": "① 统一学习率全量微调: 单阶段 / 不冻结 / 统一 lr0=1e-3 / 130ep",
         "kind": "train", "stage1": None,
-        "stage2": {"epochs": 130, "freeze": None, "lr0": 5e-4, "warmup_epochs": 3},
-        "tags": ["ablation", "strategy"],
+        "stage2": {"epochs": 130, "freeze": None, "lr0": 1e-3, "warmup_epochs": 3},
+        "tags": ["ablation", "strategy", "scheme_1"],
+    },
+    # ---- 分层学习率 / 分组权重衰减: 与 abl_onestage **完全同协议**, 只差一个变量 ----
+    # 这样 ①(统一 lr) 与 ②(分层 lr) 的差异只来自学习率分组本身, 不掺杂协议差异。
+    "lw_bb01": {
+        "desc": "② 分层学习率: 骨干 0.1× / neck 1.0× / head 1.0×(协议同 abl_onestage)",
+        "kind": "train", "stage1": None,
+        "stage2": {"epochs": 130, "freeze": None, "lr0": 1e-3, "warmup_epochs": 3},
+        "layerwise": {"bb_lr_mult": 0.1, "neck_lr_mult": 1.0, "head_lr_mult": 1.0},
+        "layerwise_stage": "stage2",
+        "tags": ["ablation", "layerwise", "scheme_2"],
+    },
+    "lw_bb01_neck05": {
+        "desc": "②' 分层学习率变体: 骨干 0.1× / neck 0.5× / head 1.0×",
+        "kind": "train", "stage1": None,
+        "stage2": {"epochs": 130, "freeze": None, "lr0": 1e-3, "warmup_epochs": 3},
+        "layerwise": {"bb_lr_mult": 0.1, "neck_lr_mult": 0.5, "head_lr_mult": 1.0},
+        "layerwise_stage": "stage2",
+        "tags": ["ablation", "layerwise"],
+    },
+    "lw_wd0": {
+        "desc": "③ 分组权重衰减: backbone 权重衰减置 0(协议同 abl_onestage)",
+        "kind": "train", "stage1": None,
+        "stage2": {"epochs": 130, "freeze": None, "lr0": 1e-3, "warmup_epochs": 3},
+        "layerwise": {"bb_wd_mult": 0.0},
+        "layerwise_stage": "stage2",
+        "tags": ["ablation", "layerwise"],
+    },
+    "lw_bb01_wd0": {
+        "desc": "分层学习率 + backbone 免衰减(协议同 abl_onestage)",
+        "kind": "train", "stage1": None,
+        "stage2": {"epochs": 130, "freeze": None, "lr0": 1e-3, "warmup_epochs": 3},
+        "layerwise": {"bb_lr_mult": 0.1, "neck_lr_mult": 1.0, "head_lr_mult": 1.0,
+                      "bb_wd_mult": 0.0},
+        "layerwise_stage": "stage2",
+        "tags": ["ablation", "layerwise"],
     },
     # ---- B1 学习曲线: 训练集标注量 25% / 50% / 100% ----
     # 子集由 tools/make_subsets.py 按 capture group 整组切, 保 pair 完整。
