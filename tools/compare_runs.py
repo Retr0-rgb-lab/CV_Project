@@ -165,6 +165,44 @@ MD_COLS = [
     ("用时 s", "elapsed_sec"),
 ]
 
+# 参与 mean±std 汇总的指标
+STAT_COLS = [
+    ("val AP50", "val_ap50"),
+    ("val AP50-95", "val_ap50_95"),
+    ("test AP50", "test_ap50"),
+    ("test AP50-95", "test_ap50_95"),
+    ("test recall@0.25", "test_recall_app"),
+    ("状态 macro-F1", "state_macro_f1"),
+    ("「不变」对误报率", "fa_rate"),
+    ("静止中心 p95", "static_center_p95"),
+]
+
+
+def scheme_of(arm_name: str) -> str:
+    """按命名约定 <方案>_s<seed> 归组; 无后缀则自成一组。"""
+    import re
+    m = re.match(r"^(.*?)_s(\d+)$", arm_name)
+    return m.group(1) if m else arm_name
+
+
+def seed_of(arm_name: str) -> int | None:
+    import re
+    m = re.match(r"^.*?_s(\d+)$", arm_name)
+    return int(m.group(1)) if m else None
+
+
+def mean_std(vals: list[float]) -> tuple[float | None, float | None, int]:
+    """返回 (mean, 样本标准差, n)。n<2 时标准差为 None(不做 0 填充冒充)。"""
+    vals = [v for v in vals if v is not None and not (isinstance(v, float) and math.isnan(v))]
+    n = len(vals)
+    if n == 0:
+        return None, None, 0
+    m = sum(vals) / n
+    if n < 2:
+        return m, None, n
+    var = sum((v - m) ** 2 for v in vals) / (n - 1)   # 样本标准差 ddof=1
+    return m, math.sqrt(var), n
+
 
 def fmt(v, n=4):
     if v is None or (isinstance(v, float) and math.isnan(v)):
@@ -180,6 +218,7 @@ def main() -> None:
     ap.add_argument("--md", help="Markdown 表格")
     ap.add_argument("--lr-report", action="store_true",
                     help="额外打印各臂 lr_by_group.csv 的倍率核对")
+    ap.add_argument("--stats-out", help="按方案分组(mean±std)的 CSV 输出路径")
     args = ap.parse_args()
 
     rows, lr_reports = [], {}
@@ -190,8 +229,51 @@ def main() -> None:
         if not os.path.isabs(path):
             path = os.path.join(REPO, path)
         row = arm_summary(name, path)
+        row["scheme"] = scheme_of(name)
+        row["seed"] = seed_of(name)
         rows.append(row)
         lr_reports[name] = lr_ratio_report(path)
+
+    # ---- 按方案分组, 算 mean±std ----
+    groups: dict[str, list[dict]] = {}
+    for r in rows:
+        groups.setdefault(r["scheme"], []).append(r)
+    stat_rows = []
+    for scheme in sorted(groups):
+        members = sorted(groups[scheme], key=lambda r: (r["seed"] is None, r["seed"] or 0))
+        row = {"scheme": scheme, "n_seeds": len(members),
+               "seeds": ",".join(str(m["seed"]) for m in members if m["seed"] is not None) or "-",
+               "runs": ",".join(m["arm"] for m in members)}
+        for label, key in STAT_COLS:
+            m, s, n = mean_std([mm.get(key) for mm in members])
+            row[f"{key}_mean"] = m
+            row[f"{key}_std"] = s
+            row[f"{key}_n"] = n
+        stat_rows.append(row)
+
+    if args.stats_out:
+        os.makedirs(os.path.dirname(os.path.abspath(args.stats_out)), exist_ok=True)
+        cols_s = list(stat_rows[0].keys())
+        with open(args.stats_out, "w", newline="", encoding="utf-8") as f:
+            w = csv.DictWriter(f, fieldnames=cols_s)
+            w.writeheader()
+            w.writerows(stat_rows)
+        print(f"mean±std 汇总已写入: {os.path.relpath(args.stats_out, REPO)}")
+
+    print("\n=== 按方案分组 mean±std ===")
+    hdr = f"{'方案':<16}{'n':>3}" + "".join(f"{c[0]:>26}" for c in STAT_COLS)
+    print(hdr)
+    for row in stat_rows:
+        line = f"{row['scheme']:<16}{row['n_seeds']:>3}"
+        for label, key in STAT_COLS:
+            m, s, n = row[f"{key}_mean"], row[f"{key}_std"], row[f"{key}_n"]
+            if m is None:
+                line += f"{'-':>26}"
+            elif s is None:
+                line += f"{f'{m:.4f} (单seed)':>26}"
+            else:
+                line += f"{f'{m:.4f}±{s:.4f}':>26}"
+        print(line)
 
     cols = list(rows[0].keys())
     if args.out:

@@ -1,0 +1,22 @@
+pair_id,group,split,class,gt_status,pred_status,gt_d,pred_d,pred_conf_before,pred_conf_after,n_det_before,n_det_after,possible_cause
+G1_P01,G1,val,keyboard,不变,(无事件),0.0018,,,,,,漏检(该类两图都没检出)
+G1_P05,G1,val,keyboard,移动,移除,0.1571,,0.90986,,1,0,"疑似 after 漏检(GT 有该物体且 after 有框, 但 after 未检出)"
+G2_P01,G2,test,keyboard,不变,(无事件),0.0003,,,,,,漏检(该类两图都没检出)
+G2_P02,G2,test,keyboard,不变,(无事件),0.0,,,,,,漏检(该类两图都没检出)
+G2_P03,G2,test,keyboard,不变,(无事件),0.0004,,,,,,漏检(该类两图都没检出)
+G2_P07,G2,test,keyboard,移动,移除,0.2491,,0.95787,,1,0,"疑似 after 漏检(GT 有该物体且 after 有框, 但 after 未检出)"
+G2_P07,G2,test,laptop,(无事件),新增,,,,0.84983,0,1,类间混淆: 该框与 GT 的 keyboard 框重叠 IoU=0.97(after 图)
+G3_P05,G3,val,keyboard,移动,新增,0.0588,,,0.83846,0,1,"疑似 before 漏检(GT 有该物体且 before 有框, 但 before 未检出)"
+G3_P06,G3,val,pen,移动,新增,0.1113,,,0.53972,0,1,"疑似 before 漏检(GT 有该物体且 before 有框, 但 before 未检出)"
+G3_P09,G3,val,laptop,(无事件),移除,,,0.72478,,1,0,类间混淆: 该框与 GT 的 keyboard 框重叠 IoU=0.96(before 图)
+G3_P10,G3,val,keyboard,不变,(无事件),0.0008,,,,,,漏检(该类两图都没检出)
+G3_P10,G3,val,laptop,(无事件),不变,,0.0005797700870211049,0.89433,0.84407,1,1,类间混淆: 该框与 GT 的 keyboard 框重叠 IoU=0.99(before 图)
+G4_P01,G4,test,keyboard,不变,(无事件),0.0008,,,,,,漏检(该类两图都没检出)
+G4_P02,G4,test,keyboard,不变,(无事件),0.0004,,,,,,漏检(该类两图都没检出)
+G4_P03,G4,test,keyboard,不变,(无事件),0.0009,,,,,,漏检(该类两图都没检出)
+G4_P04,G4,test,keyboard,不变,(无事件),0.0006,,,,,,漏检(该类两图都没检出)
+G4_P05,G4,test,keyboard,移动,新增,0.2243,,,0.97219,0,1,"疑似 before 漏检(GT 有该物体且 before 有框, 但 before 未检出)"
+G4_P09,G4,test,keyboard,移除,(无事件),,,,,,,漏检(该类两图都没检出)
+HK_P20,HK,test,laptop,不变,(无事件),0.0014,,,,,,漏检(该类两图都没检出)
+HK_P51,HK,test,calculator,(无事件),不变,,0.0008797543076735463,0.92275,0.92429,2,2,"误检(GT 中该类不存在, 两图都检出了)"
+HK_P52,HK,test,calculator,(无事件),不变,,0.0008955662664448291,0.74036,0.58898,3,3,"误检(GT 中该类不存在, 两图都检出了)"

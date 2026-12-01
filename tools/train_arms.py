@@ -208,6 +208,44 @@ ARMS: dict[str, dict] = {
         "layerwise_stage": "stage2",
         "tags": ["ablation", "layerwise"],
     },
+    # ---- ②③ 的 seed 重复(协议要求最终模型报 mean±std) ----
+    # 命名约定 <方案>_s<seed>; 汇总脚本按这个后缀自动分组。
+    "lw_bb01_s1": {
+        "desc": "② 分层学习率 seed=1(骨干 0.1× / neck 1.0× / head 1.0×)",
+        "kind": "train", "stage1": None,
+        "stage2": {"epochs": 130, "freeze": None, "lr0": 1e-3, "warmup_epochs": 3,
+                   "seed": 1},
+        "layerwise": {"bb_lr_mult": 0.1, "neck_lr_mult": 1.0, "head_lr_mult": 1.0},
+        "layerwise_stage": "stage2",
+        "tags": ["seed_repeat", "layerwise", "scheme_2"],
+    },
+    "lw_bb01_s2": {
+        "desc": "② 分层学习率 seed=2",
+        "kind": "train", "stage1": None,
+        "stage2": {"epochs": 130, "freeze": None, "lr0": 1e-3, "warmup_epochs": 3,
+                   "seed": 2},
+        "layerwise": {"bb_lr_mult": 0.1, "neck_lr_mult": 1.0, "head_lr_mult": 1.0},
+        "layerwise_stage": "stage2",
+        "tags": ["seed_repeat", "layerwise", "scheme_2"],
+    },
+    "lw_wd0_s1": {
+        "desc": "③ 分组权重衰减 seed=1(backbone 权重衰减置 0)",
+        "kind": "train", "stage1": None,
+        "stage2": {"epochs": 130, "freeze": None, "lr0": 1e-3, "warmup_epochs": 3,
+                   "seed": 1},
+        "layerwise": {"bb_wd_mult": 0.0},
+        "layerwise_stage": "stage2",
+        "tags": ["seed_repeat", "layerwise", "scheme_3"],
+    },
+    "lw_wd0_s2": {
+        "desc": "③ 分组权重衰减 seed=2",
+        "kind": "train", "stage1": None,
+        "stage2": {"epochs": 130, "freeze": None, "lr0": 1e-3, "warmup_epochs": 3,
+                   "seed": 2},
+        "layerwise": {"bb_wd_mult": 0.0},
+        "layerwise_stage": "stage2",
+        "tags": ["seed_repeat", "layerwise", "scheme_3"],
+    },
     # ---- B1 学习曲线: 训练集标注量 25% / 50% / 100% ----
     # 子集由 tools/make_subsets.py 按 capture group 整组切, 保 pair 完整。
     "b1_25": {
