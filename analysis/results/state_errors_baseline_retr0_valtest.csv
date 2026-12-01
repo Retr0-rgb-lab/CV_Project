@@ -1,0 +1,11 @@
+pair_id,group,split,class,gt_status,pred_status,gt_d,pred_d,pred_conf_before,pred_conf_after,n_det_before,n_det_after,possible_cause
+G3_P09,G3,val,bottle,不变,(无事件),0.0004,,,,,,漏检(该类两图都没检出)
+G3_P10,G3,val,bottle,移动,新增,0.281,,,0.96175,0,1,"疑似 before 漏检(GT 有该物体且 before 有框, 但 before 未检出)"
+G4_P01,G4,test,bottle,不变,(无事件),0.0021,,,,,,漏检(该类两图都没检出)
+HK_P19,HK,test,keyboard,不变,(无事件),0.0012,,,,,,漏检(该类两图都没检出)
+HK_P20,HK,test,laptop,不变,(无事件),0.0014,,,,,,漏检(该类两图都没检出)
+HK_P29,HK,val,calculator,不变,新增,0.0048,,,0.54167,0,1,"疑似 before 漏检(GT 有该物体且 before 有框, 但 before 未检出)"
+HK_P51,HK,test,calculator,(无事件),不变,,0.00107868633867713,0.79101,0.79919,2,2,类间混淆: 该框与 GT 的 keyboard 框重叠 IoU=0.97(before 图)
+HK_P51,HK,test,keyboard,不变,(无事件),0.0021,,,,,,漏检(该类两图都没检出)
+HK_P52,HK,test,calculator,(无事件),不变,,0.00045551247642933076,0.95188,0.95131,2,2,类间混淆: 该框与 GT 的 keyboard 框重叠 IoU=0.98(before 图)
+HK_P52,HK,test,keyboard,不变,(无事件),0.0004,,,,,,漏检(该类两图都没检出)
