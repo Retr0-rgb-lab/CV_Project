@@ -26,3 +26,6 @@ venv/
 .env
 .idea/
 .vscode/
+
+# 训练 run 产物(权重 best.pt/last.pt + 日志), 体量大且可由脚本重跑
+/analysis/runs/

@@ -1,0 +1,8 @@
+探针名,数据位置,workers,cache,start_method,imgsz,batch,结果,墙钟秒,WSL已用峰值GiB,MemAvailable最低GiB,swap空闲最低GiB,python树RSS峰值GiB,失败原因,备注
+probe_w0_nocache,ext4,0,False,forkserver,1280,8,成功,47,4.53,3.11,2.00,3.62,,单进程无 fork 路径; epoch 28.1s
+probe_w2_nocache,ext4,2,False,forkserver,1280,8,崩溃,37,4.28,3.36,2.00,3.79,ConnectionResetError Errno 104,内存充足仍失败 -> 证明根因是 forkserver 而非内存
+probe_fix,ext4,2,ram,forkserver,1280,8,崩溃,46,6.20,1.45,2.00,5.84,ConnectionResetError Errno 104,RAM cache 0.5GB 被 forkserver 逐 worker 序列化 -> RSS 涨到 5.84GB
+probe_w2_ram_fork,ext4,2,ram,fork,1280,8,成功,37,6.23,1.41,1.76,21.13,,强制 fork 后 worker 正常; 但 RSS 计数含共享页重复统计
+reproA,ext4,6,ram,forkserver,1280,8,崩溃,,7.44,0.20,0.00,7.33,内存耗尽 46 个 semaphore 泄漏,项目原配方; 复现了上次终端死机
+fixB,ext4,0,ram,forkserver,1280,8,成功,65,5.75,1.90,2.00,4.94,,真实脚本 run_experiment.py --set workers=0; stage1+stage2 各 1 epoch
+fix_final,repo_/mnt/e,0,ram,fork,1280,8,进行中,,,,,,,正式基线; 修复后 workers=0 + 强制 fork
