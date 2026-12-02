@@ -117,9 +117,36 @@ def make_subsets(pairs: list[dict], fractions: list[int]) -> list[dict]:
     return out
 
 
+def make_single_group_subsets(pairs: list[dict], group: str,
+                              counts: list[int]) -> list[dict]:
+    """Build subsets that stay inside ONE capture group and only vary the pair count.
+
+    The main curve (25% / 50% / 100%) cuts by whole capture groups, so the image
+    count and the number of desks change together -- it cannot separate "more
+    photos of the same desk" from "a new desk". These points hold the desk fixed
+    and vary only the number of pairs, which isolates the first effect.
+    """
+    members = sorted((p for p in pairs if p["capture_group"] == group),
+                     key=lambda p: p["pair_id"])
+    out = []
+    for n in counts:
+        sel = members[:n]
+        images = []
+        for p in sel:
+            images.append(p["_abs_before"])
+            images.append(p["_abs_after"])
+        out.append({"fraction": n, "groups": [group], "pairs": sel, "images": images,
+                    "n_clean_pairs": len(sel), "n_camera_moved_pairs": 0,
+                    "target_pairs": float(n), "kind": "one_group"})
+    return out
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description="Build the training subsets for the B1 learning curve")
     ap.add_argument("--fractions", nargs="+", type=int, default=[25, 50, 100])
+    ap.add_argument("--one-group", help="also build single-group subsets of this capture group")
+    ap.add_argument("--one-group-counts", nargs="+", type=int, default=[2, 5, 10],
+                    help="pair counts for the single-group subsets")
     ap.add_argument("--out-dir", default=os.path.join(SPLITS, "subsets"))
     ap.add_argument("--dry-run", action="store_true", help="Only print the composition, do not write files")
     args = ap.parse_args()
@@ -128,6 +155,8 @@ def main() -> None:
     if not pairs:
         raise SystemExit("no train pair in splits/split.csv")
     subsets = make_subsets(pairs, args.fractions)
+    if args.one_group:
+        subsets += make_single_group_subsets(pairs, args.one_group, args.one_group_counts)
 
     total_pairs = len(pairs)
     for s in subsets:
@@ -157,13 +186,17 @@ def main() -> None:
     os.makedirs(args.out_dir, exist_ok=True)
     summary = []
     for s in subsets:
-        path = os.path.join(args.out_dir, f"train_{s['fraction']}.txt")
+        if s.get("kind") == "one_group":
+            name = f"one_group_{s['groups'][0]}_{s['fraction']:02d}"
+        else:
+            name = f"train_{s['fraction']}"
+        path = os.path.join(args.out_dir, f"{name}.txt")
         with open(path, "w", encoding="utf-8") as f:
             for ip in sorted(set(s["images"])):
                 f.write(ip + "\n")
         print(f"written: {os.path.relpath(path, REPO)} ({len(set(s['images']))} lines)")
         summary.append({
-            "subset": f"train_{s['fraction']}", "fraction_pct": s["fraction"],
+            "subset": name, "fraction_pct": s["fraction"],
             "n_pairs": len(s["pairs"]), "n_images": len(set(s["images"])),
             "n_train_pairs_total": total_pairs,
             "target_pairs": round(s["target_pairs"], 1),

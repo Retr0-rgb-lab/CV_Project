@@ -1,0 +1,10 @@
+/mnt/e/College_Projects/CV/data/images/G10/G10_P01_after_232412.jpg
+/mnt/e/College_Projects/CV/data/images/G10/G10_P01_before_232409.jpg
+/mnt/e/College_Projects/CV/data/images/G10/G10_P02_after_232432.jpg
+/mnt/e/College_Projects/CV/data/images/G10/G10_P02_before_232427.jpg
+/mnt/e/College_Projects/CV/data/images/G10/G10_P03_after_232445.jpg
+/mnt/e/College_Projects/CV/data/images/G10/G10_P03_before_232441.jpg
+/mnt/e/College_Projects/CV/data/images/G10/G10_P04_after_232518.jpg
+/mnt/e/College_Projects/CV/data/images/G10/G10_P04_before_232513.jpg
+/mnt/e/College_Projects/CV/data/images/G10/G10_P05_after_232556.jpg
+/mnt/e/College_Projects/CV/data/images/G10/G10_P05_before_232547.jpg

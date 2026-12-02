@@ -247,21 +247,55 @@ ARMS: dict[str, dict] = {
         "layerwise_stage": "stage2",
         "tags": ["seed_repeat", "layerwise", "scheme_3"],
     },
+    # ---- B1 learning curve ----
+    # NOTE on patience: the learning curve must compare points that were trained
+    # for the SAME number of epochs. With the normal `patience=20` early stopping
+    # each point stops at a different epoch (measured: 23 / 99 / 50 epochs for
+    # 25% / 50% / 100%), which makes the curve incomparable -- it looked like
+    # more data made things worse. All B1 arms therefore disable early stopping
+    # (patience=1000) and train stage2 for the full 100 epochs.
+    #
+    # ---- B1 decoupled: same capture group, different image count ----
+    # The main curve (b1_25/50/100) cuts by whole capture groups, so the image
+    # count and the number of desks change together. These three points stay
+    # inside a single group (G10) and only vary the image count, which isolates
+    # "more photos of the same desk" from "a new desk".
+    "b1_g10_02": {
+        "desc": "B1 decoupled: single group (G10), 2 pairs / 4 images",
+        "kind": "train", "stage1": {}, "stage2": {"patience": 1000},
+        "train_subset": "splits/subsets/one_group_g10_02.txt",
+        "tags": ["learning_curve", "decoupled"],
+    },
+    "b1_g10_05": {
+        "desc": "B1 decoupled: single group (G10), 5 pairs / 10 images",
+        "kind": "train", "stage1": {}, "stage2": {"patience": 1000},
+        "train_subset": "splits/subsets/one_group_g10_05.txt",
+        "tags": ["learning_curve", "decoupled"],
+    },
+    "b1_g10_10": {
+        "desc": "B1 decoupled: single group (G10), 10 pairs / 20 images",
+        "kind": "train", "stage1": {}, "stage2": {"patience": 1000},
+        "train_subset": "splits/subsets/one_group_g10_10.txt",
+        "tags": ["learning_curve", "decoupled"],
+    },
     # ---- B1 learning curve: 25% / 50% / 100% of the annotated train set ----
     # the subsets are cut by tools/make_subsets.py in whole capture groups, so the pairs stay complete.
     "b1_25": {
         "desc": "B1 learning curve, 25% of the train set (by whole capture groups)",
-        "kind": "train", "stage1": {}, "stage2": {}, "train_subset": "splits/subsets/train_25.txt",
+        "kind": "train", "stage1": {}, "stage2": {"patience": 1000},
+        "train_subset": "splits/subsets/train_25.txt",
         "tags": ["learning_curve"],
     },
     "b1_50": {
         "desc": "B1 learning curve, 50% of the train set",
-        "kind": "train", "stage1": {}, "stage2": {}, "train_subset": "splits/subsets/train_50.txt",
+        "kind": "train", "stage1": {}, "stage2": {"patience": 1000},
+        "train_subset": "splits/subsets/train_50.txt",
         "tags": ["learning_curve"],
     },
     "b1_100": {
         "desc": "B1 learning curve, 100% of the train set (= the train part of the baseline, but listed separately to draw the curve)",
-        "kind": "train", "stage1": {}, "stage2": {}, "train_subset": "splits/subsets/train_100.txt",
+        "kind": "train", "stage1": {}, "stage2": {"patience": 1000},
+        "train_subset": "splits/subsets/train_100.txt",
         "tags": ["learning_curve"],
     },
     # ---- B0 zero-shot: no training, evaluation only ----

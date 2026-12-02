@@ -1,0 +1,4 @@
+/mnt/e/College_Projects/CV/data/images/G10/G10_P01_after_232412.jpg
+/mnt/e/College_Projects/CV/data/images/G10/G10_P01_before_232409.jpg
+/mnt/e/College_Projects/CV/data/images/G10/G10_P02_after_232432.jpg
+/mnt/e/College_Projects/CV/data/images/G10/G10_P02_before_232427.jpg

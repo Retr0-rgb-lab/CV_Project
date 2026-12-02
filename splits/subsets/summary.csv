@@ -2,3 +2,6 @@ subset,fraction_pct,n_pairs,n_images,n_train_pairs_total,target_pairs,n_clean_pa
 train_25,25,19,38,74,18.5,9,10,"G10,HK_c1,HK_c2",splits/subsets/train_25.txt
 train_50,50,37,74,74,37.0,17,20,"G10,G5,G6,HK_c2",splits/subsets/train_50.txt
 train_100,100,74,148,74,74.0,24,50,"G10,G5,G6,G7,G8,G9,HK_c1,HK_c12,HK_c2,HK_c8",splits/subsets/train_100.txt
+one_group_G10_02,2,2,4,74,2.0,2,0,G10,splits/subsets/one_group_G10_02.txt
+one_group_G10_05,5,5,10,74,5.0,5,0,G10,splits/subsets/one_group_G10_05.txt
+one_group_G10_10,10,10,20,74,10.0,10,0,G10,splits/subsets/one_group_G10_10.txt

@@ -1,0 +1,4 @@
+n_images,dir,val_ap50,val_ap50_95,val_recall,test_ap50,test_ap50_95,test_recall,state_macro_f1,state_accuracy
+4,analysis/results/b1_g10_02_retr0,0.43495,0.38645,0.393,0.46646,0.44399,0.45133,0.26933,0.47059
+10,analysis/results/b1_g10_05_retr0,0.54694,0.44971,0.73541,0.34731,0.27519,0.5708,0.47416,0.62418
+20,analysis/results/b1_g10_10_retr0,0.66308,0.494,0.48249,0.29332,0.19901,0.14602,0.33767,0.46732
