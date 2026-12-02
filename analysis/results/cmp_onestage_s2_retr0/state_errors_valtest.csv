@@ -1,0 +1,13 @@
+pair_id,group,split,class,gt_status,pred_status,gt_d,pred_d,pred_conf_before,pred_conf_after,n_det_before,n_det_after,possible_cause
+G2_P05,G2,test,calculator,不变,(无事件),0.0004,,,,,,missed detection (the class was not detected in either image)
+G2_P06,G2,test,calculator,不变,(无事件),0.0006,,,,,,missed detection (the class was not detected in either image)
+G2_P07,G2,test,calculator,不变,(无事件),0.0003,,,,,,missed detection (the class was not detected in either image)
+G2_P10,G2,test,mouse,移除,移动,,0.2010056117532984,0.95015,0.89696,2,1,class confusion or wrong state decision
+HK_P20,HK,test,laptop,不变,(无事件),0.0014,,,,,,missed detection (the class was not detected in either image)
+HK_P22,HK,val,pen,不变,(无事件),0.0,,,,,,missed detection (the class was not detected in either image)
+HK_P29,HK,val,calculator,不变,(无事件),0.0048,,,,,,missed detection (the class was not detected in either image)
+HK_P37,HK,val,pen,不变,(无事件),0.0007,,,,,,missed detection (the class was not detected in either image)
+HK_P51,HK,test,calculator,(无事件),不变,,0.0018504183970903193,0.89617,0.84038,4,4,class confusion: this box overlaps the GT keyboard box with IoU=0.98 (before image)
+HK_P51,HK,test,keyboard,不变,(无事件),0.0021,,,,,,missed detection (the class was not detected in either image)
+HK_P52,HK,test,calculator,(无事件),不变,,0.00037974039491971037,0.81809,0.83636,4,3,"false positive (the class does not exist in GT, detected in both images)"
+HK_P52,HK,test,keyboard,不变,(无事件),0.0004,,,,,,missed detection (the class was not detected in either image)

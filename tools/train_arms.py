@@ -308,6 +308,110 @@ ARMS: dict[str, dict] = {
 }
 
 
+# --------------------------------------------------------------------------
+# Fine-tuning method comparison matrix (fixed training length, 3 seeds each)
+# --------------------------------------------------------------------------
+# WHY fixed length: with the usual `patience=20` early stopping the number of
+# epochs differs per seed by 2-3x (measured: 66 / 130 / 88 for the layered-lr
+# arm). That makes "when did it stop" an uncontrolled confounder mixed into the
+# seed variance, so a method comparison cannot attribute a difference to the
+# method. Every arm here therefore runs a fixed number of epochs with early
+# stopping disabled (`patience=1000`).
+#
+# Everything except the method itself is identical across the matrix:
+# imgsz / batch / nbs / optimizer / weight_decay / augmentation / workers /
+# epochs. The method is expressed by the stage plan plus the optional
+# per-group learning-rate and weight-decay multipliers.
+#
+# Scheme definitions:
+#   twostage   freeze the backbone for 30 epochs (head+neck only), then unfreeze
+#              everything at a lower lr -- the scheme that won the 3-seed
+#              comparison (but with early stopping, so re-run here).
+#   onestage   one stage, nothing frozen, uniform lr.
+#   lwbb01     one stage, backbone lr x0.1 (the value from the original plan).
+#   lwneck05   one stage, backbone lr x0.1 AND neck lr x0.5.
+#   lwwd0      one stage, uniform lr, backbone weight decay disabled.
+#   lwbb01wd0  one stage, backbone lr x0.1 AND backbone weight decay disabled.
+#
+# NOTE on the lr difference between twostage and the one-stage schemes: it is
+# part of the scheme definition (two-stage means "unfreeze later at a lower
+# lr"), not a confounder. The comparison that isolates a single variable is
+# onestage vs lwbb01 -- identical except for the backbone lr multiplier.
+COMPARISON_EPOCHS = 60        # stage2 length for every arm in the matrix
+COMPARISON_SEEDS = [0, 1, 2]
+
+COMPARISON_SCHEMES: dict = {
+    "twostage": {
+        "desc": "two-stage: freeze backbone 30ep then unfreeze at lr 5e-4",
+        "stage1": {"epochs": 30, "freeze": 10, "lr0": 1e-3, "warmup_epochs": 3},
+        "stage2": {"epochs": COMPARISON_EPOCHS, "freeze": None, "lr0": 5e-4},
+    },
+    "onestage": {
+        "desc": "one-stage full fine-tune, uniform lr 1e-3",
+        "stage1": None,
+        "stage2": {"epochs": COMPARISON_EPOCHS, "freeze": None, "lr0": 1e-3,
+                   "warmup_epochs": 3},
+    },
+    "lwbb01": {
+        "desc": "one-stage, backbone lr x0.1 (neck/head unchanged)",
+        "stage1": None,
+        "stage2": {"epochs": COMPARISON_EPOCHS, "freeze": None, "lr0": 1e-3,
+                   "warmup_epochs": 3},
+        "layerwise": {"bb_lr_mult": 0.1, "neck_lr_mult": 1.0, "head_lr_mult": 1.0},
+    },
+    "lwneck05": {
+        "desc": "one-stage, backbone lr x0.1 and neck lr x0.5",
+        "stage1": None,
+        "stage2": {"epochs": COMPARISON_EPOCHS, "freeze": None, "lr0": 1e-3,
+                   "warmup_epochs": 3},
+        "layerwise": {"bb_lr_mult": 0.1, "neck_lr_mult": 0.5, "head_lr_mult": 1.0},
+    },
+    "lwwd0": {
+        "desc": "one-stage, uniform lr, backbone weight decay disabled",
+        "stage1": None,
+        "stage2": {"epochs": COMPARISON_EPOCHS, "freeze": None, "lr0": 1e-3,
+                   "warmup_epochs": 3},
+        "layerwise": {"bb_wd_mult": 0.0},
+    },
+    "lwbb01wd0": {
+        "desc": "one-stage, backbone lr x0.1 and backbone weight decay disabled",
+        "stage1": None,
+        "stage2": {"epochs": COMPARISON_EPOCHS, "freeze": None, "lr0": 1e-3,
+                   "warmup_epochs": 3},
+        "layerwise": {"bb_lr_mult": 0.1, "neck_lr_mult": 1.0, "head_lr_mult": 1.0,
+                      "bb_wd_mult": 0.0},
+    },
+}
+
+
+def _expand_comparison_arms() -> None:
+    """Generate `cmp_<scheme>_s<seed>` arms from COMPARISON_SCHEMES."""
+    for scheme, cfg in COMPARISON_SCHEMES.items():
+        for seed in COMPARISON_SEEDS:
+            stage1 = dict(cfg["stage1"]) if cfg.get("stage1") else None
+            stage2 = dict(cfg["stage2"])
+            if stage1 is not None:
+                stage1["seed"] = seed
+            stage2["seed"] = seed
+            stage2["patience"] = 1000          # disable early stopping
+            if stage1 is not None:
+                stage1["patience"] = 1000
+            arm = {
+                "desc": f"{cfg['desc']} -- seed {seed}, fixed {COMPARISON_EPOCHS} epochs",
+                "kind": "train",
+                "stage1": stage1,
+                "stage2": stage2,
+                "tags": ["comparison", "fixed_length", scheme],
+            }
+            if cfg.get("layerwise"):
+                arm["layerwise"] = dict(cfg["layerwise"])
+                arm["layerwise_stage"] = "stage2"
+            ARMS[f"cmp_{scheme}_s{seed}"] = arm
+
+
+_expand_comparison_arms()
+
+
 def build_stage_args(arm: str, stage: str, overrides: dict | None = None) -> dict:
     """Resolve the parameters of one stage of one arm into a dict that ultralytics train() takes directly.
 

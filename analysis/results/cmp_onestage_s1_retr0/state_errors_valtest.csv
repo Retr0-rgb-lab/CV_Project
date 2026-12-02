@@ -1,0 +1,11 @@
+pair_id,group,split,class,gt_status,pred_status,gt_d,pred_d,pred_conf_before,pred_conf_after,n_det_before,n_det_after,possible_cause
+G2_P04,G2,test,keyboard,(无事件),新增,,,,0.674,0,1,class confusion: this box overlaps the GT calculator box with IoU=0.98 (after image)
+G3_P05,G3,val,pen,不变,(无事件),0.0013,,,,,,missed detection (the class was not detected in either image)
+G4_P07,G4,test,mouse,(无事件),移除,,,0.7676,,1,0,class confusion: this box overlaps the GT bottle box with IoU=0.95 (before image)
+G4_P08,G4,test,pen,新增,(无事件),,,,,,,missed detection (the class was not detected in either image)
+HK_P20,HK,test,laptop,不变,(无事件),0.0014,,,,,,missed detection (the class was not detected in either image)
+HK_P22,HK,val,pen,不变,(无事件),0.0,,,,,,missed detection (the class was not detected in either image)
+HK_P29,HK,val,calculator,不变,新增,0.0048,,,0.27628,0,1,"suspected missed detection in the before image (GT has the object and the before image has a box, but it was not detected)"
+HK_P37,HK,val,pen,不变,(无事件),0.0007,,,,,,missed detection (the class was not detected in either image)
+HK_P51,HK,test,calculator,(无事件),不变,,0.0010614779779620997,0.80041,0.80449,4,4,"false positive (the class does not exist in GT, detected in both images)"
+HK_P52,HK,test,calculator,(无事件),不变,,0.00104988267170604,0.87116,0.88536,3,3,"false positive (the class does not exist in GT, detected in both images)"
