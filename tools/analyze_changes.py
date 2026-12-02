@@ -1,15 +1,15 @@
 #!/usr/bin/env python3
-"""DeskCheck 变化定位：从 before/after 差分中自动识别 移动 / 新增 / 移除。
+"""DeskCheck change localization: automatically detect moved / added / removed objects from the before/after difference.
 
-方法:
-  1. 逐像素差分 -> 1/4 降采样 -> 二值化 -> 腐蚀(dilate) 去细边噪声
-  2. 连通域 -> 每个候选变化区域
-  3. 区域两两配对: 用外观匹配判断 哪个是 before 足迹、哪个是 after 足迹
-     -> 成对 = 移动(带真实位移);  落单 = 新增 或 移除(用桌面底色判别)
+Method:
+  1. Pixel-wise difference -> 1/4 downsample -> binarize -> erode (dilate) to drop thin-edge noise
+  2. Connected components -> one candidate change region each
+  3. Pair the regions two by two: appearance matching decides which is the before footprint and which is the after footprint
+     -> a pair = moved (with a real displacement);  a leftover = added or removed (decided by the desk background colour)
 
-输出:
-  analysis/changes.json    每对的结构化变化结果
-  analysis/strip_G*.jpg    每组的变化区域 before|after 对照条
+Outputs:
+  analysis/changes.json    structured change results per pair
+  analysis/strip_G*.jpg    before|after comparison strip of the change regions per group
 """
 from __future__ import annotations
 
@@ -24,15 +24,15 @@ from PIL import Image, ImageDraw, ImageFilter
 
 SCALE = 4
 DIFF_THRESH = 26
-MIN_AREA_FULL = 2500     # 全分辨率下最小变化面积(px^2)
+MIN_AREA_FULL = 2500     # minimum changed area at full resolution (px^2)
 
-# 标准命名: {组}_P{两位序号}_{before|after}_{原始文件名}
-# 组名允许字母+可选数字(如 G1 / HK)
+# Standard naming: {group}_P{two-digit index}_{before|after}_{original file name}
+# The group name allows letters plus optional digits (e.g. G1 / HK)
 PAIR_NAME_RE = re.compile(r"^([A-Za-z]{1,4}[0-9]*)_P(\d+)_(before|after)_(.+)$")
 
 
 def sort_key(name: str):
-    """支持标准命名(优先按 pair 序号 + before/after 顺序)，旧命名回退到原逻辑。"""
+    """Support standard naming (pair index first, then before/after order); legacy names fall back to the old logic."""
     m = PAIR_NAME_RE.match(name)
     if m:
         return (0, int(m.group(2)), 0 if m.group(3) == "before" else 1, m.group(4))
@@ -44,13 +44,13 @@ def sort_key(name: str):
 
 
 def build_pairs(data_dir: str) -> list[dict]:
-    """列出所有 pair。
+    """List every pair.
 
-    data_dir 可以是:
-      - 项目数据根目录 data/      -> 自动使用 data/images/<组>/*
-      - 直接的图像根目录 data/images/
-    配对方式: 优先按文件名里的 {组}_P{nn}_{before|after}_ 显式配对;
-    没有规范命名时回退到按位置两两配对。
+    data_dir can be:
+      - the project data root data/      -> data/images/<group>/* is used automatically
+      - the image root directly, data/images/
+    Pairing: explicit pairing by the {group}_P{nn}_{before|after}_ part of the file name first;
+    without standard naming, fall back to pairing consecutive files by position.
     """
     img_root = data_dir
     if os.path.isdir(os.path.join(data_dir, "images")):
@@ -69,11 +69,11 @@ def build_pairs(data_dir: str) -> list[dict]:
             if m and m.group(1) == group:
                 named.setdefault(int(m.group(2)), {})[m.group(3)] = f
 
-        if named:      # 规范命名: 按 pair_id 显式配对
+        if named:      # standard naming: pair explicitly by pair_id
             for idx in sorted(named):
                 slot = named[idx]
                 if "before" not in slot or "after" not in slot:
-                    raise SystemExit(f"{group}_P{idx:02d}: 缺少 before 或 after")
+                    raise SystemExit(f"{group}_P{idx:02d}: missing before or after")
                 pairs.append({
                     "pair_id": f"{group}_P{idx:02d}", "group": group,
                     "before": slot["before"], "after": slot["after"],
@@ -83,12 +83,13 @@ def build_pairs(data_dir: str) -> list[dict]:
                 })
             continue
 
-        # 只有当文件名是旧命名(IMG_xxx / N_IMG_xxx)时才允许按位置兜底配对;
-        # 其他(如尚未确定配对的原始数据)一律跳过, 避免被误当成配对
+        # Positional fallback pairing is only allowed for legacy names (IMG_xxx / N_IMG_xxx);
+        # anything else (e.g. raw captures whose pairing is still undecided) is skipped,
+        # so it cannot be mistaken for a pair
         legacy = all(re.match(r"^(IMG_|\d+_)", f) for f in files)
         if not legacy or len(files) % 2:
             continue
-        for i in range(0, len(files), 2):    # 旧命名: 按位置两两配对
+        for i in range(0, len(files), 2):    # legacy naming: pair consecutive files by position
             pairs.append({
                 "pair_id": f"{group}_P{i // 2 + 1:02d}", "group": group,
                 "before": files[i], "after": files[i + 1],
@@ -122,7 +123,7 @@ def connected_components(mask: np.ndarray) -> list[np.ndarray]:
 
 
 def desk_color(img: np.ndarray, bbox: tuple[int, int, int, int]) -> np.ndarray:
-    """取 bbox 周围一圈的中位色作为桌面底色估计。"""
+    """Median colour of the ring around the bbox, used as the desk background colour estimate."""
     x1, y1, x2, y2 = bbox
     H, W = img.shape[:2]
     pad = int(0.6 * max(x2 - x1, y2 - y1))
@@ -145,7 +146,7 @@ def region_signature(img: np.ndarray, mask_full: np.ndarray) -> np.ndarray:
 
 
 def grad_mag(gray: np.ndarray) -> np.ndarray:
-    """Sobel 近似梯度幅值。"""
+    """Sobel-like approximation of the gradient magnitude."""
     gx = np.zeros_like(gray); gy = np.zeros_like(gray)
     gx[:, 1:-1] = gray[:, 2:] - gray[:, :-2]
     gy[1:-1, :] = gray[2:, :] - gray[:-2, :]
@@ -165,8 +166,8 @@ def analyze(pair: dict) -> dict:
     small = Image.fromarray((mask_full * 255).astype(np.uint8)).resize(
         (W // SCALE, H // SCALE), Image.BILINEAR)
     sm = (np.asarray(small) > 100).astype(np.uint8) * 255
-    sm_img = Image.fromarray(sm).filter(ImageFilter.MinFilter(3))   # 腐蚀: 去细边
-    sm_img = sm_img.filter(ImageFilter.MaxFilter(5))                # 膨胀: 合并近邻
+    sm_img = Image.fromarray(sm).filter(ImageFilter.MinFilter(3))   # erosion: drop thin edges
+    sm_img = sm_img.filter(ImageFilter.MaxFilter(5))                # dilation: merge nearby neighbours
     sm = np.asarray(sm_img) > 127
 
     comps = connected_components(sm)
@@ -184,7 +185,7 @@ def analyze(pair: dict) -> dict:
         xs2 = (comp % sm.shape[1]) * SCALE
         m = np.zeros((H, W), bool)
         m[ys2, xs2] = True
-        # 去掉贴边的像素，避免混进桌面纹理
+        # drop the border pixels so that desk texture does not leak in
         inner = m.copy()
         for _ in range(2):
             e = inner.copy()
@@ -201,17 +202,17 @@ def analyze(pair: dict) -> dict:
             "sig_after": a[use].mean(axis=0).astype(np.float32),
         })
 
-    # 依据区域内的边缘强度判断: 物体在 before 有边缘 = before 侧存在物体
+    # Decide from the edge strength inside the region: edges in before = the object is on the before side
     for c in cand:
         gb_, ga_ = c["grad_before"], c["grad_after"]
         if ga_ > gb_ * 1.25:
-            c["side"] = "after"      # 物体在 after 才出现
+            c["side"] = "after"      # the object only appears in after
         elif gb_ > ga_ * 1.25:
-            c["side"] = "before"     # 物体在 before 有、after 没了
+            c["side"] = "before"     # present in before, gone in after
         else:
-            c["side"] = "both"       # 原地变化
+            c["side"] = "both"       # changed in place
 
-    # 配对: after 侧区域 与 before 侧区域 是否是同一个物体(面积+外观都接近)
+    # Pairing: are the after-side and the before-side region the same object (similar area and appearance)?
     after_side = [i for i, c in enumerate(cand) if c["side"] == "after"]
     before_side = [i for i, c in enumerate(cand) if c["side"] == "before"]
     used = set()

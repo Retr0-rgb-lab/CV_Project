@@ -30,7 +30,7 @@ DeskCheck — COMP4423 计算机视觉小组项目。对比同一张桌子的前
 - `figures/pairs/` — before\|after 对照图（类别框 + 对应关系连线 + 状态）
 - `docs/plans/` — 规则与方案文档（`final-project-scope-2026-11-19.md` 是状态规则的唯一依据）
 - `docs/progress/taskN/` — 各 Task 的过程记录
-- `tools/` — 13 个管线脚本（合并 / 建标签 / 切分 / 标定 / 渲染 / 打包）
+- `tools/` — 管线脚本（合并 / 建标签 / 切分 / 标定 / 渲染 / 打包 / 训练 / 评测 / 对比），新增脚本需登记到本清单
 - `models/` — COCO 预训练权重（Task 2 的 baseline 对比用）
 - `dist/` — 提交包
 
@@ -50,10 +50,12 @@ DeskCheck — COMP4423 计算机视觉小组项目。对比同一张桌子的前
 ## 代码风格
 
 - Python 3，标准库 + numpy + PIL；脚本用 `argparse`，`main()` 入口，全部从仓库根目录运行
-- 注释与 docstring 用中文，与现有文档一致
+- **代码里的一切人类可读文字一律用英文**：注释、docstring、`print`/日志输出、异常与错误消息、`--help` 说明、表格标题与列名。代码是共享资产，英文可读性与术语一致性优先
+- **例外：`docs/` 下的文档、README、AGENTS.md 本身、以及代码中作为"数据值"的中文字符串**（如 `dataset_format.CLASS_CN` 的"水杯/计算器"、`events.csv` 的 `class_cn` 列）保持中文——这些是给人和报告读的，不是代码逻辑
 - 每个脚本顶部写清用途、输入、输出
 - 新脚本先跑 `--help` 自检；改动既有脚本后必须重跑 `make_splits.py --apply` 并检查校验输出
 - 阈值、类别表、split 策略等共享常量一律放进 `tools/dataset_format.py`，不要散落在各脚本里
+- 提交信息用中文或 conventional commits（commit message 不受英文代码文字规则约束）
 
 ## 安全与数据
 

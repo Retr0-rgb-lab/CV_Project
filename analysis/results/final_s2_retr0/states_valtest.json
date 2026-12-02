@@ -1,0 +1,92 @@
+{
+ "split": [
+  "val",
+  "test"
+ ],
+ "app_conf": 0.25,
+ "tau": 0.03,
+ "metrics": {
+  "n_pairs": 51,
+  "n_records": 306,
+  "accuracy": 0.9803921568627451,
+  "n_spurious_events": 2,
+  "per_status": {
+   "新增": {
+    "precision": 0.8333333333333334,
+    "recall": 1.0,
+    "f1": 0.9090909090909091,
+    "support": 5,
+    "tp": 5,
+    "fp": 1,
+    "fn": 0
+   },
+   "移除": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "support": 8,
+    "tp": 8,
+    "fp": 0,
+    "fn": 0
+   },
+   "移动": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "support": 25,
+    "tp": 25,
+    "fp": 0,
+    "fn": 0
+   },
+   "不变": {
+    "precision": 0.9903846153846154,
+    "recall": 0.9809523809523809,
+    "f1": 0.985645933014354,
+    "support": 210,
+    "tp": 206,
+    "fp": 2,
+    "fn": 4
+   }
+  },
+  "macro_f1": 0.9736842105263157,
+  "confusion": {
+   "新增": {
+    "新增": 5,
+    "移除": 0,
+    "移动": 0,
+    "不变": 0
+   },
+   "移除": {
+    "新增": 0,
+    "移除": 8,
+    "移动": 0,
+    "不变": 0
+   },
+   "移动": {
+    "新增": 0,
+    "移除": 0,
+    "移动": 25,
+    "不变": 0
+   },
+   "不变": {
+    "新增": 1,
+    "移除": 0,
+    "移动": 0,
+    "不变": 206,
+    "(无事件)": 3
+   }
+  },
+  "nochange_pairs": 18,
+  "false_alarm_pairs": 0,
+  "false_alarm_rate": 0.0,
+  "static_center_p50": 0.0004416823622923487,
+  "static_center_p95": 0.00299198856080433,
+  "static_center_max": 0.010969330909057454,
+  "static_over_tau_pct": 0.0,
+  "n_static_samples": 206,
+  "moving_center_p50": 0.11113554020351812,
+  "moving_center_p95": 0.285935251832741,
+  "n_moving_samples": 25
+ },
+ "n_errors": 6
+}

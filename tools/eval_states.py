@@ -1,56 +1,56 @@
 #!/usr/bin/env python3
-"""DeskCheck 状态级评测脚本 —— 系统层指标(规范要求的 Task 4 口径)。
+"""DeskCheck state-level evaluation script -- system-level metrics (the Task 4 scope).
 
-为什么要有这个脚本
-------------------
-`tools/eval_detector.py` 评的是**检测层**(mAP / recall / 框中心误差),
-但规范要求的系统层指标是:
-  - 各状态(新增/移除/移动/不变)的 Precision / Recall / F1
-  - 状态 macro-F1
-  - 「不变」照片对的误报率(按照片对计)
-  - 诊断: 静止物品的预测框中心偏差
-检测层再好, 状态判错, 系统就是错的。这两个层次必须分开报。
+Why this script exists
+----------------------
+`tools/eval_detector.py` measures the **detection layer** (mAP / recall / box center error),
+but the system-level metrics required by the scope are:
+  - Precision / Recall / F1 for each state (added / removed / moved / unchanged)
+  - State macro-F1
+  - False alarm rate on "unchanged" photo pairs (counted per photo pair)
+  - Diagnostics: center deviation of the predicted boxes of static objects
+A perfect detection layer is useless if the state decision is wrong. These two layers must be reported separately.
 
-关键原则: 与规范**同一套定义**
-------------------------------
-本脚本直接把检测器的输出喂进规范里冻结的那套规则(同一置信度过滤、
-同一配对规则、同一 d 定义、同一 τ), 再与由标注框派生的 GT 事件表比对。
-不做任何"为让指标好看"的特判。
+Key principle: **exactly the same definitions as the scope**
+------------------------------------------------------------
+This script feeds the detector output straight into the frozen rule set of the scope (same confidence filter,
+same pairing rule, same d definition, same tau), then compares it with the GT event table derived from the annotation boxes.
+No special cases "to make the metrics look better".
 
-规范要点(见 docs/plans/final-project-scope-2026-11-19.md)
-----------------------------------------------------------
-  1. 每类最多一个实例 -> 同类别一对一配对
-  2. before 有 after 无 -> 移除; after 有 before 无 -> 新增; 都有 -> d>τ 移动, 否则不变
-  3. d = 框中心像素距离 / sqrt(W²+H²), 中心必须映射回原图像素坐标
-  4. τ = 0.03 (冻结)
-  5. 某类在两张图中都不出现 -> 不产生任何输出记录
-  6. 规范 §5: 因检测失败(漏检)导致的伪新增/伪移除, 必须在误差分析里
-     与"规则应用错误"区分开 -> 错误明细表带"可能原因"列
+Scope essentials (see docs/plans/final-project-scope-2026-11-19.md)
+-------------------------------------------------------------------
+  1. At most one instance per class -> one-to-one pairing inside a class
+  2. present in before, absent in after -> removed; absent in before, present in after -> added; present in both -> d>tau moved, otherwise unchanged
+  3. d = box center pixel distance / sqrt(W^2+H^2); the centers must be mapped back to the original image pixel coordinates
+  4. tau = 0.03 (frozen)
+  5. A class that appears in neither image -> no output record at all
+  6. Scope section 5: spurious added/removed events caused by detection failure (missed detection) must be
+     separated from "rule application errors" in the error analysis -> the error detail table carries a "possible cause" column
 
-输入 / 输出
------------
-输入 :
-  --pred-csv  已有的预测明细 CSV(image,class,conf,x1,y1,x2,y2), 可多次给
-  --model      权重路径(直接推理, 与 --pred-csv 二选一)
-  --split      val / test / train, 可多选
-  --app-conf   应用置信度阈值(默认 0.25, 规范要求在 val 上选定后冻结)
-  --self-check 用 GT 标注框冒充预测 -> 期望状态评测 100% 一致(脚本自校验)
-输出 :
-  --out        指标 CSV(逐状态 P/R/F1 + 汇总)
-  --errors-out 错误明细 CSV(逐 (pair, class) 的 GT vs 预测, 供人工复核)
-  --json       明细 JSON
+Input / Output
+--------------
+Input :
+  --pred-csv  existing prediction detail CSV(image,class,conf,x1,y1,x2,y2), may be given several times
+  --model      weight path (direct inference, mutually exclusive with --pred-csv)
+  --split      val / test / train, multi-select
+  --app-conf   application confidence threshold (default 0.25, the scope requires it to be selected on val and then frozen)
+  --self-check feed the GT annotation boxes in as predictions -> expect 100% agreement on the state evaluation (script self-check)
+Output :
+  --out        metrics CSV (per-state P/R/F1 + summary)
+  --errors-out error detail CSV (per (pair, class) GT vs prediction, for manual review)
+  --json       detail JSON
 
-示例
-----
-    # 用已归档的预测离线复算(不需要 GPU)
+Example
+-------
+    # Recompute offline from archived predictions (no GPU needed)
     python3 tools/eval_states.py --split val test \
         --pred-csv analysis/runs/retr0/baseline__*/preds_val.csv \
         --pred-csv analysis/runs/retr0/baseline__*/preds_test.csv \
         --out analysis/results/states_baseline_val.csv \
         --errors-out analysis/results/state_errors_baseline_val.csv
-    # 在 val 上扫阈值, 选应用阈值
+    # Sweep the threshold on val and pick the application threshold
     python3 tools/eval_states.py --split val --sweep-conf --out analysis/results/conf_sweep_val.csv
-    # 自校验: GT 当预测
+    # Self-check: GT as prediction
     python3 tools/eval_states.py --split val --self-check
 """
 from __future__ import annotations
@@ -71,10 +71,10 @@ STATUSES = ["新增", "移除", "移动", "不变"]
 NO_EVENT = "(无事件)"
 
 
-# ----------------------------------------------------------------- 数据装载
+# ----------------------------------------------------------------- Data loading
 
 def load_pairs(splits: list[str]) -> list[dict]:
-    """读 splits/split.csv, 取指定 split 的 pair(含图像绝对路径)。"""
+    """Read splits/split.csv and take the pairs of the given splits (with absolute image paths)."""
     path = os.path.join(REPO, "splits", "split.csv")
     out = []
     with open(path, encoding="utf-8") as f:
@@ -88,9 +88,9 @@ def load_pairs(splits: list[str]) -> list[dict]:
 
 
 def load_gt_events(splits: list[str]) -> dict:
-    """读 annotations/events.csv(由标注框派生的 GT 事件表)。
+    """Read annotations/events.csv (the GT event table derived from the annotation boxes).
 
-    key = (pair_id, class); value = 该事件的状态与 d。
+    key = (pair_id, class); value = the state and d of that event.
     """
     path = os.path.join(REPO, "annotations", "events.csv")
     gt = {}
@@ -110,7 +110,7 @@ def load_gt_events(splits: list[str]) -> dict:
 
 
 def load_preds_from_csv(paths: list[str]) -> dict:
-    """读预测明细 -> {图片绝对路径: [{"cls","conf","bbox"}]}"""
+    """Read the prediction detail -> {absolute image path: [{"cls","conf","bbox"}]}"""
     preds: dict[str, list[dict]] = {}
     for path in paths:
         with open(path, encoding="utf-8") as f:
@@ -128,7 +128,7 @@ def load_preds_from_csv(paths: list[str]) -> dict:
 
 def preds_from_model(model_path: str, splits: list[str], imgsz: int,
                       conf: float, iou: float, device: str | None) -> dict:
-    """直接跑模型拿预测(与 eval_detector.py 同一套推理参数)。"""
+    """Run the model to get predictions (same inference parameters as eval_detector.py)."""
     from ultralytics import YOLO
 
     pairs = load_pairs(splits)
@@ -165,7 +165,7 @@ def preds_from_model(model_path: str, splits: list[str], imgsz: int,
 
 
 def preds_from_gt(gt: dict, pairs: list[dict]) -> dict:
-    """自校验用: 把 GT 标注框当成"完美预测"。"""
+    """For the self-check: treat the GT annotation boxes as "perfect predictions"."""
     by_pair: dict[str, list[dict]] = {}
     for (pid, cls), ev in gt.items():
         by_pair.setdefault(pid, []).append((cls, ev))
@@ -183,7 +183,7 @@ def preds_from_gt(gt: dict, pairs: list[dict]) -> dict:
     return preds
 
 
-# ----------------------------------------------------------------- 状态推导
+# ----------------------------------------------------------------- State derivation
 
 def image_size(path: str) -> tuple[int, int]:
     from PIL import Image
@@ -192,15 +192,15 @@ def image_size(path: str) -> tuple[int, int]:
 
 
 def displacement(bbox_b, bbox_a, size_b, size_a) -> tuple[float, float]:
-    """按规范算移动度 d。
+    """Compute the displacement d according to the scope.
 
-    归一化坐标下计算, 因此对分辨率变化免疫:
-        dx = cx_a - cx_b (各自按自己的 W 归一化)
-        dy = cy_a - cy_b (各自按自己的 H 归一化)
+    It is computed in normalized coordinates, so it is immune to resolution changes:
+        dx = cx_a - cx_b (each normalized by its own W)
+        dy = cy_a - cy_b (each normalized by its own H)
         d  = hypot(dx, dy*aspect) / sqrt(1 + aspect^2), aspect = H_b/W_b
-    本数据集 125 个 pair 的 before/after 分辨率完全一致, 该式等价于
-    "像素中心距 / sqrt(W²+H²)"。
-    返回 (d, 像素位移[按 before 图尺寸])。
+    For this dataset the before/after resolutions of all 125 pairs are identical, so this
+    formula is equivalent to "pixel center distance / sqrt(W^2+H^2)".
+    Returns (d, pixel displacement [measured with the before image size]).
     """
     W_b, H_b = size_b
     W_a, H_a = size_a
@@ -217,7 +217,7 @@ def displacement(bbox_b, bbox_a, size_b, size_a) -> tuple[float, float]:
 
 
 def pick_best(items: list[dict], cls: str) -> dict | None:
-    """每类至多一个实例(规范基本范围): 取置信度最高的那个。"""
+    """At most one instance per class (basic scope range): take the one with the highest confidence."""
     same = [d for d in items if d["cls"] == cls]
     if not same:
         return None
@@ -226,7 +226,7 @@ def pick_best(items: list[dict], cls: str) -> dict | None:
 
 def predict_events(pairs: list[dict], preds: dict, app_conf: float,
                    tau: float) -> dict:
-    """把预测框按规范规则推导成事件表: key=(pair_id, class) -> 事件。"""
+    """Turn the predicted boxes into an event table following the scope rules: key=(pair_id, class) -> event."""
     events = {}
     for p in pairs:
         pb = preds.get(p["abs_before"], [])
@@ -236,7 +236,7 @@ def predict_events(pairs: list[dict], preds: dict, app_conf: float,
         for cls in CLASSES:
             db = pick_best(pb, cls)
             da = pick_best(pa, cls)
-            # 置信度过滤先于配对(规范 §1.2)
+            # The confidence filter runs before the pairing (scope section 1.2)
             db = db if (db and db["conf"] >= app_conf) else None
             da = da if (da and da["conf"] >= app_conf) else None
             if db and da:
@@ -265,11 +265,11 @@ def predict_events(pairs: list[dict], preds: dict, app_conf: float,
                     "n_det_before": 0,
                     "n_det_after": len([x for x in pa if x["cls"] == cls]),
                 }
-            # 两边都没有 -> 不产生任何输出记录(规范 §5)
+            # Missing on both sides -> no output record at all (scope section 5)
     return events
 
 
-# ----------------------------------------------------------------- 评测
+# ----------------------------------------------------------------- Evaluation
 
 def pct(vals: list[float], q: float) -> float:
     if not vals:
@@ -281,14 +281,14 @@ def pct(vals: list[float], q: float) -> float:
 
 
 def evaluate(pairs: list[dict], gt: dict, pred: dict, tau: float) -> tuple[dict, list[dict]]:
-    """逐 (pair, class) 比对 GT 与预测, 产出系统层指标与错误明细。"""
+    """Compare GT with the predictions per (pair, class) and produce the system-level metrics and the error details."""
     confusion = {g: {p: 0 for p in STATUSES} for g in STATUSES}
     tp = {s: 0 for s in STATUSES}
     fp = {s: 0 for s in STATUSES}
     fn = {s: 0 for s in STATUSES}
     support = {s: 0 for s in STATUSES}
     n_records = n_correct = 0
-    n_spurious = 0          # GT 中该类不存在, 但预测给出了状态(凭空事件)
+    n_spurious = 0          # the class does not exist in GT but the prediction gives a state (spurious event)
     errors = []
     static_d, moving_d = [], []
 
@@ -316,7 +316,7 @@ def evaluate(pairs: list[dict], gt: dict, pred: dict, tau: float) -> tuple[dict,
             if gt_status in STATUSES and gt_status != pr_status:
                 fn[gt_status] += 1
 
-            # 诊断: 静止物品的预测框中心偏差(判据的直接对应量)
+            # Diagnostics: center deviation of the predicted box of static objects (the quantity the criterion maps onto)
             if gt_status == "不变" and pr and pr.get("d") is not None:
                 static_d.append(pr["d"])
             if gt_status == "移动" and pr and pr.get("d") is not None:
@@ -324,7 +324,7 @@ def evaluate(pairs: list[dict], gt: dict, pred: dict, tau: float) -> tuple[dict,
 
             if gt_status != pr_status:
                 reason = classify_error(gt_status, pr_status, g, pr)
-                # 凭空事件再查一层: 是不是"类间混淆"(把别的类别的物体判成了这一类)
+                # One more check on a spurious event: is it "class confusion" (an object of another class judged as this one)?
                 if gt_status == NO_EVENT and pr is not None:
                     conf_note = find_class_confusion(pid, cls, pr, gt)
                     if conf_note:
@@ -341,7 +341,7 @@ def evaluate(pairs: list[dict], gt: dict, pred: dict, tau: float) -> tuple[dict,
                     "possible_cause": reason,
                 })
 
-    # 每状态 P/R/F1
+    # Per-state P/R/F1
     per_status = {}
     for s in STATUSES:
         p_ = tp[s] / (tp[s] + fp[s]) if (tp[s] + fp[s]) else 0.0
@@ -350,7 +350,7 @@ def evaluate(pairs: list[dict], gt: dict, pred: dict, tau: float) -> tuple[dict,
         per_status[s] = {"precision": p_, "recall": r_, "f1": f_,
                          "support": support[s], "tp": tp[s], "fp": fp[s], "fn": fn[s]}
 
-    # 「不变」照片对误报率(按照片对计)
+    # False alarm rate on "unchanged" photo pairs (counted per photo pair)
     nochange_pairs = 0
     false_alarm_pairs = 0
     for p in pairs:
@@ -397,12 +397,13 @@ def iou_box(a, b) -> float:
 
 
 def find_class_confusion(pid: str, cls: str, pr: dict, gt: dict) -> str | None:
-    """凭空事件是不是其实是"把别的类别的物体判成了这一类"。
+    """Is a spurious event actually "an object of another class judged as this one"?
 
-    实测用例: HK_P51 / HK_P52 的模型把**物理键盘**判成计算器
-    (与 GT 键盘框 IoU 0.97), 于是同一处同时产生两个错误:
-    键盘被判漏检 + 计算器凭空事件。根因是类间混淆, 不是幻觉, 也不是漏标。
-    这类样本是"模型辅助质检"最有价值的复核对象。
+    Observed case: for HK_P51 / HK_P52 the model judged the **physical keyboard** as a calculator
+    (IoU 0.97 with the GT keyboard box), so the same spot produced two errors at once:
+    a missed detection of the keyboard plus a spurious calculator event. The root cause is class confusion,
+    neither a hallucination nor a missing annotation.
+    Samples like this are the most valuable review targets for "model-assisted quality control".
     """
     for side in ("before", "after"):
         box = pr.get(f"bbox_{side}")
@@ -417,51 +418,52 @@ def find_class_confusion(pid: str, cls: str, pr: dict, gt: dict) -> str | None:
             gbox = [float(v) for v in raw.split(";")]
             v = iou_box(box, gbox)
             if v >= 0.5:
-                return f"类间混淆: 该框与 GT 的 {c2} 框重叠 IoU={v:.2f}({side} 图)"
+                return f"class confusion: this box overlaps the GT {c2} box with IoU={v:.2f} ({side} image)"
     return None
 
 
 def classify_error(gt_status: str, pr_status: str, g, pr) -> str:
-    """规范 §5: 把"检测失败导致的伪新增/伪移除"与"规则应用错误"区分开。
+    """Scope section 5: separate "spurious added/removed events caused by detection failure"
+    from "rule application errors".
 
-    判据:
-      - GT 说该物体存在(状态是 不变/移动/移除) 但预测说 after 才出现 -> before 漏检
-      - GT 说该物体存在(状态是 不变/移动/新增) 但预测说 before 才出现 -> after 漏检
-      - GT 说该类根本不存在(无事件) 但预测给出了状态 -> 误检(两图都检出 或 只检出一张)
-      - 两边都说存在, 只是"移动/不变"判错 -> 定位问题(位移是否超阈)
+    Criteria:
+      - GT says the object exists (state is unchanged/moved/removed) but the prediction says it appears only in after -> missed detection in before
+      - GT says the object exists (state is unchanged/moved/added) but the prediction says it appears only in before -> missed detection in after
+      - GT says the class does not exist at all (no event) but the prediction gives a state -> false positive (detected in both images or only in one of them)
+      - Both sides say it exists, only the "moved/unchanged" decision is wrong -> localization problem (did the displacement exceed the threshold)
     """
     gt_has = gt_status in ("不变", "移动", "移除", "新增")
     if pr_status == "新增":
         if gt_status == "移除":
-            return "疑似 before 漏检(GT 有该物体, after 检出而 before 没有)"
+            return "suspected missed detection in the before image (GT has the object, detected in after but not in before)"
         if gt_status in ("不变", "移动"):
-            return "疑似 before 漏检(GT 有该物体且 before 有框, 但 before 未检出)"
+            return "suspected missed detection in the before image (GT has the object and the before image has a box, but it was not detected)"
         if gt_status == NO_EVENT:
-            return "误检(GT 中该类不存在, 仅 after 检出)"
+            return "false positive (the class does not exist in GT, detected only in after)"
     if pr_status == "移除":
         if gt_status == "新增":
-            return "疑似 after 漏检(GT 有该物体, before 检出而 after 没有)"
+            return "suspected missed detection in the after image (GT has the object, detected in before but not in after)"
         if gt_status in ("不变", "移动"):
-            return "疑似 after 漏检(GT 有该物体且 after 有框, 但 after 未检出)"
+            return "suspected missed detection in the after image (GT has the object and the after image has a box, but it was not detected)"
         if gt_status == NO_EVENT:
-            return "误检(GT 中该类不存在, 仅 before 检出)"
+            return "false positive (the class does not exist in GT, detected only in before)"
     if pr_status == "移动" and gt_status == "不变":
         d = (pr or {}).get("d")
-        return f"框中心位移超阈(d={d:.4f} > τ)" if d is not None else "判为移动"
+        return f"box center displacement exceeds the threshold (d={d:.4f} > tau)" if d is not None else "judged as moved"
     if pr_status == "不变" and gt_status == "移动":
         d = (pr or {}).get("d")
-        return f"位移未超阈(d={d:.4f} ≤ τ)" if d is not None else "判为不变"
+        return f"displacement does not exceed the threshold (d={d:.4f} <= tau)" if d is not None else "judged as unchanged"
     if pr_status == "不变" and gt_status == NO_EVENT:
-        return "误检(GT 中该类不存在, 两图都检出了)"
+        return "false positive (the class does not exist in GT, detected in both images)"
     if pr_status == NO_EVENT and gt_has:
-        return "漏检(该类两图都没检出)"
-    return "类别错判或状态错判"
+        return "missed detection (the class was not detected in either image)"
+    return "class confusion or wrong state decision"
 
 
-# ----------------------------------------------------------------- 阈值扫描
+# ----------------------------------------------------------------- Threshold sweep
 
 def sweep_conf(pairs, gt, preds, taus=None, confs=None) -> list[dict]:
-    """在给定 split 上扫置信度阈值 -> 状态 macro-F1, 供"在 val 上选定后冻结"。"""
+    """Sweep the confidence threshold on the given splits -> state macro-F1, for "select on val and then freeze"."""
     taus = taus or [TAU]
     confs = confs or [0.05, 0.10, 0.15, 0.20, 0.25, 0.30, 0.35, 0.40, 0.50, 0.60]
     rows = []
@@ -491,34 +493,34 @@ def sweep_conf(pairs, gt, preds, taus=None, confs=None) -> list[dict]:
 # ----------------------------------------------------------------- main
 
 def main() -> None:
-    ap = argparse.ArgumentParser(description="DeskCheck 状态级评测")
-    ap.add_argument("--model", help="权重路径(与 --pred-csv 二选一)")
+    ap = argparse.ArgumentParser(description="DeskCheck state-level evaluation")
+    ap.add_argument("--model", help="weight path (mutually exclusive with --pred-csv)")
     ap.add_argument("--pred-csv", action="append", default=[],
-                    help="预测明细 CSV, 可多次给(val/test 各一份)")
+                    help="prediction detail CSV, may be given several times (one per val/test)")
     ap.add_argument("--split", nargs="+", default=["val"], choices=["train", "val", "test"])
-    ap.add_argument("--app-conf", type=float, default=0.25, help="应用置信度阈值")
-    ap.add_argument("--tau", type=float, default=TAU, help="移动阈值(冻结值 0.03)")
+    ap.add_argument("--app-conf", type=float, default=0.25, help="application confidence threshold")
+    ap.add_argument("--tau", type=float, default=TAU, help="movement threshold (frozen value 0.03)")
     ap.add_argument("--imgsz", type=int, default=1280)
-    ap.add_argument("--conf", type=float, default=0.001, help="出框阈值(推理用)")
+    ap.add_argument("--conf", type=float, default=0.001, help="box emission threshold (used for inference)")
     ap.add_argument("--iou", type=float, default=0.7)
     ap.add_argument("--device", default=None)
-    ap.add_argument("--out", help="指标 CSV")
-    ap.add_argument("--errors-out", help="错误明细 CSV")
-    ap.add_argument("--json", help="明细 JSON")
-    ap.add_argument("--sweep-conf", action="store_true", help="扫置信度阈值, 输出选阈值表")
+    ap.add_argument("--out", help="metrics CSV")
+    ap.add_argument("--errors-out", help="error detail CSV")
+    ap.add_argument("--json", help="detail JSON")
+    ap.add_argument("--sweep-conf", action="store_true", help="sweep the confidence threshold and write the threshold selection table")
     ap.add_argument("--self-check", action="store_true",
-                    help="用 GT 标注框冒充预测, 期望状态评测 100%% 一致")
+                    help="feed the GT annotation boxes in as predictions, expect 100%% agreement on the state evaluation")
     args = ap.parse_args()
 
     if not args.model and not args.pred_csv and not args.self_check:
-        ap.error("必须给 --model / --pred-csv / --self-check 之一")
+        ap.error("one of --model / --pred-csv / --self-check is required")
 
     pairs = load_pairs(args.split)
     gt = load_gt_events(args.split)
     if args.self_check:
         preds = preds_from_gt(gt, pairs)
-        print(f"[self-check] 用 GT 标注框冒充预测, split={args.split}, "
-              f"{len(pairs)} 对 / {len(gt)} 个 GT 事件")
+        print(f"[self-check] feeding the GT annotation boxes in as predictions, split={args.split}, "
+              f"{len(pairs)} pairs / {len(gt)} GT events")
     elif args.model:
         preds = preds_from_model(args.model, args.split, args.imgsz, args.conf,
                                  args.iou, args.device)
@@ -533,20 +535,20 @@ def main() -> None:
                 w = csv.DictWriter(f, fieldnames=list(rows[0].keys()))
                 w.writeheader()
                 w.writerows(rows)
-            print(f"阈值扫描表已写入: {os.path.relpath(args.out, REPO)}")
+            print(f"threshold sweep table written: {os.path.relpath(args.out, REPO)}")
         best = max(rows, key=lambda r: (r["macro_f1"], -r["app_conf"]))
-        print("\nconf   macro_f1  准确率   不变对误报率")
+        print("\nconf   macro_f1  accuracy   unchanged-pair false alarm rate")
         for r in rows:
             mark = " <-best" if r is best else ""
             print(f"{r['app_conf']:<6}{r['macro_f1']:<10.4f}{r['accuracy']:<9.4f}"
                   f"{str(r['false_alarm_rate']):<12}{mark}")
-        print(f"\n建议应用阈值: conf={best['app_conf']} (macro_f1={best['macro_f1']})")
+        print(f"\nrecommended application threshold: conf={best['app_conf']} (macro_f1={best['macro_f1']})")
         return
 
     pred_events = predict_events(pairs, preds, args.app_conf, args.tau)
     metrics, errors = evaluate(pairs, gt, pred_events, args.tau)
 
-    # --- 输出 ---
+    # --- Output ---
     if args.out:
         os.makedirs(os.path.dirname(os.path.abspath(args.out)), exist_ok=True)
         cols = ["split", "app_conf", "tau", "n_pairs", "n_records", "accuracy",
@@ -580,7 +582,7 @@ def main() -> None:
                     "moving_center_p95": metrics["moving_center_p95"],
                     "n_moving_samples": metrics["n_moving_samples"],
                 })
-        print(f"指标表已写入: {os.path.relpath(args.out, REPO)}")
+        print(f"metrics table written: {os.path.relpath(args.out, REPO)}")
 
     if args.errors_out:
         os.makedirs(os.path.dirname(os.path.abspath(args.errors_out)), exist_ok=True)
@@ -591,7 +593,7 @@ def main() -> None:
             w = csv.DictWriter(f, fieldnames=cols_e)
             w.writeheader()
             w.writerows(errors)
-        print(f"错误明细已写入: {os.path.relpath(args.errors_out, REPO)} ({len(errors)} 条)")
+        print(f"error details written: {os.path.relpath(args.errors_out, REPO)} ({len(errors)} rows)")
 
     if args.json:
         os.makedirs(os.path.dirname(os.path.abspath(args.json)), exist_ok=True)
@@ -599,27 +601,27 @@ def main() -> None:
             json.dump({"split": args.split, "app_conf": args.app_conf, "tau": args.tau,
                        "metrics": metrics, "n_errors": len(errors)},
                       f, ensure_ascii=False, indent=1, default=str)
-        print(f"明细已写入: {os.path.relpath(args.json, REPO)}")
+        print(f"details written: {os.path.relpath(args.json, REPO)}")
 
-    # --- 控制台摘要 ---
-    print(f"\n== 状态级评测 | split={','.join(args.split)} | app_conf={args.app_conf} | "
-          f"τ={args.tau} | {metrics['n_pairs']} 对 / {metrics['n_records']} 个 (pair,类) 判定")
-    print(f"{'状态':<8}{'P':>8}{'R':>8}{'F1':>8}{'support':>9}{'TP':>6}{'FP':>6}{'FN':>6}")
+    # --- Console summary ---
+    print(f"\n== State-level evaluation | split={','.join(args.split)} | app_conf={args.app_conf} | "
+          f"tau={args.tau} | {metrics['n_pairs']} pairs / {metrics['n_records']} (pair, class) decisions")
+    print(f"{'state':<8}{'P':>8}{'R':>8}{'F1':>8}{'support':>9}{'TP':>6}{'FP':>6}{'FN':>6}")
     for s in STATUSES:
         ps = metrics["per_status"][s]
         print(f"{s:<8}{ps['precision']:>8.4f}{ps['recall']:>8.4f}{ps['f1']:>8.4f}"
               f"{ps['support']:>9}{ps['tp']:>6}{ps['fp']:>6}{ps['fn']:>6}")
-    print(f"\n状态 macro-F1 : {metrics['macro_f1']:.4f}")
-    print(f"整体准确率    : {metrics['accuracy']:.4f}")
-    print(f"凭空事件(GT 无该类却判出状态): {metrics['n_spurious_events']}")
-    print(f"「不变」照片对误报率(按对计): {metrics['false_alarm_pairs']}/{metrics['nochange_pairs']}"
+    print(f"\nState macro-F1 : {metrics['macro_f1']:.4f}")
+    print(f"Overall accuracy: {metrics['accuracy']:.4f}")
+    print(f"Spurious events (a state was predicted although GT has no such class): {metrics['n_spurious_events']}")
+    print(f"False alarm rate on \"unchanged\" photo pairs (counted per pair): {metrics['false_alarm_pairs']}/{metrics['nochange_pairs']}"
           f" = {metrics['false_alarm_rate']:.4f}")
-    print(f"静止物品预测框中心偏差: p50={metrics['static_center_p50']:.5f} "
+    print(f"Center deviation of the predicted boxes of static objects: p50={metrics['static_center_p50']:.5f} "
           f"p95={metrics['static_center_p95']:.5f} max={metrics['static_center_max']:.5f} "
-          f"超 τ 占比={metrics['static_over_tau_pct']:.1f}% (n={metrics['n_static_samples']})")
-    print(f"移动物品预测 d : p50={metrics['moving_center_p50']:.4f} "
+          f"share over tau={metrics['static_over_tau_pct']:.1f}% (n={metrics['n_static_samples']})")
+    print(f"Predicted d for moved objects: p50={metrics['moving_center_p50']:.4f} "
           f"p95={metrics['moving_center_p95']:.4f} (n={metrics['n_moving_samples']})")
-    print("\n混淆矩阵 (行=GT, 列=预测):")
+    print("\nConfusion matrix (rows=GT, columns=prediction):")
     hdr = "".join(f"{s:>8}" for s in STATUSES)
     print(f"{'':<8}{hdr}")
     for g in STATUSES:
@@ -627,15 +629,15 @@ def main() -> None:
         cells = "".join(f"{(row.get(p, 0) if p in STATUSES else 0):>8}" for p in STATUSES)
         print(f"{g:<8}{cells}")
     if errors:
-        print(f"\n错误 {len(errors)} 条, 前 10:")
+        print(f"\n{len(errors)} errors, first 10:")
         for e in errors[:10]:
             print(f"  {e['pair_id']:<10}{e['class']:<11}GT={e['gt_status']:<8}"
-                  f"预测={e['pred_status']:<8}{e['possible_cause']}")
+                  f"pred={e['pred_status']:<8}{e['possible_cause']}")
 
     if args.self_check:
         ok = (metrics["accuracy"] == 1.0 and len(errors) == 0)
-        print("\n[self-check] " + ("✅ 状态评测与 GT 完全一致, 脚本逻辑正确"
-                                    if ok else "❌ 自校验失败: 与 GT 不一致"))
+        print("\n[self-check] " + ("✅ the state evaluation agrees with GT completely, the script logic is correct"
+                                    if ok else "❌ self-check failed: does not agree with GT"))
         if not ok:
             sys.exit(1)
 

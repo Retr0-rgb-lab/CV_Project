@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""在 train+val (G1-G4) 上做移动阈值的谷底标定, 生成报告用的分布图。
+"""Valley calibration of the movement threshold on train+val (G1-G4), plus the distribution figure used in the report.
 
-规范要求: 阈值必须在 test 标注与评测之前, 用 train/val 数据选定。
-因此本脚本刻意排除 G5 (test 组), 只用 G1-G4。
+Specification requirement: the threshold must be selected on train/val data, before any test annotation or evaluation.
+This script therefore deliberately excludes G5 (the test group) and uses G1-G4 only.
 """
 from __future__ import annotations
 
@@ -53,7 +53,7 @@ def load_rows(path="annotations/events.csv"):
 
 def main() -> None:
     rows = load_rows()
-    # 标注抖动大的组只用于检测器训练, 其事件 GT 不可靠, 不参与阈值标定
+    # Groups with heavy annotation jitter are used for detector training only; their event GT is unreliable, so they do not take part in the threshold calibration
     noisy = set()
     gj = "analysis/group_jitter.csv"
     if os.path.exists(gj):
@@ -62,7 +62,7 @@ def main() -> None:
                 if r.get("role", "").startswith("detector-only"):
                     noisy.add(r["group"])
     if noisy:
-        print(f"排除标注抖动大的组(只用于检测器训练): {sorted(noisy)}")
+        print(f"Excluding groups with heavy annotation jitter (used for detector training only): {sorted(noisy)}")
     calib = [r for r in rows if r["split"] != "test" and r["group"] not in noisy]
     test = [r for r in rows if r["split"] == "test"]
 
@@ -70,38 +70,38 @@ def main() -> None:
         ds = sorted(r["d"] for r in rs)
         print(f"\n{label}  (n={len(ds)})")
         for r in sorted(rs, key=lambda x: x["d"]):
-            tag = "有意" if r["deliberate"] else "静态"
+            tag = "deliberate" if r["deliberate"] else "static"
             print(f"   d={r['d']:.4f}  {r['pair_id']:<8} {r['class_cn']:<5} "
                   f"({r['displacement_px']:>7}px)  [{tag}]")
         return ds
 
-    d_calib = dist(calib, "train+val (G1-G4) —— 用于标定")
-    d_test = dist(test, "test (G5) —— 仅用于最终评测, 不参与定阈值")
+    d_calib = dist(calib, "train+val (G1-G4) -- used for calibration")
+    d_test = dist(test, "test (G5) -- final evaluation only, not used to set the threshold")
 
-    # 谷底: 区分"未移动"与"有位移"两簇
-    # 静态簇 = 非有意位移的物体(附带微动); 位移簇 = 有意制造的位移
+    # The valley separates the "did not move" cluster from the "has displacement" cluster
+    # Static cluster = objects without a deliberate move (incidental micro-moves); displacement cluster = deliberately created moves
     def _is_delib(r):
         return r.get("deliberate")
     static_vals = [r["d"] for r in calib if r["change"] == "移动" and not _is_delib(r)]
     delib_vals = [r["d"] for r in calib if r["change"] == "移动" and _is_delib(r)]
     STATIC_MAX = max(static_vals) if static_vals else 0.0
     arr = np.array(d_calib)
-    # "可辨识"的有意位移 = 超过静态簇上界的那些; 落在静态带内的有意的微位移单独列出
+    # "Discernible" deliberate moves = those above the static cluster upper bound; deliberate micro-moves falling inside the static band are listed separately
     above = [d for d in delib_vals if d > STATIC_MAX]
     below = [d for d in delib_vals if d <= STATIC_MAX]
     band_lo = float(STATIC_MAX)
     band_hi = float(min(above)) if above else float(min(delib_vals))
     valley = (band_lo + band_hi) / 2
-    print(f"\n静态簇上界 = {band_lo:.4f} ({band_lo*5040:.0f}px)")
-    print(f"可辨识的最小有意位移 = {band_hi:.4f} ({band_hi*5040:.0f}px)")
+    print(f"\nStatic cluster upper bound = {band_lo:.4f} ({band_lo*5040:.0f}px)")
+    print(f"Smallest discernible deliberate move = {band_hi:.4f} ({band_hi*5040:.0f}px)")
     if below:
-        print(f"落在静态带内的有意的微位移: {[round(x,4) for x in sorted(below)]} "
-              f"-> 该量级与标注抖动不可区分, 由阈值吸收")
-    print(f"空白区间 = [{band_lo:.4f}, {band_hi:.4f}], 中点 {valley:.4f}")
-    print(f"取 tau = {TAU_NEW}: 落在空白区内 = {band_lo < TAU_NEW < band_hi}, "
-          f"相对静态簇上界的裕量 = {TAU_NEW/STATIC_MAX:.2f}x")
+        print(f"Deliberate micro-moves inside the static band: {[round(x,4) for x in sorted(below)]} "
+              f"-> indistinguishable from annotation jitter at that magnitude, absorbed by the threshold")
+    print(f"Empty interval = [{band_lo:.4f}, {band_hi:.4f}], midpoint {valley:.4f}")
+    print(f"Taking tau = {TAU_NEW}: inside the empty interval = {band_lo < TAU_NEW < band_hi}, "
+          f"margin over the static cluster upper bound = {TAU_NEW/STATIC_MAX:.2f}x")
 
-    # 分桶直方图
+    # Binned histogram
     bins = np.arange(0, 0.32, 0.01)
     fig_w, fig_h = 1120, 470
     img = Image.new("RGB", (fig_w, fig_h), (252, 251, 249))
@@ -110,7 +110,7 @@ def main() -> None:
     plot_w, plot_h = fig_w - L - R, fig_h - T - B
     d.rectangle([L, T, L + plot_w, T + plot_h], outline=(190, 186, 180))
     for r, name, col in ((calib, "train+val (G1-G4)", (60, 110, 180)),
-                         (test, "test (G5, 未参与标定)", (215, 140, 40))):
+                         (test, "test (G5, not used for calibration)", (215, 140, 40))):
         hist, _ = np.histogram([float(x["d"]) for x in r], bins=bins)
         for i, h in enumerate(hist):
             if not h:
@@ -119,30 +119,31 @@ def main() -> None:
             x1 = L + (bins[i + 1] - bins[0]) / (bins[-1] - bins[0]) * plot_w
             y1 = T + plot_h - (h / max(hist.max(), 1)) * plot_h
             d.rectangle([x0, y1, x1 - 2, T + plot_h], fill=col)
-    # 阈值线
+    # Threshold lines
     for tv, lab, col, dy in ((TAU_NEW, f"tau = {TAU_NEW}", (200, 40, 40), 4),
-                             (TAU_OLD, f"旧 tau = {TAU_OLD}", (150, 150, 150), 24)):
+                             (TAU_OLD, f"old tau = {TAU_OLD}", (150, 150, 150), 24)):
         x = L + (tv - bins[0]) / (bins[-1] - bins[0]) * plot_w
         for k in range(0, plot_h, 12):
             d.line([(x, T + k), (x, T + k + 6)], fill=col, width=2)
         d.text((x + 5, T + dy), lab, fill=col, font=F_LABEL)
-    for tv, lab, col in ((STATIC_MAX, "静态簇上界", (60, 140, 90)),
-                         (band_hi, "最小有意位移", (40, 90, 160))):
+    for tv, lab, col in ((STATIC_MAX, "static cluster upper bound", (60, 140, 90)),
+                         (band_hi, "smallest deliberate move", (40, 90, 160))):
         x = L + (tv - bins[0]) / (bins[-1] - bins[0]) * plot_w
         for k in range(0, plot_h, 16):
             d.line([(x, T + k), (x, T + k + 7)], fill=col, width=2)
 
-    # 坐标轴
+    # Axes
     for i in range(0, 13):
         v = i * 0.025
         x = L + (v - bins[0]) / (bins[-1] - bins[0]) * plot_w
         d.line([(x, T + plot_h), (x, T + plot_h + 5)], fill=(120, 120, 120))
         d.text((x - 13, T + plot_h + 8), f"{v:.3f}", fill=(70, 70, 70), font=F_TICK)
-    d.text((L, 12), "移动度 d 分布 (阈值标定只用 train+val, G5 完全排除)", fill=(30, 30, 30), font=F_TITLE)
-    d.text((L + 520, 16), "蓝 = train+val    橙 = test (未参与标定)", fill=(120, 120, 120), font=F_LABEL)
+    d.text((L, 12), "Displacement d distribution (threshold calibration uses train+val only, G5 fully excluded)", fill=(30, 30, 30), font=F_TITLE)
+    d.text((L + 520, 16), "blue = train+val    orange = test (not used for calibration)", fill=(120, 120, 120), font=F_LABEL)
     d.text((L, T + plot_h + 30),
-           f'd = 框中心位移 / sqrt(W^2+H^2)    静态簇上界 {STATIC_MAX:.4f}    最小有意位移 {band_hi:.4f}'
-           f'    tau 相对静态簇裕量 {TAU_NEW/STATIC_MAX:.1f}x',
+           f'd = box-center displacement / sqrt(W^2+H^2)    static cluster upper bound {STATIC_MAX:.4f}'
+           f'    smallest deliberate move {band_hi:.4f}'
+           f'    tau margin over the static cluster {TAU_NEW/STATIC_MAX:.1f}x',
            fill=(70, 70, 70), font=F_LABEL)
     os.makedirs("analysis", exist_ok=True)
     img.save("analysis/threshold_calibration.png")

@@ -1,39 +1,41 @@
 #!/usr/bin/env python3
-"""按 YOLOv8 模块结构的分层学习率 / 分组权重衰减微调。
+"""Layerwise learning rate / grouped weight decay fine-tuning following the YOLOv8 module structure.
 
-要回答的问题
+The question to answer
 ------------
-基线用的是"两阶段冻结"(阶段1 冻结 backbone 只训 head+neck, 阶段2 全解冻统一 lr)。
-另一条路是**不冻结、但按模块给不同学习率**。本文件实现后者, 做成可消融的实验臂。
+The baseline uses "two-stage freezing" (stage1 freezes the backbone and trains only head+neck, stage2 unfreezes everything with a uniform lr).
+The other route is **no freezing, but a different learning rate per module**. This file implements the latter, as an ablatable experiment arm.
 
-YOLOv8n 的 23 个顶层模块与参数量(本机实测, 见 docs/progress/task2/)
+The 23 top-level modules of YOLOv8n and their parameter counts (measured on this machine, see docs/progress/task2/)
 ---------------------------------------------------------------------
     model.0 .. model.9    backbone   Conv/Conv/C2f/.../SPPF     1.27 M
     model.10 .. model.21  neck      Upsample/Concat/C2f/...      0.99 M
     model.22             head      Detect                       0.90 M
-    合计 3.16 M
+    total 3.16 M
 
-为什么这个实现是安全的(踩过的坑)
+Why this implementation is safe (the traps we hit)
 ------------------------------
-1. **warmup_bias_lr 陷阱**: ultralytics 的 warmup 按 `param_group == "bias"` 标签
-   判断(8.4.224 的 trainer.py:533), **不是按下标**。所以只要每个分组都带上正确的
-   `param_group` 标签, backbone 权重组就不会被灌上 warmup_bias_lr=0.1。
-   -> 本实现给 bias 组打 "bias", 其余组打 "weight_bb"/"weight_neck"/"weight_head"/"bn"。
-2. **lr 倍率会不会被调度器抹平**: LambdaLR 在构造时把每组的 lr 记成 initial_lr,
-   之后各组乘同一个 lf 因子 -> **倍率完整保留** ✓。
-3. **weight_decay 会被覆盖吗**: trainer 只在"优化器由外部传入"时才会重写 weight_decay,
-   我们自己构建优化器 -> 不会被动 ✓。
-4. **冻结参数**: 阶段1 的 freeze=10 只是 requires_grad=False, 参数仍在优化器里,
-   但没有梯度就不会被 step -> 无副作用 ✓。
+1. **warmup_bias_lr trap**: ultralytics' warmup decides by the `param_group == "bias"` label
+   (8.4.224 trainer.py:533), **not by index**. So as long as every group carries the correct
+   `param_group` label, the backbone weight group is not hit by warmup_bias_lr=0.1.
+   -> This implementation labels the bias group "bias" and the other groups
+   "weight_bb"/"weight_neck"/"weight_head"/"bn".
+2. **Do the lr multipliers get flattened by the scheduler**: LambdaLR records each group's lr as
+   initial_lr at construction time; afterwards every group is multiplied by the same lf factor
+   -> **the multipliers are fully preserved** ✓.
+3. **Is weight_decay overwritten**: the trainer only rewrites weight_decay when "the optimizer is
+   passed in from outside"; we build the optimizer ourselves -> it is not overwritten ✓.
+4. **Frozen parameters**: the freeze=10 of stage1 only sets requires_grad=False; the parameters are
+   still in the optimizer, but without gradients they are not stepped -> no side effects ✓.
 
-输入 / 输出
+Input / Output
 -----------
-输入 : CONFIG 里的六个倍率(由 tools/train_arms.py 的实验臂注入)
-输出 : 一个自定义 Trainer(覆盖 build_optimizer), 由 tools/run_experiment.py 使用
+Input : the six multipliers in CONFIG (injected by the experiment arms of tools/train_arms.py)
+Output : a custom Trainer (overrides build_optimizer), used by tools/run_experiment.py
 
-示例
+Examples
 ----
-    python3 tools/train_layerwise.py --describe          # 打印分组构成(证据)
+    python3 tools/train_layerwise.py --describe          # print the group composition (evidence)
     python3 tools/run_experiment.py --arm lw_bb01 --member li --dry-run
 """
 from __future__ import annotations
@@ -46,32 +48,32 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
-# 分层倍率: lr 相对基线 lr0 的倍数, wd 相对基线 weight_decay 的倍数
+# Layerwise multipliers: lr relative to the baseline lr0, wd relative to the baseline weight_decay
 CONFIG: dict = {
-    "bb_lr_mult": 1.0,      # backbone 权重学习率倍率
-    "neck_lr_mult": 1.0,    # neck 权重学习率倍率
-    "head_lr_mult": 1.0,    # head(Detect) 权重学习率倍率
-    "bb_wd_mult": 1.0,      # backbone 权重衰减倍率
+    "bb_lr_mult": 1.0,      # backbone weight learning-rate multiplier
+    "neck_lr_mult": 1.0,    # neck weight learning-rate multiplier
+    "head_lr_mult": 1.0,    # head (Detect) weight learning-rate multiplier
+    "bb_wd_mult": 1.0,      # backbone weight-decay multiplier
     "neck_wd_mult": 1.0,
     "head_wd_mult": 1.0,
-    "bias_wd": 0.0,         # bias 不做权重衰减(与 ultralytics 一致)
-    "lr_log": None,         # 各分组 lr 的落盘路径(None = 不记录)
+    "bias_wd": 0.0,         # no weight decay on bias (same as ultralytics)
+    "lr_log": None,         # output path of the per-group lr log (None = no logging)
 }
 
 
 def configure(**kwargs) -> None:
-    """由 run_experiment.py 在训练前注入倍率。"""
+    """Injected by run_experiment.py before the training starts."""
     for k, v in kwargs.items():
         if k not in CONFIG:
-            raise KeyError(f"未知的分层参数: {k}(可用: {', '.join(CONFIG)})")
+            raise KeyError(f"Unknown layerwise parameter: {k} (available: {', '.join(CONFIG)})")
         if k == "lr_log":
-            CONFIG[k] = v            # 路径, 保持字符串
+            CONFIG[k] = v            # a path, keep it as a string
             continue
         CONFIG[k] = float(v)
 
 
 def segment_of(param_name: str) -> str:
-    """按参数名判断属于 backbone / neck / head。"""
+    """Decide from the parameter name whether it belongs to backbone / neck / head."""
     parts = param_name.split(".")
     if len(parts) >= 2 and parts[0] == "model" and parts[1].isdigit():
         idx = int(parts[1])
@@ -84,12 +86,12 @@ def segment_of(param_name: str) -> str:
 
 
 def build_groups(model) -> dict:
-    """把模型参数按 {bias, bn, weight_bb, weight_neck, weight_head} 分桶。
+    """Bucket the model parameters into {bias, bn, weight_bb, weight_neck, weight_head}.
 
-    规则与 ultralytics 原始分组一致:
-      - bias            -> 不做权重衰减
-      - BatchNorm 权重  -> 不做权重衰减
-      - 其余权重         -> 按所属段落再分三桶
+    The rules match the original ultralytics grouping:
+      - bias            -> no weight decay
+      - BatchNorm weights -> no weight decay
+      - remaining weights -> split into three buckets by segment
     """
     import torch.nn as nn
     from ultralytics.utils.torch_utils import unwrap_model
@@ -112,18 +114,20 @@ def build_groups(model) -> dict:
 
 
 def make_trainer_class():
-    """按需构造 Trainer 类(延迟 import, 便于 --describe 在无 torch 环境跑)。"""
+    """Build the Trainer class on demand (lazy import so --describe runs without torch)."""
     import torch
     from ultralytics.models.yolo.detect import DetectionTrainer
     from ultralytics.utils.torch_utils import unwrap_model
 
     class LayerwiseDetectionTrainer(DetectionTrainer):
-        """按 YOLOv8 模块结构给不同学习率 / 权重衰减。"""
+        """Give a different learning rate / weight decay per YOLOv8 module segment."""
 
         def __init__(self, *args, **kwargs):
             super().__init__(*args, **kwargs)
-            # 逐 epoch 落盘各分组的实际 lr —— 用来**实测**"warmup/调度后倍率仍然存在",
-            # 而不是只靠读源码推断(这是 docs/plans 里对分层学习率的明确要求)
+            # Log the actual lr of each group per epoch - used to **measure** that
+            # "the multipliers survive warmup and scheduling" instead of inferring it
+            # from reading the source (an explicit requirement for the layerwise learning
+            # rates in docs/plans)
             if CONFIG.get("lr_log"):
                 self.add_callback("on_train_epoch_end", self._log_group_lr)
 
@@ -149,14 +153,15 @@ def make_trainer_class():
         def build_optimizer(self, model, name="AdamW", lr=0.001, momentum=0.9,
                             decay=1e-5, iterations=1e5):
             if str(name).lower() not in {"adamw", "adam", "nadam", "radam"}:
-                # 其余优化器不折腾, 交回 ultralytics 原实现
+                # do not bother with the other optimizers, fall back to the original
+                # ultralytics implementation
                 return super().build_optimizer(model, name, lr, momentum, decay, iterations)
 
             buckets = build_groups(model)
             optim_args = {"lr": lr, "betas": (momentum, 0.999), "weight_decay": 0.0}
 
-            # 第 0 组必须是 bias: warmup 按 param_group=="bias" 判定,
-            # 且 ultralytics 自身也是把 bias 放在第 0 组
+            # Group 0 must be the bias group: warmup decides by param_group=="bias",
+            # and ultralytics itself also puts bias in group 0
             optimizer = torch.optim.AdamW(buckets["bias"], **optim_args)
             optimizer.param_groups[0]["param_group"] = "bias"
             optimizer.param_groups[0]["weight_decay"] = CONFIG["bias_wd"]
@@ -177,7 +182,7 @@ def make_trainer_class():
                     "weight_decay": decay * wd_mult,
                     "param_group": key,
                 })
-            # BN 权重: 不做权重衰减, 学习率跟基线
+            # BN weights: no weight decay, the learning rate follows the baseline
             optimizer.add_param_group({
                 "params": buckets["bn"],
                 "lr": lr,
@@ -191,14 +196,14 @@ def make_trainer_class():
 
 
 def describe(model_path: str = "models/yolov8n.pt") -> list[dict]:
-    """打印/返回分组构成, 作为报告里的证据。"""
+    """Print/return the group composition, as evidence for the report."""
     from ultralytics import YOLO
 
     model = YOLO(model_path).model
     buckets = build_groups(model)
     rows = []
-    label_cn = {"bias": "bias(全部)", "bn": "BN 权重", "weight_bb": "backbone 权重",
-                "weight_neck": "neck 权重", "weight_head": "head 权重"}
+    label_cn = {"bias": "bias(all)", "bn": "BN weights", "weight_bb": "backbone weights",
+                "weight_neck": "neck weights", "weight_head": "head weights"}
     for k in ("bias", "bn", "weight_bb", "weight_neck", "weight_head"):
         ps = buckets[k]
         rows.append({
@@ -215,21 +220,21 @@ def describe(model_path: str = "models/yolov8n.pt") -> list[dict]:
 
 
 def main() -> None:
-    ap = argparse.ArgumentParser(description="查看 YOLOv8 分层参数分组")
+    ap = argparse.ArgumentParser(description="Inspect the YOLOv8 layerwise parameter groups")
     ap.add_argument("--model", default=os.path.join(REPO, "models", "yolov8n.pt"))
-    ap.add_argument("--bb-lr-mult", type=float, help="覆盖 backbone lr 倍率(仅打印用)")
+    ap.add_argument("--bb-lr-mult", type=float, help="Override the backbone lr multiplier (for printing only)")
     args = ap.parse_args()
     if args.bb_lr_mult is not None:
         configure(bb_lr_mult=args.bb_lr_mult)
 
     rows = describe(args.model)
     total = sum(r["n_params"] for r in rows)
-    print(f"{'分组':<14}{'说明':<14}{'张量数':>7}{'参数量':>10}{'占比':>8}"
-          f"{'lr倍率':>9}{'wd倍率':>9}")
+    print(f"{'group':<14}{'label':<14}{'tensors':>7}{'params':>10}{'share':>8}"
+          f"{'lr_mult':>9}{'wd_mult':>9}")
     for r in rows:
         print(f"{r['group']:<14}{r['label']:<14}{r['n_tensors']:>7}{r['n_params']:>10,}"
               f"{r['n_params']/total*100:>7.1f}%{r['lr_mult']:>9.2f}{r['wd_mult']:>9.2f}")
-    print(f"{'合计':<14}{'':<14}{sum(r['n_tensors'] for r in rows):>7}{total:>10,}")
+    print(f"{'total':<14}{'':<14}{sum(r['n_tensors'] for r in rows):>7}{total:>10,}")
 
 
 if __name__ == "__main__":

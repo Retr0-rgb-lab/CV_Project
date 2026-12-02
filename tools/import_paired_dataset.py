@@ -1,20 +1,24 @@
 #!/usr/bin/env python3
-"""导入"已配对"数据集(如队员整合包), 并从滑窗重叠链里挑出不重叠的子集。
+"""Import an "already paired" dataset (e.g. a merged package from a team member) and pick
+a non-overlapping subset out of the sliding-window chain.
 
-输入目录结构:
-  data/images/<组>/*.jpg
-  data/labels/<组>/*.txt
-  data/pairs/<pair_id>.json     每对含 before/after 与 events
+Input directory layout:
+  data/images/<group>/*.jpg
+  data/labels/<group>/*.txt
+  data/pairs/<pair_id>.json     one file per pair, holding before/after and events
 
-处理:
-  1. 读 pairs/*.json, 取指定前缀(如 P)的主配对集(方向 = 时间递增)
-  2. 用 DP 在滑窗链上挑**不重叠**的子集: 目标优先"只变 0 或 1 个物体"的干净对
-  3. 按本项目规则(τ=0.03)重算每个物体的状态, 不沿用原包的阈值
-  4. 重命名为 {组}_P{nn}_{before|after}_{原名}.jpg 并入库
-  5. 写 collection_log(记录"物理上做了什么") 与配对清单
+Steps:
+  1. Read pairs/*.json and take the main pairing set with the given prefix (e.g. P)
+     (direction = increasing time)
+  2. Use DP on the sliding-window chain to pick a **non-overlapping** subset, preferring
+     "clean" pairs where only 0 or 1 object changed
+  3. Recompute the state of every object with this project's rules (tau=0.03); the
+     threshold of the original package is not reused
+  4. Rename to {group}_P{nn}_{before|after}_{original name}.jpg and import
+  5. Write the collection_log (recording "what was physically done") and the pair list
 
-用法:
-  python3 tools/import_paired_dataset.py --src <解压目录> --prefix P --group HK [--apply]
+Usage:
+  python3 tools/import_paired_dataset.py --src <unpacked dir> --prefix P --group HK [--apply]
 """
 from __future__ import annotations
 
@@ -52,7 +56,7 @@ def read_yolo(path: str) -> dict:
 
 
 def n_changed(a: dict, b: dict) -> int:
-    """两张图之间有几个类别发生了变化(用于挑'干净对')。"""
+    """How many classes changed between the two images (used to pick "clean pairs")."""
     n = 0
     for c in set(a) | set(b):
         if c in a and c in b:
@@ -66,9 +70,9 @@ def n_changed(a: dict, b: dict) -> int:
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--src", required=True, help="含 data/ 的目录")
-    ap.add_argument("--prefix", default="P", help="主配对集前缀")
-    ap.add_argument("--group", default="HK", help="入库后的组名")
+    ap.add_argument("--src", required=True, help="directory containing data/")
+    ap.add_argument("--prefix", default="P", help="prefix of the main pairing set")
+    ap.add_argument("--group", default="HK", help="group name after the import")
     ap.add_argument("--data", default="data")
     ap.add_argument("--apply", action="store_true")
     args = ap.parse_args()
@@ -76,7 +80,7 @@ def main() -> None:
 
     pairs_dir = os.path.join(args.src, "data", "pairs")
     if not os.path.isdir(pairs_dir):
-        raise SystemExit(f"找不到 {pairs_dir}")
+        raise SystemExit(f"cannot find {pairs_dir}")
     allpairs = {}
     for fn in os.listdir(pairs_dir):
         if fn.endswith(".json"):
@@ -86,9 +90,9 @@ def main() -> None:
     ids = sorted([k for k in allpairs if k.startswith(args.prefix)],
                  key=lambda x: int(x[len(args.prefix):]))
     P = [allpairs[k] for k in ids]
-    print(f"主配对集 {args.prefix}: {len(P)} 对")
+    print(f"main pairing set {args.prefix}: {len(P)} pairs")
 
-    # --- 逐对统计变化类数 ---
+    # --- count the changed classes of every pair ---
     sig = []
     for d in P:
         A = read_yolo(os.path.join(args.src, "data", "labels", "original",
@@ -97,7 +101,7 @@ def main() -> None:
                                    d["after"]["image_id"] + ".txt"))
         sig.append(n_changed(A, B))
 
-    # --- DP: 选不重叠子集, 优先干净对 ---
+    # --- DP: pick a non-overlapping subset, preferring clean pairs ---
     N = len(P)
     best = [None] * (N + 1)
     best[N] = (0, 0, ())
@@ -110,21 +114,21 @@ def main() -> None:
             cand = (w, 1, (i,))
         best[i] = cand if (cand[0], cand[1]) > (a[0], a[1]) else a
     sel = list(best[0][2])
-    print(f"DP 选中 {len(sel)} 对(不重叠), 其中干净对 {sum(1 for i in sel if sig[i] <= 1)}")
+    print(f"DP selected {len(sel)} non-overlapping pairs, clean pairs {sum(1 for i in sel if sig[i] <= 1)}")
 
-    # --- 覆盖与重复检查 ---
+    # --- coverage and duplicate check ---
     used_imgs, dup = [], 0
     for i in sel:
         used_imgs += [P[i]["before"]["image_id"], P[i]["after"]["image_id"]]
-    print(f"覆盖图像 {len(set(used_imgs))} 张, 引用 {len(used_imgs)} 次, "
-          f"重叠 {len(used_imgs) - len(set(used_imgs))} -> "
-          f"{'无重叠 ✓' if len(used_imgs) == len(set(used_imgs)) else '有重叠 ✗'}")
+    print(f"covered images {len(set(used_imgs))}, referenced {len(used_imgs)} times, "
+          f"overlapping {len(used_imgs) - len(set(used_imgs))} -> "
+          f"{'no overlap OK' if len(used_imgs) == len(set(used_imgs)) else 'overlap FAIL'}")
 
     if not args.apply:
-        print("(检查模式, 未写入)")
+        print("(check mode, nothing written)")
         return
 
-    # --- 入库 ---
+    # --- import ---
     img_out = os.path.join(args.data, "images", args.group)
     lab_out = os.path.join(args.data, "labels", args.group)
     os.makedirs(img_out, exist_ok=True)
@@ -150,7 +154,7 @@ def main() -> None:
             rec[side] = new_base + ".jpg"
         pair_rows.append({"pair_id": pid, "group": args.group,
                           "before": rec["before"], "after": rec["after"]})
-        # 物理变化: 哪些类别变了
+        # Physical change: which classes changed
         A = read_yolo(os.path.join(args.src, "data", "labels", "original",
                                    d["before"]["image_id"] + ".txt"))
         B = read_yolo(os.path.join(args.src, "data", "labels", "original",
@@ -172,10 +176,10 @@ def main() -> None:
         for pid, ch in log_rows:
             f.write(f"{pid},{ch},从队员整合包导入(滑窗链去重叠后)\n")
 
-    print(f"\n入库 {len(sel)} 对 -> {img_out}")
-    print("  干净对(0或1类变):", sum(1 for i in sel if sig[i] <= 1))
-    print("  变动类数分布:", dict(sorted(Counter(sig[i] for i in sel).items())))
-    print("  collection_log.csv 已追加")
+    print(f"\nimported {len(sel)} pairs -> {img_out}")
+    print("  clean pairs (0 or 1 class changed):", sum(1 for i in sel if sig[i] <= 1))
+    print("  distribution of the number of changed classes:", dict(sorted(Counter(sig[i] for i in sel).items())))
+    print("  collection_log.csv appended")
 
 
 if __name__ == "__main__":

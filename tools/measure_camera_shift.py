@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""相机位移的直接测量: 用背景纹理(桌布图案/贴纸/木纹)做图像配准。
+"""Direct measurement of the camera shift: image registration on the background texture (desk cover pattern / stickers / wood grain).
 
-对每个 pair:
-  1. 从 before 图取若干块"背景"区域(画面角落, 避开物体)
-  2. 在 after 图中用 FFT 归一化互相关找每块的最佳匹配偏移
-  3. 各块偏移的中位数 = 相机位移量
+For each pair:
+  1. Take several "background" patches from the before image (image corners, away from the objects)
+  2. Find the best matching offset of each patch in the after image with FFT normalized cross-correlation
+  3. The median of the per-patch offsets = the camera shift
 
-偏移接近 0 -> 相机固定(合规); 偏移显著 -> 相机动了(违反 Fixed camera 要求)。
+An offset near 0 -> the camera was fixed (compliant); a significant offset -> the camera moved (violates the Fixed camera requirement).
 """
 from __future__ import annotations
 
@@ -24,7 +24,7 @@ from measure_moves import ncc_map
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
-# 每组挑的背景块(避开物体的角落), 格式: (x, y, w, h)
+# Background patches picked per group (corners, away from the objects), format: (x, y, w, h)
 PATCHES = {
     "G": [(40, 40, 420, 420), (40, 2450, 420, 420)],
     "HK": [(40, 40, 420, 420), (40, 2350, 420, 420)],
@@ -44,7 +44,7 @@ def shift_of(before_path, after_path, patches, max_shift=260):
         if py + ph > b.shape[0] or px + pw > b.shape[1]:
             continue
         T = b[py:py + ph, px:px + pw]
-        if T.std() < 3:          # 无纹理, 不可靠
+        if T.std() < 3:          # no texture, unreliable
             continue
         ncc = ncc_map(a, T)
         ys, xs = np.mgrid[0:ncc.shape[0], 0:ncc.shape[1]]
@@ -84,19 +84,19 @@ def main() -> None:
         if i % 20 == 0:
             print(f"  [{i}/{len(pairs)}]", flush=True)
 
-    print("\n=== 相机位移 (背景纹理配准) ===")
+    print("\n=== Camera shift (background texture registration) ===")
     import collections
     for g in gs:
         v = [r for r in out if r["group"] == g]
         if not v:
             continue
         sh = sorted(r["shift_px"] for r in v)
-        print(f"  {g:4s} {len(v):2d} 对  位移中位 {sh[len(sh)//2]:6.1f}px  最大 {max(sh):6.1f}px  "
-              f">20px 的有 {sum(1 for x in sh if x > 20)} 对")
+        print(f"  {g:4s} {len(v):2d} pairs  median shift {sh[len(sh)//2]:6.1f}px  max {max(sh):6.1f}px  "
+              f"{sum(1 for x in sh if x > 20)} pairs above 20px")
     bad = [r for r in out if r["shift_px"] > 20]
-    print(f"\n=== 判定相机移动 (>20px): {len(bad)} 对 ===")
+    print(f"\n=== Pairs judged as camera movement (>20px): {len(bad)} ===")
     for r in sorted(bad, key=lambda r: -r["shift_px"]):
-        print(f"  {r['pair_id']:10s} 位移 {r['shift_px']:6.1f}px  (dx={r['dx']:+.0f}, dy={r['dy']:+.0f}, ncc={r['ncc']:.3f})")
+        print(f"  {r['pair_id']:10s} shift {r['shift_px']:6.1f}px  (dx={r['dx']:+.0f}, dy={r['dy']:+.0f}, ncc={r['ncc']:.3f})")
     os.makedirs(os.path.dirname(args.out), exist_ok=True)
     with open(args.out, "w", encoding="utf-8") as f:
         json.dump(out, f, ensure_ascii=False, indent=1)

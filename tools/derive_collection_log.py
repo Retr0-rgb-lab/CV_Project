@@ -1,10 +1,12 @@
 #!/usr/bin/env python3
-"""从标注框自动推导采集日志(每个 pair 里哪些类别发生了变化), 并追加进 collection_log.csv。
+"""Derive the collection log automatically from the annotation boxes (which classes changed
+in each pair) and append it to collection_log.csv.
 
-判据(与标签噪声无关, 只用物体间的相对关系):
-  对每个 pair, 取所有"两图都有"的类别的 d, 算中位数 m;
-  变化类 = d > max(0.006, 2.5 * m) 的类别。
-  中位数同时充当"相机是否移动"的判据: m 很大说明整幅画面在动。
+Criterion (independent of label noise, it only uses the relative relation between objects):
+  for each pair take the d of all classes present in both images and compute the median m;
+  a changed class is one with d > max(0.006, 2.5 * m).
+  The median doubles as the criterion for "did the camera move": a large m means the whole
+  frame is moving.
 """
 from __future__ import annotations
 
@@ -22,7 +24,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 
 def pair_displacements(before_lab, after_lab, aspect):
-    """返回 {class: d}"""
+    """Returns {class: d}"""
     out = {}
     for c in set(before_lab) & set(after_lab):
         dx = after_lab[c][0]["cx"] - before_lab[c][0]["cx"]
@@ -51,7 +53,7 @@ def main() -> None:
             existing = {r["pair_id"] for r in csv.DictReader(f)}
 
     rows = []
-    print(f"推导 {len(pairs)} 个 pair 的采集日志")
+    print(f"deriving the collection log of {len(pairs)} pairs")
     for p in pairs:
         if p["pair_id"] in existing:
             continue
@@ -67,22 +69,22 @@ def main() -> None:
         else:
             m = 0.0
             changed = []
-        # 新增/移除的类别也算"发生了变化"
+        # Added / removed classes also count as "changed"
         for c in set(A) - set(B):
             changed.append(c)
         for c in set(B) - set(A):
             changed.append(c)
         ch = ";".join(sorted({CLASS_CN[c] for c in changed}))
         rows.append((p["pair_id"], ch, f"自动推导(相机残差中位 {m:.4f})"))
-        print(f"  {p['pair_id']:9s} 变化: {ch or '无'}   [相机残差中位 {m:.4f}]")
+        print(f"  {p['pair_id']:9s} changed: {ch or 'none'}   [camera residual median {m:.4f}]")
 
     if not args.apply:
-        print("(检查模式, 未写入)")
+        print("(check mode, nothing written)")
         return
     with open(args.log, "a", encoding="utf-8") as f:
         for pid, ch, note in rows:
             f.write(f"{pid},{ch},{note}\n")
-    print(f"\n追加 {len(rows)} 行 -> {args.log}")
+    print(f"\nappended {len(rows)} rows -> {args.log}")
 
 
 if __name__ == "__main__":

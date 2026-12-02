@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
-"""精确测量每个 pair 中移动物体的位移。
+"""Precisely measure the displacement of the moved object in each pair.
 
-  1. 差分 -> 变化区域
-  2. 区域内按梯度差分离 旧轮廓(gB>gA) 与 新轮廓(gA>gB)
-  3. 以旧轮廓包围盒为模板, 用 FFT 归一化互相关 在 after 图中定位 -> 平移向量
-  4. 局部精搜(全分辨率) -> d = 位移 / sqrt(W^2+H^2)
+  1. Difference -> change regions
+  2. Inside each region, split the old outline (gB>gA) from the new outline (gA>gB)
+  3. Use the bounding box of the old outline as a template and locate it in the after image with
+     FFT normalized cross-correlation -> translation vector
+  4. Local fine search (full resolution) -> d = displacement / sqrt(W^2+H^2)
 
-输出: analysis/moves.json
+Output: analysis/moves.json
 """
 from __future__ import annotations
 
@@ -24,24 +25,24 @@ COARSE = 4
 
 
 def integral(img: np.ndarray) -> np.ndarray:
-    """前缀和, 形状 (H+1, W+1)。"""
+    """Prefix sum, shape (H+1, W+1)."""
     P = np.zeros((img.shape[0] + 1, img.shape[1] + 1))
     P[1:, 1:] = img.cumsum(axis=0).cumsum(axis=1)
     return P
 
 
 def window_sum(ii: np.ndarray, th: int, tw: int) -> np.ndarray:
-    """所有 th x tw 窗口的和, 结果形状 (H-th+1, W-tw+1)。"""
+    """Sum over all th x tw windows, result shape (H-th+1, W-tw+1)."""
     return ii[th:, tw:] - ii[:-th, tw:] - ii[th:, :-tw] + ii[:-th, :-tw]
 
 
 def ncc_map(img: np.ndarray, tmpl: np.ndarray) -> np.ndarray:
-    """归一化互相关图: ncc_map[y, x] = img[y:y+th, x:x+tw] 与 tmpl 的相似度。"""
+    """Normalized cross-correlation map: ncc_map[y, x] = similarity between img[y:y+th, x:x+tw] and tmpl."""
     H, W = img.shape
     th, tw = tmpl.shape
     F = np.fft.rfft2(img, s=(H, W))
     T = np.fft.rfft2(tmpl[::-1, ::-1], s=(H, W))
-    # 原始相关图的峰值对应"模板右下角"位置, 整体平移 (th-1, tw-1) 使其对齐"左上角"
+    # The peak of the raw correlation map corresponds to the "bottom-right corner of the template" position, so shift the whole map by (th-1, tw-1) to align it with the "top-left corner"
     corr = np.fft.irfft2(F * T, s=(H, W))[th - 1: H, tw - 1: W]
     i1 = integral(img)
     i2 = integral(img.astype(np.float64) ** 2)
@@ -108,7 +109,7 @@ def analyze_pair(pair):
                 continue
             tmpl_full = bg[ty1:ty2, tx1:tx2].copy()
 
-            # 搜索范围: 旧轮廓与新轮廓的并集, 外扩 250px
+            # Search range: the union of the old and new outlines, expanded by 250px
             sy1 = max(0, min(y1, int(ny.min())) - 250); sy2 = min(H, max(y2, int(ny.max())) + 250)
             sx1 = max(0, min(x1, int(nx.min())) - 250); sx2 = min(W, max(x2, int(nx.max())) + 250)
 

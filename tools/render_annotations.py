@@ -1,11 +1,13 @@
 #!/usr/bin/env python3
-"""渲染标注可视化。
+"""Render the annotation visualizations.
 
-产物:
-  annotated/<组>/<图>.jpg      每张原图一张, 带类别框与类别名
-  figures/pairs/<pair>.jpg     每对一张: before|after 并排 + 对应关系连线 + 状态标注
+Products:
+  annotated/<group>/<image>.jpg  one per source image, with class boxes and class names
+  figures/pairs/<pair>.jpg       one per pair: before|after side by side + correspondence
+                                 lines + state annotation
 
-依赖 annotations/boxes.json (框的真源) 与 tools/dataset_format.py
+Depends on annotations/boxes.json (the source of truth for the boxes) and
+tools/dataset_format.py
 """
 from __future__ import annotations
 
@@ -102,7 +104,7 @@ def draw_pair(pair, events, boxes, out_path, scale=0.34):
         d.rectangle([ox + 6, IMG_Y + 6, ox + 16 + tw, IMG_Y + 56], fill=(0, 0, 0))
         d.text((ox + 12, IMG_Y + 10), side, fill=(200, 220, 255), font=F_TITLE)
 
-    # 对应关系连线
+    # correspondence lines
     for e in events:
         cls = e["class"]
         c = COLORS.get(cls, (200, 200, 200))
@@ -117,7 +119,7 @@ def draw_pair(pair, events, boxes, out_path, scale=0.34):
     d.text((14, TITLE_Y), f'{pair["pair_id"]}   split={SPLIT_BY_GROUP.get(pair["group"],"")}   tau={TAU}',
            fill=(255, 225, 90), font=F_TITLE)
 
-    # 图例: 色块=类别, 文字=类别+状态+d
+    # legend: colour block = class, text = class + state + d
     y = LEG_Y
     for e in events:
         cls = e["class"]
@@ -142,7 +144,7 @@ def main() -> None:
     pairs = build_pairs(args.data)
     boxes = load_yolo_labels(args.data)
     if not boxes:
-        raise SystemExit(f"{args.data}/labels 下没有标签")
+        raise SystemExit(f"{args.data}/labels has no labels")
     labeled = set(boxes)
     pairs = [p for p in pairs if p["before"] in labeled and p["after"] in labeled]
     events = match_and_classify(pairs, boxes)
@@ -162,9 +164,9 @@ def main() -> None:
         out = os.path.join(args.out, "figures", "pairs", f'{p["pair_id"]}.jpg')
         draw_pair(p, by_pair.get(p["pair_id"], []), boxes, out)
         n_pair += 1
-    print(f"渲染 {n_img} 张单图标注, {n_pair} 张 pair 对照图")
-    print(f"  单图: {args.out}/annotated/<组>/<图>.jpg")
-    print(f"  对照: {args.out}/figures/pairs/<pair>.jpg")
+    print(f"rendered {n_img} single-image annotations and {n_pair} pair comparison figures")
+    print(f"  single images: {args.out}/annotated/<group>/<image>.jpg")
+    print(f"  comparison: {args.out}/figures/pairs/<pair>.jpg")
 
 
 if __name__ == "__main__":

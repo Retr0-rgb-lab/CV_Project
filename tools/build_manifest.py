@@ -1,21 +1,23 @@
 #!/usr/bin/env python3
-"""从已归档的 run 目录重建 manifest.json —— 训练进程被中断时补档案用。
+"""Rebuild manifest.json from an archived run directory - used to backfill the record when the training was interrupted.
 
-用途
+Purpose
 ----
-`run_experiment.py` 在训练与评测**全部跑完**后才写 manifest.json。若中途被
-看门狗停掉(或会话中断), run 目录里就只有 args.yaml / results.csv, 缺少
-"这次跑的是哪组超参、在什么环境跑的"这份固化记录。
+`run_experiment.py` writes manifest.json only after training **and** evaluation have
+fully finished. If it is interrupted in between (stopped by the watchdog, or the session
+drops), the run directory only holds args.yaml / results.csv and lacks the frozen record
+of "which hyperparameter set was this run using, and in which environment".
 
-本脚本从归档里已有的 args.yaml + results.csv 反推出等价的 manifest,
-字段与 run_experiment.py 写出的保持一致, 便于横向对比时统一读取。
+This script reconstructs an equivalent manifest from the args.yaml + results.csv already
+present in the archive; the fields stay consistent with what run_experiment.py writes, so
+a cross-comparison can read them uniformly.
 
-输入 / 输出
+Input / Output
 -----------
-输入 : --run  run 目录(含 stage1/ stage2/ 与各自的 args.yaml、results.csv)
-输出 : <run>/manifest.json
+Input : --run  run directory (holding stage1/ stage2/ with their args.yaml and results.csv)
+Output : <run>/manifest.json
 
-示例
+Examples
 ----
     python3 tools/build_manifest.py --run analysis/runs/retr0/baseline__20261201-162557
 """
@@ -41,7 +43,7 @@ def git(*args: str) -> str:
 
 
 def read_args_yaml(path: str) -> dict:
-    """极简 YAML 读取 —— args.yaml 是 ultralytics 写的扁平 key: value。"""
+    """Minimal YAML reader - args.yaml is a flat key: value file written by ultralytics."""
     out = {}
     if not os.path.exists(path):
         return out
@@ -65,10 +67,11 @@ def read_args_yaml(path: str) -> dict:
 
 
 def last_row_time(results_csv: str) -> float:
-    """取 results.csv **最后一行**的 time 列 = 该阶段的总训练耗时。
+    """Take the time column of the **last row** of results.csv = the total training time of that stage.
 
-    注意: 不能用最佳行的 time —— 那是"跑到最佳 epoch 时"的时间,
-    early stopping 提前结束时两者不等(实测 stage2: 最佳行 205.5s, 总耗时 376.5s)。
+    Note: do not use the time of the best row - that is the time "when the best epoch was
+    reached"; the two differ when early stopping ends the training early
+    (measured stage2: best row 205.5s, total 376.5s).
     """
     if not os.path.exists(results_csv):
         return 0.0
@@ -83,7 +86,7 @@ def last_row_time(results_csv: str) -> float:
 
 
 def best_row(results_csv: str) -> dict:
-    """取 mAP50-95 最大的一行。"""
+    """Take the row with the largest mAP50-95."""
     if not os.path.exists(results_csv):
         return {}
     with open(results_csv, encoding="utf-8") as f:
@@ -110,10 +113,10 @@ def best_row(results_csv: str) -> dict:
 
 
 def main() -> None:
-    ap = argparse.ArgumentParser(description="从归档重建 manifest.json")
-    ap.add_argument("--run", required=True, help="run 目录")
-    ap.add_argument("--member", default="", help="成员标识(默认从目录名推断)")
-    ap.add_argument("--arm", default="", help="实验臂名(默认从目录名推断)")
+    ap = argparse.ArgumentParser(description="Rebuild manifest.json from an archive")
+    ap.add_argument("--run", required=True, help="run directory")
+    ap.add_argument("--member", default="", help="Member identifier (inferred from the directory name by default)")
+    ap.add_argument("--arm", default="", help="Experiment arm name (inferred from the directory name by default)")
     args = ap.parse_args()
 
     run = os.path.abspath(args.run)
@@ -140,7 +143,7 @@ def main() -> None:
         "arm": arm,
         "member": member,
         "reconstructed": True,
-        "note": "由 tools/build_manifest.py 从归档重建(原训练进程被看门狗中断, 未能写出 manifest)",
+        "note": "rebuilt by tools/build_manifest.py from the archive (the original training process was interrupted by the watchdog and could not write the manifest)",
         "rebuilt_at": datetime.now().isoformat(timespec="seconds"),
         "env": {
             "python": sys.version.split()[0],
@@ -166,8 +169,8 @@ def main() -> None:
     out = os.path.join(run, "manifest.json")
     with open(out, "w", encoding="utf-8") as f:
         json.dump(manifest, f, ensure_ascii=False, indent=1)
-    print(f"manifest 已重建: {os.path.relpath(out, REPO)}")
-    print(f"  阶段: {[s['stage'] for s in stages]}")
+    print(f"manifest rebuilt: {os.path.relpath(out, REPO)}")
+    print(f"  stages: {[s['stage'] for s in stages]}")
     for s in stages:
         b = s["best"]
         print(f"  {s['stage']}: epochs={b.get('epochs_run')} "

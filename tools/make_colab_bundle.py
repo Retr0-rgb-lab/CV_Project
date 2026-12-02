@@ -1,21 +1,25 @@
 #!/usr/bin/env python3
-"""DeskCheck Colab 训练包打包器 —— 把本地训练所需的东西打成 zip, 供 Colab 下载。
+"""DeskCheck Colab training bundle packer - zips everything needed for the local training so that Colab can download it.
 
-为什么分两个包
+Why two bundles
 --------------
-- `code` 包: tools/ + models/ + splits/ + data.yaml, 约 7MB, **代码一改就重打**, 快。
-- `data` 包: data/images + data/labels, 约 733MB, 数据不变时只打一次。
+- `code` bundle: tools/ + models/ + splits/ + data.yaml, about 7MB, **repacked whenever the
+  code changes**, so it is fast.
+- `data` bundle: data/images + data/labels, about 733MB, packed once while the data does not
+  change.
 
-两个包里所有绝对路径都改写成 `--root` 指定的目标路径(Colab 里是 /content/deskcheck)。
-这样 Colab 端解压后, splits/*.txt 与 data.yaml 里的路径直接可用, 不需要再跑
-`make_splits.py` 重新生成(那会引入与本地不同的随机切分, 破坏横向对比)。
+In both bundles every absolute path is rewritten to the target path given by --root (in
+Colab it is /content/deskcheck). That way, after the unzip on the Colab side the paths in
+splits/*.txt and data.yaml work directly, with no need to run `make_splits.py` again
+(that would introduce a different random split than the local one and break the
+cross-comparison).
 
-输入 / 输出
+Input / Output
 -----------
-输入 : --repo 仓库根; --data 数据目录; --out 输出目录; --root 包内目标路径
-输出 : <out>/deskcheck_code.zip 与 <out>/deskcheck_data.zip, 并打印 sha256
+Input : --repo repository root; --data data directory; --out output directory; --root target path inside the bundle
+Output : <out>/deskcheck_code.zip and <out>/deskcheck_data.zip, plus a printed sha256
 
-示例
+Examples
 ----
     python3 tools/make_colab_bundle.py --out dist/colab --root /content/deskcheck
 """
@@ -30,7 +34,8 @@ import zipfile
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
-# 旧路径 -> 新路径。旧路径是本地仓库的绝对路径, 打包时统一替换成 --root。
+# Old path -> new path. The old path is the absolute path of the local repository; at
+# packing time it is uniformly replaced by --root.
 OLD_DATA = "/mnt/e/College_Projects/CV/data"
 
 
@@ -43,12 +48,12 @@ def sha256(path: str) -> str:
 
 
 def rewrite_text(text: str, old_root: str, new_root: str) -> str:
-    """把文本里的旧根路径换成新根路径。"""
+    """Replace the old root path inside the text with the new root path."""
     return text.replace(old_root, new_root)
 
 
 def build_code_zip(repo: str, out_zip: str, root: str) -> None:
-    """打包 tools/ + models/ + splits/ + data.yaml。"""
+    """Pack tools/ + models/ + splits/ + data.yaml."""
     with zipfile.ZipFile(out_zip, "w", zipfile.ZIP_DEFLATED, compresslevel=6) as z:
         # tools/*.py
         tools_dir = os.path.join(repo, "tools")
@@ -62,13 +67,13 @@ def build_code_zip(repo: str, out_zip: str, root: str) -> None:
             for name in sorted(os.listdir(models_dir)):
                 if name.endswith(".pt"):
                     z.write(os.path.join(models_dir, name), arcname=f"deskcheck/models/{name}")
-        # colab/*.sh —— Colab 端一键脚本
+        # colab/*.sh - one-click script for the Colab side
         colab_dir = os.path.join(repo, "colab")
         if os.path.isdir(colab_dir):
             for name in sorted(os.listdir(colab_dir)):
                 if name.endswith(".sh"):
                     z.write(os.path.join(colab_dir, name), arcname=f"deskcheck/colab/{name}")
-        # splits/*.txt + split.csv —— 路径改写
+        # splits/*.txt + split.csv - path rewriting
         splits_dir = os.path.join(repo, "splits")
         for name in sorted(os.listdir(splits_dir)):
             if not (name.endswith(".txt") or name.endswith(".csv")):
@@ -80,22 +85,22 @@ def build_code_zip(repo: str, out_zip: str, root: str) -> None:
                 z.writestr(f"deskcheck/splits/{name}", body)
             else:
                 z.write(src, arcname=f"deskcheck/splits/{name}")
-        # data.yaml —— 路径改写
+        # data.yaml - path rewriting
         with open(os.path.join(repo, "data.yaml"), encoding="utf-8") as f:
             body = rewrite_text(f.read(), OLD_DATA, f"{root}/data")
         body = body.replace("train: ../splits/train.txt", f"train: {root}/splits/train.txt")
         body = body.replace("val: ../splits/val.txt", f"val: {root}/splits/val.txt")
         body = body.replace("test: ../splits/test.txt", f"test: {root}/splits/test.txt")
         z.writestr("deskcheck/data.yaml", body)
-        # 说明文件
-        z.writestr("deskcheck/CODE_README.txt",                   "DeskCheck 训练代码包\n"
-                   f"目标根路径: {root}\n"
-                   "解压到 /content 后, 工作目录是 /content/deskcheck\n"
-                   "运行: python3 tools/run_experiment.py --arm baseline --member <你的名字>\n")
+        # readme file
+        z.writestr("deskcheck/CODE_README.txt",                   "DeskCheck training code bundle\n"
+                   f"target root: {root}\n"
+                   "after unzipping into /content, the working directory is /content/deskcheck\n"
+                   "run: python3 tools/run_experiment.py --arm baseline --member <your-name>\n")
 
 
 def build_data_zip(data_dir: str, out_zip: str) -> None:
-    """打包 data/images + data/labels。JPEG 本身已压缩, 用 ZIP_STORED 最快。"""
+    """Pack data/images + data/labels. JPEG is already compressed, so ZIP_STORED is the fastest."""
     with zipfile.ZipFile(out_zip, "w", zipfile.ZIP_STORED) as z:
         for sub in ("images", "labels"):
             base = os.path.join(data_dir, sub)
@@ -109,15 +114,15 @@ def build_data_zip(data_dir: str, out_zip: str) -> None:
 
 
 def main() -> None:
-    ap = argparse.ArgumentParser(description="打包 Colab 训练用的 zip")
-    ap.add_argument("--repo", default=REPO, help="仓库根目录")
-    ap.add_argument("--data", default=None, help="数据目录(默认 <repo>/data)")
+    ap = argparse.ArgumentParser(description="Pack the zip files used for the Colab training")
+    ap.add_argument("--repo", default=REPO, help="Repository root directory")
+    ap.add_argument("--data", default=None, help="Data directory (default: <repo>/data)")
     ap.add_argument("--out", default=os.path.join(REPO, "dist", "colab"),
-                    help="输出目录")
+                    help="Output directory")
     ap.add_argument("--root", default="/content/deskcheck",
-                    help="包内目标根路径(Colab 里是 /content/deskcheck)")
+                    help="Target root path inside the bundle (in Colab it is /content/deskcheck)")
     ap.add_argument("--only", choices=["code", "data", "both"], default="both",
-                    help="只打哪部分")
+                    help="Which part to pack")
     args = ap.parse_args()
 
     data_dir = args.data or os.path.join(args.repo, "data")
@@ -126,14 +131,14 @@ def main() -> None:
     if args.only in ("code", "both"):
         out = os.path.join(args.out, "deskcheck_code.zip")
         build_code_zip(args.repo, out, args.root)
-        print(f"代码包: {out}  {os.path.getsize(out)/1e6:.1f} MB  sha256={sha256(out)[:16]}")
+        print(f"code bundle: {out}  {os.path.getsize(out)/1e6:.1f} MB  sha256={sha256(out)[:16]}")
 
     if args.only in ("data", "both"):
         out = os.path.join(args.out, "deskcheck_data.zip")
         build_data_zip(data_dir, out)
-        print(f"数据包: {out}  {os.path.getsize(out)/1e6:.1f} MB  sha256={sha256(out)[:16]}")
+        print(f"data bundle: {out}  {os.path.getsize(out)/1e6:.1f} MB  sha256={sha256(out)[:16]}")
 
-    # 供 Colab 校验完整性的小文件
+    # small file for Colab to verify the integrity
     with open(os.path.join(args.out, "SHA256SUMS.txt"), "w", encoding="utf-8") as f:
         for name in ("deskcheck_code.zip", "deskcheck_data.zip"):
             p = os.path.join(args.out, name)

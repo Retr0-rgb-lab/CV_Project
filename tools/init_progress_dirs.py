@@ -1,3 +1,29 @@
+#!/usr/bin/env python3
+"""Create the per-task progress directories and their README skeletons.
+
+Purpose
+--------
+Scaffold `docs/progress/task1..task6/` with a README that lists the expected
+records for each course task, plus a top-level index.
+
+Safety
+------
+The per-task READMEs are **hand-maintained** afterwards (checkboxes are ticked
+and the records table is appended to by hand). This script therefore NEVER
+overwrites an existing README unless `--force` is given. An earlier version
+wrote unconditionally, which silently wiped the task records.
+
+Usage
+-----
+    python3 tools/init_progress_dirs.py            # create missing files only
+    python3 tools/init_progress_dirs.py --force    # regenerate (destructive!)
+    python3 tools/init_progress_dirs.py --dry-run  # show what would be created
+
+Inputs : none (the scaffold content is defined in TASKS below).
+Outputs: docs/progress/README.md
+         docs/progress/taskN/README.md  (N = 1..6)
+"""
+import argparse
 import os
 
 TASKS = {
@@ -48,23 +74,55 @@ INDEX = [
     "| 目录 | Task | 英文名 |", "| --- | --- | --- |",
 ]
 
-for d, (zh, en, items) in TASKS.items():
-    os.makedirs(f"docs/progress/{d}", exist_ok=True)
-    body = [f"# Task {d[-1]} — {zh}", "", f"课程要求：{en}", "", "## 记录清单", ""]
-    body += [f"- [ ] {it}" for it in items]
-    body += ["", "## 记录", "",
-             "<!-- 在此按 <日期>-<主题>.md 追加记录文件，并在此列表出 -->", "",
-             "| 日期 | 主题 | 文件 | 结论摘要 |", "| --- | --- | --- | --- |", ""]
-    with open(f"docs/progress/{d}/README.md", "w", encoding="utf-8") as f:
-        f.write("\n".join(body))
-    INDEX.append(f"| `{d}/` | Task {d[-1]} | {en} |")
 
-INDEX += ["", "## 三方分工对应的记录位置", "",
-          "三位成员共用数据集与规则、各自训练模型、最后共用 Application 并做对比评估。",
-          "因此建议在每个 task 目录下按成员分子目录（如 `task2/memberA/`）：",
-          "个人独立部分（训练配置、模型、Application 分支）记在个人子目录；",
-          "共享部分（数据集、规则、评测、对比分析）记在 task 目录根部。", ""]
+def write_if_allowed(path: str, content: str, force: bool, dry_run: bool) -> str:
+    """Write `content` to `path` unless the file exists and `force` is False."""
+    if os.path.exists(path) and not force:
+        return "kept"
+    if dry_run:
+        return "would write"
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, "w", encoding="utf-8") as f:
+        f.write(content)
+    return "written"
 
-with open("docs/progress/README.md", "w", encoding="utf-8") as f:
-    f.write("\n".join(INDEX))
-print("已创建:", " ".join(TASKS))
+
+def main() -> None:
+    ap = argparse.ArgumentParser(description="Create docs/progress/taskN scaffolding")
+    ap.add_argument("--force", action="store_true",
+                    help="overwrite existing READMEs (DESTRUCTIVE: wipes the "
+                         "hand-maintained checklists and records table)")
+    ap.add_argument("--dry-run", action="store_true", help="show what would be written")
+    args = ap.parse_args()
+
+    index = list(INDEX)
+    created, kept = [], []
+    for d, (zh, en, items) in TASKS.items():
+        os.makedirs(f"docs/progress/{d}", exist_ok=True)
+        path = f"docs/progress/{d}/README.md"
+        body = [f"# Task {d[-1]} — {zh}", "", f"课程要求：{en}", "", "## 记录清单", ""]
+        body += [f"- [ ] {it}" for it in items]
+        body += ["", "## 记录", "",
+                 "<!-- 在此按 <日期>-<主题>.md 追加记录文件，并在此列表出 -->", "",
+                 "| 日期 | 主题 | 文件 | 结论摘要 |", "| --- | --- | --- | --- |", ""]
+        status = write_if_allowed(path, "\n".join(body), args.force, args.dry_run)
+        (created if status != "kept" else kept).append(f"{d}/{status}")
+        index.append(f"| `{d}/` | Task {d[-1]} | {en} |")
+
+    index += ["", "## 三方分工对应的记录位置", "",
+              "三位成员共用数据集与规则、各自训练模型、最后共用 Application 并做对比评估。",
+              "因此建议在每个 task 目录下按成员分子目录（如 `task2/memberA/`）：",
+              "个人独立部分（训练配置、模型、Application 分支）记在个人子目录；",
+              "共享部分（数据集、规则、评测、对比分析）记在 task 目录根部。", ""]
+
+    idx_path = "docs/progress/README.md"
+    status = write_if_allowed(idx_path, "\n".join(index), args.force, args.dry_run)
+    (created if status != "kept" else kept).append(f"README.md/{status}")
+
+    print("Created:", " ".join(created) if created else "(nothing new)")
+    if kept:
+        print("Kept (already exists, use --force to overwrite):", " ".join(kept))
+
+
+if __name__ == "__main__":
+    main()

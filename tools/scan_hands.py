@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""逐帧筛除"人手入镜"的画面(肤色分割 + YOLO person 类, 两条路径取并集)。
+"""Screen frame by frame for images with a hand in frame (skin-tone segmentation + the YOLO person class, the union of both paths).
 
-肤色门槛标定(本组桌面为浅木色, 本身就是暖色):
-  桌面 S ≈ 76,  肤色 S ≈ 124  -> 取 S >= 100 可有效区分
+Skin-tone threshold calibration (this group's desk is light wood, which is warm in itself):
+  desk S ~ 76,  skin S ~ 124  -> taking S >= 100 separates them effectively
 
-输出:
-  analysis/handscan.json   每张图的判定明细
-  analysis/hand_flagged.txt 被判为有人手的图名
+Outputs:
+  analysis/handscan.json   per-image decision details
+  analysis/hand_flagged.txt file names judged to contain a hand
 """
 from __future__ import annotations
 
@@ -61,7 +61,7 @@ def skin_ratio(im: Image.Image):
 
 
 def yolo_person(im_path: str, model="models/yolov8n.pt", imgsz=1600, conf=0.25):
-    """用 ultralytics 检测 person 类。返回 [(conf, bbox), ...]"""
+    """Detect the person class with ultralytics. Returns [(conf, bbox), ...]"""
     try:
         code = (
             "import sys,json;from ultralytics import YOLO;"
@@ -76,7 +76,7 @@ def yolo_person(im_path: str, model="models/yolov8n.pt", imgsz=1600, conf=0.25):
             return []
         return json.loads(out.stdout.strip().splitlines()[-1]) if out.stdout.strip() else []
     except Exception as e:
-        print("  YOLO 失败:", e)
+        print("  YOLO failed:", e)
         return []
 
 
@@ -92,7 +92,7 @@ def main() -> None:
 
     gdir = os.path.join(args.data, "images", args.group)
     files = sorted(os.listdir(gdir))
-    print(f"扫描 {args.group}: {len(files)} 张")
+    print(f"Scanning {args.group}: {len(files)} images")
 
     results = []
     for i, fn in enumerate(files, 1):
@@ -117,13 +117,13 @@ def main() -> None:
             print(f"  [{i}/{len(files)}]", flush=True)
 
     results.sort(key=lambda r: -r["skin_ratio"])
-    print("\n肤色面积 TOP 15:")
+    print("\nTop 15 by skin area:")
     for r in results[:15]:
         print(f"  {r['skin_ratio']*100:6.3f}%  {r['skin_area_px']:>9d}px  "
               f"person={len(r['person'])}  {'FLAG' if r['flagged'] else '    '}  {r['file']}")
 
     flagged = [r for r in results if r["flagged"]]
-    print(f"\n判定有人手/人的画面: {len(flagged)} 张")
+    print(f"\nImages judged to contain a hand or a person: {len(flagged)}")
     for r in flagged:
         print(f"   {r['file']}  skin={r['skin_ratio']*100:.3f}% person={r['person']}")
 

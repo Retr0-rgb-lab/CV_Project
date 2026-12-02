@@ -1,21 +1,23 @@
 #!/usr/bin/env python3
-"""DeskCheck 数据集格式定义（单一真源）。
+"""DeskCheck dataset format definitions (single source of truth).
 
-设计原则
---------
-1. **框是唯一需要人工/模型产出的东西**。其余（状态、d、配对、切分、渲染）全部由脚本派生。
-2. **标注与预测用同一套 schema**。人工画的框和检测器出的框写入同一个 boxes.json，
-   下游流程完全一致 —— 这正是规范要求的
-   "Apply the same definitions to annotations, predictions, evaluation and application output"。
+Design principles
+-----------------
+1. **The bounding box is the only thing a human or model has to produce.** Everything
+   else (state, d, pairing, splitting, rendering) is derived by scripts.
+2. **Annotations and predictions use the same schema.** Human-drawn boxes and detector
+   boxes are written into the same boxes.json, so the downstream pipeline is identical --
+   which is exactly what the spec requires:
+   "Apply the same definitions to annotations, predictions, evaluation and application output".
 
-文件
-----
-annotations/boxes.json      框的唯一真源（每图一个 key）
-annotations/pairs.csv       一行一个 pair（50 行，无空单元格）
-annotations/events.csv      一行一个物体事件
-labels/<组>/<图>.txt       YOLO 格式, 每图一个, 训练直接用
-splits/{train,val,test}.txt YOLO 惯例的图像相对路径清单
-annotated/<组>/<图>.jpg     带类别框的渲染图
+Files
+-----
+annotations/boxes.json      single source of truth for boxes (one key per image)
+annotations/pairs.csv       one row per pair (50 rows, no empty cells)
+annotations/events.csv      one row per object event
+labels/<group>/<image>.txt  YOLO format, one per image, used directly for training
+splits/{train,val,test}.txt YOLO-convention lists of relative image paths
+annotated/<group>/<image>.jpg rendered images with class boxes
 """
 from __future__ import annotations
 
@@ -24,10 +26,11 @@ import json
 import math
 import os
 
-# ----------------------------------------------------------------- 常量
+# ----------------------------------------------------------------- Constants
 
-# 类别 id 固定为本项目的规范顺序(与 Roboflow 导出的 data.yaml 一致)。
-# 注意: 标注工具里水杯这一类叫 "bottle"(马克杯), 报告里写"水杯"。
+# Class ids are fixed to the canonical order of this project (same as the Roboflow
+# data.yaml). Note: the labelling tool calls the mug class "bottle"; the report uses
+# the Chinese class name kept in CLASS_CN.
 CLASSES = ["bottle", "calculator", "keyboard", "laptop", "mouse", "pen"]
 CLASS_CN = {
     "bottle": "水杯", "calculator": "计算器", "keyboard": "键盘",
@@ -35,28 +38,29 @@ CLASS_CN = {
 }
 CLASS_ID = {c: i for i, c in enumerate(CLASSES)}
 
-# 标注工具里改名时的兼容映射(按"名字"匹配, 不受 id 顺序变动影响)
+# Compatibility map for renamed classes in the labelling tool (matched by name, so a
+# change of class id order does not break it)
 CLASS_ALIASES = {
     "cup": "bottle", "mug": "bottle", "water cup": "bottle", "bottle ": "bottle",
     "computer": "laptop",
-    "calcualtor": "calculator",   # Roboflow 项目里该类名拼写错误
+    "calcualtor": "calculator",   # misspelled class name in the Roboflow project
     "calcultor": "calculator", "calculater": "calculator",
 }
 
 
 def canonical_class(name: str) -> str | None:
-    """把标注工具里的类别名映射到规范类名; 不认识的返回 None。"""
+    """Map a class name from the labelling tool to a canonical class name; None if unknown."""
     n = name.strip().lower()
     n = CLASS_ALIASES.get(n, n)
     return n if n in CLASS_ID else None
 
-TAU = 0.03                      # 移动阈值（已冻结，见 docs/plans/final-project-scope-2026-11-19.md）
-IMG_W, IMG_H = 4032, 3024          # 默认值; 实际以每张图自身尺寸为准
+TAU = 0.03                      # movement threshold (frozen, see docs/plans/final-project-scope-2026-11-19.md)
+IMG_W, IMG_H = 4032, 3024          # defaults; in practice each image's own size is used
 DIAG = math.sqrt(IMG_W ** 2 + IMG_H ** 2)      # 5040.0 (4032x3024)
 
 
 def image_size(data_root: str, group: str, fname: str) -> tuple[int, int]:
-    """读图像真实尺寸(数据集里存在多种分辨率, 不能写死)。"""
+    """Read the true image size (the dataset holds several resolutions, so it cannot be hard-coded)."""
     p = os.path.join(data_root, "images", group, fname)
     if not os.path.exists(p):
         return IMG_W, IMG_H
@@ -69,32 +73,33 @@ CHANGE_CN = {"added": "新增", "removed": "移除", "moved": "移动"}
 
 SPLIT_BY_GROUP = {"G1": "train", "G2": "train", "G3": "train",
                  "G4": "val", "G5": "test", "HK": "train"}
-SPLIT_MAP: dict[str, str] = {}      # 由 load_split_map() 填充
+SPLIT_MAP: dict[str, str] = {}      # filled by load_split_map()
 
 
-# ----------------------------------------------------------------- 几何
+# ----------------------------------------------------------------- Geometry
 
 def center(bbox) -> tuple[float, float]:
-    """bbox = [x1, y1, x2, y2] (像素) -> 中心点"""
+    """bbox = [x1, y1, x2, y2] (pixels) -> center point"""
     x1, y1, x2, y2 = bbox
     return (x1 + x2) / 2.0, (y1 + y2) / 2.0
 
 
 def displacement(before_bbox, after_bbox) -> tuple[float, float]:
-    """框中心位移的像素长度与归一化 d。"""
+    """Pixel length of the bbox center displacement and the normalized d."""
     cx_b, cy_b = center(before_bbox)
     cx_a, cy_a = center(after_bbox)
     px = math.hypot(cx_a - cx_b, cy_a - cy_b)
     return px, px / DIAG
 
 
-# ----------------------------------------------------------------- 状态规则
+# ----------------------------------------------------------------- State rules
 
 def classify(change: str, d: float | None) -> str:
-    """按冻结规则从物理变化 + d 得到状态。规则与规范文档完全一致。
+    """Derive the state from the physical change plus d, following the frozen rules.
+    The rules match the spec document exactly.
 
     change: "added" | "removed" | "moved"
-    返回: 新增 / 移除 / 移动 / 不变
+    returns: the frozen status vocabulary (added / removed / moved / unchanged)
     """
     if change == "added":
         return "新增"
@@ -108,10 +113,10 @@ def is_change(status: str) -> bool:
     return status in ("新增", "移除", "移动")
 
 
-# ----------------------------------------------------------------- YOLO 标签读取
+# ----------------------------------------------------------------- YOLO label reading
 
 def read_yolo(path: str) -> dict:
-    """读单个 YOLO 标签文件 -> {类别: [{cx,cy,w,h}(归一化), ...]}"""
+    """Read one YOLO label file -> {class: [{cx,cy,w,h} (normalized), ...]}"""
     out: dict[str, list] = {}
     if not os.path.exists(path):
         return out
@@ -130,11 +135,11 @@ def read_yolo(path: str) -> dict:
 
 
 def load_yolo_labels(data_root: str) -> dict[str, dict]:
-    """读取 data_root/labels/<组>/<图>.txt。
+    """Read data_root/labels/<group>/<image>.txt.
 
-    返回 {图名: {"items": [{class, bbox(像素)}], "size": (W,H)}}
-    YOLO 行格式: <class_id> <cx> <cy> <w> <h>, 全部归一化到 0-1, 因此与分辨率无关;
-    换算成像素时必须用该图**自身**的尺寸。
+    Returns {image name: {"items": [{class, bbox (pixels)}], "size": (W,H)}}
+    YOLO line format: <class_id> <cx> <cy> <w> <h>, all normalized to 0-1, therefore
+    resolution independent; when converting back to pixels use the image's **own** size.
     """
     out: dict[str, dict] = {}
     lab_root = os.path.join(data_root, "labels")
@@ -162,9 +167,9 @@ def load_yolo_labels(data_root: str) -> dict[str, dict]:
                     cx, cy, w, h = float(cx), float(cy), float(w), float(h)
                     items.append({
                         "class": CLASSES[cid],
-                        # 归一化中心与尺寸 —— 与分辨率无关, 计算 d 必须用它
+                        # normalized center and size -- resolution independent, required for d
                         "cx": cx, "cy": cy, "w": w, "h": h,
-                        # 像素坐标 —— 仅用于可视化与标注
+                        # pixel coordinates -- only for visualization and annotation
                         "bbox": [round((cx - w / 2) * W, 1), round((cy - h / 2) * H, 1),
                                  round((cx + w / 2) * W, 1), round((cy + h / 2) * H, 1)],
                         "source": "roboflow",
@@ -189,7 +194,7 @@ def save_boxes(path: str, boxes: dict[str, list[dict]]) -> None:
 
 
 def normalize_box(bbox, w: int = IMG_W, h: int = IMG_H):
-    """裁到图像范围内。"""
+    """Clip to the image bounds."""
     x1, y1, x2, y2 = [float(v) for v in bbox]
     x1, x2 = sorted((x1, x2))
     y1, y2 = sorted((y1, y2))
@@ -200,10 +205,10 @@ def normalize_box(bbox, w: int = IMG_W, h: int = IMG_H):
     return [x1, y1, x2, y2]
 
 
-# ----------------------------------------------------------------- 事件推导
+# ----------------------------------------------------------------- Event derivation
 
 def load_split_map(path: str = "splits/split.csv") -> dict[str, str]:
-    """pair_id -> split。切分由 tools/make_splits.py 生成, 这里只读。"""
+    """pair_id -> split. The split is generated by tools/make_splits.py; this only reads it."""
     out: dict[str, str] = {}
     if not os.path.exists(path):
         return out
@@ -214,13 +219,14 @@ def load_split_map(path: str = "splits/split.csv") -> dict[str, str]:
 
 
 def match_and_classify(pairs, boxes: dict[str, dict]) -> list[dict]:
-    """由框推导 pair 级事件表。
+    """Derive the pair-level event table from the boxes.
 
-    配对规则（基本范围: 每类最多一个实例）:
-      - 同类别在 before/after 都有框 -> 配成一对, 算 d, 判定状态
-      - 只有 before 有 -> 移除
-      - 只有 after 有 -> 新增
-    输出事件按 (pair_id, class) 排序。
+    Pairing rules (basic scope: at most one instance per class):
+      - the same class has a box in both before and after -> pair them, compute d,
+        decide the state
+      - only before has a box -> removed
+      - only after has a box -> added
+    Output events are sorted by (pair_id, class).
     """
     events = []
     for p in pairs:
@@ -232,17 +238,19 @@ def match_and_classify(pairs, boxes: dict[str, dict]) -> list[dict]:
         W, H = rb["size"]
         Wa, Ha = ra["size"]
         diag = math.sqrt(W * W + H * H)
-        aspect = H / W                      # 高宽比
+        aspect = H / W                      # height / width aspect ratio
         same_aspect = abs((Ha / Wa) - aspect) < 1e-3
         for cls in CLASSES:
             if cls in bb and cls in ab:
                 bbox_b, bbox_a = bb[cls]["bbox"], ab[cls]["bbox"]
                 cx_b, cy_b = center(bbox_b); cx_a, cy_a = center(bbox_a)
-                # d 必须由归一化坐标算: before/after 分辨率可能不同(同机位不同画质),
-                # 若各自换算成像素再相减, 会把"坐标系不同"误当成"物体移动"
+                # d must be computed from normalized coordinates: before/after may have
+                # different resolutions (same camera position, different quality), so
+                # converting each box to pixels and subtracting would mistake a different
+                # coordinate system for object movement
                 dx_f = ab[cls]["cx"] - bb[cls]["cx"]
                 dy_f = ab[cls]["cy"] - bb[cls]["cy"]
-                px_w = math.hypot(dx_f, dy_f * aspect) * W      # 以图像宽度为单位的位移
+                px_w = math.hypot(dx_f, dy_f * aspect) * W      # displacement in image-width units
                 d = px_w / (W * math.sqrt(1 + aspect ** 2))
                 px = px_w * (diag / (W * math.sqrt(1 + aspect ** 2))) if False else px_w * math.sqrt(1 + aspect ** 2) / math.sqrt(1 + aspect ** 2)
                 px = math.hypot(cx_a - cx_b, cy_a - cy_b) if same_aspect else float("nan")
@@ -294,7 +302,7 @@ def match_and_classify(pairs, boxes: dict[str, dict]) -> list[dict]:
     return events
 
 
-# ----------------------------------------------------------------- 写表
+# ----------------------------------------------------------------- Writing tables
 
 EVENT_COLUMNS = [
     "pair_id", "group", "split", "before", "after",
@@ -305,9 +313,9 @@ EVENT_COLUMNS = [
 
 
 def load_collection_log(path: str) -> dict[str, set[str]]:
-    """采集日志 -> {pair_id: 有意发生变化的类别集合}。
+    """Collection log -> {pair_id: set of deliberately changed classes}.
 
-    这是"物理上做了什么"的记录, 与按规则生成的 status 分开存放。
+    This records "what was physically done" and is kept apart from the rule-derived status.
     """
     out: dict[str, set[str]] = {}
     if not os.path.exists(path):
@@ -325,7 +333,7 @@ PAIR_COLUMNS = [
 
 
 def write_pairs_csv(path: str, pairs, events: list[dict]) -> None:
-    """一行一个 pair —— 不再有空单元格。"""
+    """One row per pair -- no more empty cells."""
     by_pair: dict[str, list[dict]] = {}
     for e in events:
         by_pair.setdefault(e["pair_id"], []).append(e)
@@ -374,12 +382,13 @@ def write_events_json(path: str, events: list[dict]) -> None:
                   f, ensure_ascii=False, indent=1)
 
 
-# ----------------------------------------------------------------- YOLO 标签
+# ----------------------------------------------------------------- YOLO labels
 
 def write_yolo_labels(out_root: str, pairs, boxes: dict[str, list[dict]]) -> int:
-    """每张图一个 YOLO 格式 .txt: `<class_id> <cx> <cy> <w> <h>` (归一化到 0-1)。
+    """One YOLO-format .txt per image: `<class_id> <cx> <cy> <w> <h>` (normalized to 0-1).
 
-    同一张图可能同时出现在多个 pair 里(作为 before 或 after), 标签按图去重写出。
+    The same image may appear in several pairs (as before or after); the labels are
+    written once per image.
     """
     written = 0
     for p in pairs:
@@ -406,18 +415,19 @@ def write_yolo_labels(out_root: str, pairs, boxes: dict[str, list[dict]]) -> int
 
 
 def write_splits(out_dir: str, pairs, split_map: dict | None = None) -> None:
-    """YOLO 惯例: 每行一个图像相对路径(相对 data 根目录)。
+    """YOLO convention: one relative image path per line (relative to the data root).
 
-    路径写成 images/<组>/<图>.jpg, ultralytics 会按 'images'->'labels'
-    自动映射到 labels/<组>/<图>.txt。
+    Paths are written as images/<group>/<image>.jpg; ultralytics maps 'images' -> 'labels'
+    automatically to labels/<group>/<image>.txt.
     """
     os.makedirs(out_dir, exist_ok=True)
     by_split: dict[str, set] = {"train": set(), "val": set(), "test": set()}
     for p in pairs:
         sp = (split_map or SPLIT_MAP).get(p["pair_id"]) or SPLIT_BY_GROUP.get(p["group"], "train")
         for fn in (p["before"], p["after"]):
-            # ultralytics 按 CWD 解析清单里的路径, 因此必须写完整的绝对路径;
-            # 写相对路径(images/...)会被解析成 <CWD>/images/... 而全部读不到。
+            # ultralytics resolves the manifest paths against the CWD, so full absolute
+            # paths are required; relative paths (images/...) resolve to <CWD>/images/...
+            # and no image would be read.
             by_split[sp].add(p["before_path"] if fn == p["before"] else p["after_path"])
     for sp, items in by_split.items():
         with open(os.path.join(out_dir, f"{sp}.txt"), "w", encoding="utf-8") as f:

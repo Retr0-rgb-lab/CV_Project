@@ -1,22 +1,24 @@
 #!/usr/bin/env python3
-"""合并 Roboflow 导出的标注, 并做 before/after 对齐核验。
+"""Merge Roboflow-exported annotations and verify before/after alignment.
 
-输入: 一个 Roboflow YOLOv8 导出 zip(或已解开的目录)
-      形如 train/images/*.jpg + train/labels/*.txt + data.yaml
+Input: a Roboflow YOLOv8 export zip (or an already unpacked directory)
+       of the form train/images/*.jpg + train/labels/*.txt + data.yaml
 
-处理:
-  1. 读 data.yaml 拿到"类别名 -> id", 按**名字**映射到本项目的规范类
-     (标注工具改名不会打乱 id)
-  2. 文件名去掉 Roboflow 的 hash 后缀, 还原成规范名 {组}_P{nn}_{before|after}_xxx.jpg
-  3. 校验图像与 data/images/ 下的原图**字节一致**(确认标注画在同一份像素上)
-  4. 重写 YOLO 标签到本项目的规范 class id
-  5. 逐对做对齐核验:
-       - before/after 两张都在
-       - 类别集合能配成对
-       - 算出的 d 与阈值判定是否符合预期
-  6. 汇总成 pairs.csv / events.csv
+Steps:
+  1. Read data.yaml to get "class name -> id" and map by **name** to this project's
+     canonical classes (renaming in the labelling tool does not scramble the ids)
+  2. Strip the Roboflow hash suffix from the file names to restore the canonical name
+     {group}_P{nn}_{before|after}_xxx.jpg
+  3. Verify that the images are **byte identical** to the originals under data/images/
+     (confirming the annotations were drawn on the very same pixels)
+  4. Rewrite the YOLO labels to this project's canonical class ids
+  5. Run an alignment check on every pair:
+       - both the before and after image are present
+       - the class sets can be paired up
+       - the computed d and the threshold decision are as expected
+  6. Summarize into pairs.csv / events.csv
 
-用法:
+Usage:
   python3 tools/merge_roboflow.py CV_Project.yolov8.zip
   python3 tools/merge_roboflow.py --dir /tmp/rf
 """
@@ -44,7 +46,7 @@ PAIR_NAME = re.compile(r"^(G\d+)_P(\d+)_(before|after)_(.+)\.jpg$", re.I)
 
 
 def read_yolo(path: str) -> dict:
-    """读一个 YOLO 标签文件 -> {类别名: 中心点(像素)}。"""
+    """Read one YOLO label file -> {class name: center point (pixels)}."""
     out = {}
     if not os.path.exists(path):
         return out
@@ -70,7 +72,7 @@ def md5(p):
 
 
 def parse_yaml_names(path):
-    """从 Roboflow 的 data.yaml 解析 names 列表(按 id 顺序)。"""
+    """Parse the names list from the Roboflow data.yaml (in id order)."""
     names, in_names = [], False
     with open(path, encoding="utf-8") as f:
         for line in f:
@@ -92,7 +94,7 @@ def parse_yaml_names(path):
 
 
 def find_images(root):
-    """找到导出包里所有 images 目录下的图, 返回 {规范名: 实际路径}。"""
+    """Find every image under an images directory of the export, return {canonical name: actual path}."""
     out = {}
     for dirpath, _, files in os.walk(root):
         if os.path.basename(dirpath) != "images":
@@ -119,7 +121,7 @@ def find_labels(root):
 
 
 def remap_label(src: str, dst: str, rf_names: list[str]) -> tuple[int, list[str]]:
-    """按类别名重映射 id, 写入规范 YOLO 标签。返回 (写入行数, 未知类别)。"""
+    """Remap the ids by class name and write canonical YOLO labels. Returns (rows written, unknown classes)."""
     unknown = []
     rows = []
     with open(src, encoding="utf-8") as f:
@@ -144,11 +146,13 @@ def remap_label(src: str, dst: str, rf_names: list[str]) -> tuple[int, list[str]
 
 
 def dedup_by_timestamp(images: dict[str, str]) -> tuple[dict[str, str], dict]:
-    """按相机时间戳去重。
+    """Deduplicate by the camera timestamp.
 
-    Roboflow 导出会把同一张画面重复导出(带 _01 后缀), 有时同一张还会以不同分辨率各存一份。
-    规则: 同一时间戳只保留一份, 优先保留分辨率高(细节多)的; 同分辨率时保留不带 _01 的。
-    返回 ({规范名: 源路径}, 去重报告)。
+    The Roboflow export sometimes contains the same frame more than once (with a _01
+    suffix), and the same frame may even be stored at two different resolutions.
+    Rule: keep one file per timestamp, preferring the higher resolution (more detail);
+    at equal resolution keep the one without the _01 suffix.
+    Returns ({canonical name: source path}, dedup report).
     """
     import re as _re
     from PIL import Image as _Image
@@ -170,7 +174,7 @@ def dedup_by_timestamp(images: dict[str, str]) -> tuple[dict[str, str], dict]:
             sizes = {_Image.open(images[f]).size for f in group}
             if len(sizes) > 1:
                 report["mixed_resolution"] += 1
-        # 优先: 体积大(分辨率高) -> 不带 _01 -> 名字短
+        # Priority: larger file (higher resolution) -> no _01 -> shorter name
         best = sorted(group, key=lambda f: (
             -os.path.getsize(images[f]),
             "_01_" in f,
@@ -183,18 +187,20 @@ def dedup_by_timestamp(images: dict[str, str]) -> tuple[dict[str, str], dict]:
 
 
 def merge_unpaired(args, root, images, labels, rf_names) -> None:
-    """无 before/after 编码的数据: 去重后逐张入库, 暂不配对。"""
+    """Data without before/after encoding: import one by one after dedup, no pairing yet."""
     prefix = args.prefix or "HK"
-    # 标签也要按同样的时间戳去重
+    # The labels have to be deduplicated by the same timestamp
     lab_by_ts: dict[str, str] = {}
     for canon, path in labels.items():
         m = re.search(r"IMG(\d{14})", canon)
         lab_by_ts[m.group(1) if m else canon] = path
-    # labels 的 canon 是去 hash 后的名字, 标签内容与图像一一对应, 直接按时间戳索引即可
+    # The canon of the labels is the name after the hash was stripped; label content and
+    # image correspond one to one, so indexing by timestamp is enough
 
     dedup, report = dedup_by_timestamp(images)
-    print(f"\n去重: {report['total_files']} 个文件 -> {report['unique_shots']} 张唯一画面 "
-          f"(丢弃重复副本 {report['dropped_dup']} 个, 其中同时间戳不同分辨率 {report['mixed_resolution']} 组)")
+    print(f"\ndedup: {report['total_files']} files -> {report['unique_shots']} unique frames "
+          f"({report['dropped_dup']} duplicate copies dropped, of which {report['mixed_resolution']} "
+          f"groups share a timestamp but differ in resolution)")
 
     n = 0
     for canon, src in sorted(dedup.items(), key=lambda kv: kv[0]):
@@ -212,26 +218,27 @@ def merge_unpaired(args, root, images, labels, rf_names) -> None:
             else:
                 n_lab = sum(1 for l in open(src_lab, encoding="utf-8") if l.strip())
         else:
-            print(f"  ! {canon}: 没有对应标签")
+            print(f"  ! {canon}: no matching label")
         if args.apply:
             os.makedirs(os.path.dirname(dst_img), exist_ok=True)
             shutil.copy2(src, dst_img)
         n += 1
-    print(f"{prefix}: {n} 张唯一画面" + ("" if args.apply else "  (检查模式, 未写入)"))
+    print(f"{prefix}: {n} unique frames" + ("" if args.apply else "  (check mode, nothing written)"))
     if args.apply:
-        print(f"  写入 {args.data}/images/{prefix}/ 与 {args.data}/labels/{prefix}/")
-        print("  注意: 该组尚未建立 before/after 配对, 暂不写入 splits/")
+        print(f"  wrote {args.data}/images/{prefix}/ and {args.data}/labels/{prefix}/")
+        print("  note: this group has no before/after pairing yet, so splits/ is not written")
 
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("zipfile", nargs="?", help="Roboflow 导出的 zip")
-    ap.add_argument("--dir", help="已解开的导出目录")
-    ap.add_argument("--data", default="data", help="项目数据目录")
-    ap.add_argument("--apply", action="store_true", help="真正写入(默认只检查)")
-    ap.add_argument("--prefix", help="无配对编码时的组前缀, 如 HK")
+    ap.add_argument("zipfile", nargs="?", help="Roboflow export zip")
+    ap.add_argument("--dir", help="unpacked export directory")
+    ap.add_argument("--data", default="data", help="project data directory")
+    ap.add_argument("--apply", action="store_true", help="really write (default: check only)")
+    ap.add_argument("--prefix", help="group prefix used when there is no pairing encoding, e.g. HK")
     ap.add_argument("--unpaired", action="store_true",
-                    help="文件名不含 pair 编码时按独立样本处理(去重后逐张入库)")
+                    help="treat file names without a pair encoding as independent samples "
+                         "(import one by one after dedup)")
     args = ap.parse_args()
     os.chdir(ROOT)
 
@@ -246,32 +253,32 @@ def main() -> None:
     elif args.dir:
         root = args.dir
     else:
-        raise SystemExit("给出 zipfile 或 --dir")
+        raise SystemExit("give a zipfile or --dir")
 
     yml = os.path.join(root, "data.yaml")
     if not os.path.exists(yml):
-        raise SystemExit(f"找不到 {yml}")
+        raise SystemExit(f"cannot find {yml}")
     rf_names = parse_yaml_names(yml)
-    print(f"Roboflow 类别: {rf_names}")
+    print(f"Roboflow classes: {rf_names}")
     unknown_names = [n for n in rf_names if canonical_class(n) is None]
     if unknown_names:
-        print(f"  ! 不认识的类别(将被跳过): {unknown_names}")
+        print(f"  ! unknown classes (they will be skipped): {unknown_names}")
 
     images = find_images(root)
     labels = find_labels(root)
-    print(f"图像 {len(images)} 张, 标签 {len(labels)} 个")
+    print(f"images: {len(images)}, labels: {len(labels)} in total")
 
     if args.unpaired:
         return merge_unpaired(args, root, images, labels, rf_names)
 
-    # ---- 逐个处理 ----
+    # ---- process one by one ----
     n_identical = n_diff = n_new = 0
     total_rows = 0
     all_unknown = []
     for canon, src_img in sorted(images.items()):
         m = PAIR_NAME.match(canon)
         if not m:
-            print(f"  ! 文件名无法解析 pair: {canon}")
+            print(f"  ! cannot parse a pair from the file name: {canon}")
             continue
         group = m.group(1)
         dst_img = os.path.join(args.data, "images", group, canon)
@@ -299,16 +306,16 @@ def main() -> None:
             with open(src_lab, encoding="utf-8") as f:
                 total_rows += len([l for l in f if l.strip()])
 
-    print(f"\n图像比对: 与原图字节一致 {n_identical} / 不同 {n_diff} / 新增 {n_new}")
-    print(f"标签行合计 {total_rows}")
+    print(f"\nimage comparison: byte identical to the original {n_identical} / different {n_diff} / new {n_new}")
+    print(f"label rows in total {total_rows}")
     if all_unknown:
-        print(f"  ! 未知类别: {sorted(set(all_unknown))}")
+        print(f"  ! unknown classes: {sorted(set(all_unknown))}")
     if not args.apply:
-        print("\n(检查模式, 未写入。加 --apply 执行)")
+        print("\n(check mode, nothing written. Add --apply to execute)")
         return
 
-    # ---- 对齐核验 ----
-    print("\n=== before/after 对齐核验 ===")
+    # ---- alignment check ----
+    print("\n=== before/after alignment check ===")
     groups = {}
     for canon in images:
         m = PAIR_NAME.match(canon)
@@ -321,12 +328,12 @@ def main() -> None:
             slot = groups[g][pidx]
             pid = f"{g}_P{int(pidx):02d}"
             if "before" not in slot or "after" not in slot:
-                problems.append(f"{pid}: 缺 before 或 after")
+                problems.append(f"{pid}: before or after is missing")
                 continue
             lb = read_yolo(os.path.join(args.data, "labels", g, slot["before"][:-4] + ".txt"))
             la = read_yolo(os.path.join(args.data, "labels", g, slot["after"][:-4] + ".txt"))
             if not lb or not la:
-                problems.append(f"{pid}: 标签缺失或为空")
+                problems.append(f"{pid}: labels are missing or empty")
                 continue
             parts = []
             for cls in sorted(set(lb) | set(la)):
@@ -341,11 +348,11 @@ def main() -> None:
                     parts.append(f"{CLASS_CN[cls]}:新增")
             print(f"  {pid}  " + "  ".join(parts))
     if problems:
-        print("  ! 问题:")
+        print("  ! problems:")
         for p in problems:
             print("   ", p)
     else:
-        print("  全部配对完整, 无缺图/缺标签")
+        print("  all pairs are complete, no missing images or labels")
 
 
 if __name__ == "__main__":

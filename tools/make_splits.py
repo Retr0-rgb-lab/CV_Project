@@ -1,15 +1,16 @@
 #!/usr/bin/env python3
-"""按 capture group 切分 train/val/test, 并做完整性与覆盖校验。
+"""Split train/val/test by capture group, with completeness and coverage checks.
 
-原则(对应规范要求):
-  - 切分单位是 capture group, 同一组的 pair 不拆开
-  - 同一张图不得跨 split
-  - 每个 split 必须覆盖全部 6 类与全部 4 种状态
-  - 比例目标 60/20/20, 组完整性优先于精确比例
+Principles (matching the spec requirements):
+  - the splitting unit is the capture group; pairs of one group are never split apart
+  - the same image must not appear in two splits
+  - every split must cover all 6 classes and all 4 states
+  - the ratio target is 60/20/20; group integrity comes before an exact ratio
 
-HK 组来自连拍链, 会按"重置"(>=4 类同时变)切成多个 capture group。
+The HK group comes from a burst chain and is cut into several capture groups at a
+"reset" (>=4 classes changing at once).
 
-用法: python3 tools/make_splits.py [--apply]
+Usage: python3 tools/make_splits.py [--apply]
 """
 from __future__ import annotations
 
@@ -27,11 +28,11 @@ from dataset_format import CLASSES, CLASS_CN, read_yolo
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TARGET = {"train": 0.60, "val": 0.20, "test": 0.20}
-RESET_THRESH = 4          # >=4 类同时变 -> 认为是重置, 切开 capture group
+RESET_THRESH = 4          # >=4 classes changing at once -> treat it as a reset, cut the capture group
 
 
 def group_of(pairs, events_by_pair, boxes_by_img):
-    """把 pair 划分成 capture group。"""
+    """Group the pairs into capture groups."""
     groups = defaultdict(list)
     for p in pairs:
         groups[p["group"]].append(p)
@@ -40,9 +41,9 @@ def group_of(pairs, events_by_pair, boxes_by_img):
     for g, ps in groups.items():
         ps.sort(key=lambda p: p["pair_id"])
         if g != "HK":
-            out.append((f"{g}", ps))          # G1..G5 各自就是一个 capture group
+            out.append((f"{g}", ps))          # each of G1..G5 is one capture group
             continue
-        # HK: 按重置切段
+        # HK: cut the sequence into segments at resets
         seg = [ps[0]]
         segs = []
         for i in range(len(ps) - 1):
@@ -59,7 +60,7 @@ def group_of(pairs, events_by_pair, boxes_by_img):
                         n += 1
                 else:
                     n += 1
-            if n >= RESET_THRESH:      # 发生重置 -> 收尾当前段, 下一对另起一段
+            if n >= RESET_THRESH:      # reset happened -> close the current segment, the next pair starts a new one
                 segs.append(seg)
                 seg = []
             seg.append(ps[i + 1])
@@ -74,7 +75,7 @@ def main() -> None:
     ap.add_argument("--data", default="data")
     ap.add_argument("--apply", action="store_true")
     ap.add_argument("--drop-mixed", default="analysis/excluded_pairs.csv",
-                    help="被排除的 pair 清单(写入此文件)")
+                    help="list of excluded pairs (written to this file)")
     args = ap.parse_args()
     os.chdir(ROOT)
 
@@ -84,7 +85,7 @@ def main() -> None:
     for e in events:
         ev_by_pair[e["pair_id"]].append(e)
 
-    # 载入标签(用于切段判断)
+    # Load the labels (used for the segment cut decision)
     boxes = {}
     for g in os.listdir(os.path.join(args.data, "labels")):
         gd = os.path.join(args.data, "labels", g)
@@ -95,9 +96,10 @@ def main() -> None:
                 continue
             boxes[fn[:-4] + ".jpg"] = read_yolo(os.path.join(gd, fn))
 
-    # QC: 排除 before/after 分辨率不同的 pair
-    # 规范要求 "unchanged camera position, orientation, framing, and image dimensions",
-    # 换设备拍的 pair 同时变了机位与分辨率: 静态物体残差中位 27px(同分辨率仅 8px), 不合规
+    # QC: exclude pairs whose before/after resolutions differ
+    # The spec requires "unchanged camera position, orientation, framing, and image dimensions";
+    # a pair shot with another device changed both the camera position and the resolution:
+    # the median residual of static objects is 27px (only 8px at equal resolution), so it is non-compliant
     from PIL import Image
     excluded = []
     keep = []
@@ -113,14 +115,14 @@ def main() -> None:
         else:
             keep.append(p)
     if excluded:
-        print(f"QC 排除 {len(excluded)} 个 pair(before/after 分辨率不同 -> 机位也变了):")
+        print(f"QC excluded {len(excluded)} pairs (before/after resolution differs -> the camera position also changed):")
         for p, sb, sa in excluded[:6]:
             print(f"    {p['pair_id']}: {sb} vs {sa}")
         if len(excluded) > 6:
-            print(f"    ... 其余 {len(excluded)-6} 个")
+            print(f"    ... and {len(excluded)-6} more")
     pairs = keep
 
-    # 排除"人手入镜"的 pair (规范: avoid identifiable people)
+    # Exclude pairs with a hand in frame (spec: avoid identifiable people)
     hand_pairs = set()
     hp = "analysis/hand_pairs.txt"
     if os.path.exists(hp):
@@ -128,12 +130,13 @@ def main() -> None:
     if hand_pairs:
         n0 = len(pairs)
         pairs = [p for p in pairs if p["pair_id"] not in hand_pairs]
-        print(f"QC 排除 {n0 - len(pairs)} 个 pair(检测到人手入镜): {sorted(hand_pairs)}")
+        print(f"QC excluded {n0 - len(pairs)} pairs (a hand was detected in frame): {sorted(hand_pairs)}")
 
     groups = group_of(pairs, ev_by_pair, boxes)
 
-    # 标注抖动: 每个 pair 里"最没动的那个物体"的 d, 再按组取中位。
-    # 同一物体在 before/after 里框位置差得多 -> 人工标注不一致 -> 事件 GT 会被污染
+    # Annotation jitter: the d of the least-moved object in each pair, then the median
+    # per group. A large box offset for the same object between before/after means the
+    # human annotation is inconsistent -> the event GT would be polluted
     def jitter_of(p):
         W, H = Image.open(p["before_path"]).size
         aspect = H / W
@@ -149,31 +152,33 @@ def main() -> None:
     for name, ps in groups:
         vals = [jitter_of(p) for p in ps]
         grp_jit[name] = sum(vals) / len(vals) if vals else 0.0
-    # 相机移动组: 已由组员确认为"拍摄时相机挪动过"(非画框误差)。
-    # 这类 pair 违反规范的"fixed camera"要求, 事件 GT(尤其"不变")不可靠,
-    # 只能作为检测器的额外训练数据, 绝不能进 val/test。
+    # Camera-moved groups: already confirmed by the team member as "the camera was moved
+    # while shooting" (not a box-drawing error). Such pairs violate the "fixed camera"
+    # requirement of the spec, their event GT (especially "unchanged") is unreliable, so
+    # they may only serve as extra detector training data and must never enter val/test.
     CAMERA_MOVED = {"G6", "G7", "G8", "G9", "G10"}
-    JIT_MAX = 0.005      # 约 23px: 超过则该组不允许进 val/test
-    print("capture group 标注抖动(越小越一致):")
+    JIT_MAX = 0.005      # about 23px: above this the group may not enter val/test
+    print("annotation jitter per capture group (smaller is more consistent):")
     for name, _ in groups:
         j = grp_jit[name]
-        print(f"  {name:8s} {j:.4f} ({j*4624:5.0f}px)  {'<-- 只能进 train' if j > JIT_MAX else ''}")
+        print(f"  {name:8s} {j:.4f} ({j*4624:5.0f}px)  {'<-- train only' if j > JIT_MAX else ''}")
 
-    print("capture group 明细:")
+    print("capture group details:")
     for name, ps in groups:
         ncls = set()
         nst = set()
         for p in ps:
             for e in ev_by_pair[p["pair_id"]]:
                 ncls.add(e["class"]); nst.add(e["status"])
-        print(f"  {name:8s} {len(ps):3d} 对  类别{len(ncls)}/6  状态{len(nst)}/4")
+        print(f"  {name:8s} {len(ps):3d} pairs  classes {len(ncls)}/6  states {len(nst)}/4")
 
     total = len(pairs)
     quota = {k: v * total for k, v in TARGET.items()}
     cur = {k: 0 for k in TARGET}
     assign = {}
-    # 高抖动组(人工标注不一致)只允许进 train: 它的框噪声在 train 里是数据增强,
-    # 但放进 val/test 会直接把事件 GT 污染掉
+    # High-jitter groups (inconsistent human annotation) may only enter train: their box
+    # noise acts as data augmentation in train, but in val/test it would directly pollute
+    # the event GT
     train_only = {name for name, _ in groups
                   if grp_jit[name] > JIT_MAX or name.split("_c")[0] in CAMERA_MOVED}
     for name, ps in sorted(groups, key=lambda g: -len(g[1])):
@@ -181,7 +186,7 @@ def main() -> None:
         sp = max(opts, key=lambda k: quota[k] - cur[k])
         assign[name] = sp
         cur[sp] += len(ps)
-    print(f"\n标注抖动过大、强制只进 train 的组: {sorted(train_only) or '无'}")
+    print(f"\nGroups with too much jitter, forced to train only: {sorted(train_only) or 'none'}")
     with open("analysis/group_jitter.csv", "w", newline="", encoding="utf-8") as f:
         w = csv.writer(f)
         w.writerow(["capture_group", "group", "n_pairs", "jitter", "role"])
@@ -194,9 +199,9 @@ def main() -> None:
             else:
                 role = "full"
             w.writerow([name, base, len(ps), round(grp_jit[name], 5), role])
-    print("\n初始贪心分配:", dict(cur), f"(总计 {sum(cur.values())}/{total})")
+    print("\ninitial greedy assignment:", dict(cur), f"(total {sum(cur.values())}/{total})")
 
-    # 覆盖校验: 每个 split 必须有全部 6 类与 4 状态
+    # Coverage check: every split must have all 6 classes and all 4 states
     def coverage():
         bad = []
         for sp in TARGET:
@@ -213,7 +218,7 @@ def main() -> None:
                 bad.append((sp, miss_c, miss_s))
         return bad
 
-    # 局部搜索: 交换组直到覆盖完整
+    # Local search: swap groups until the coverage is complete
     def score():
         c = Counter()
         for name, ps in groups:
@@ -222,7 +227,8 @@ def main() -> None:
         pen = sum((6 - len({e["class"] for p in ps for e in ev_by_pair[p["pair_id"]]})) +
                   (4 - len({e["status"] for p in ps for e in ev_by_pair[p["pair_id"]]}))
                   for name, ps in groups)
-        # 硬约束: 相机移动 / 高抖动组一旦落进 val 或 test, 直接重罚(远大于其他项)
+        # Hard constraint: a camera-moved / high-jitter group that lands in val or test is
+        # penalized heavily (far more than the other terms)
         viol = sum(len(ps) for name, ps in groups
                    if name in train_only and assign[name] != "train")
         return dev + pen * 1000 + viol * 10000
@@ -247,16 +253,16 @@ def main() -> None:
     counts = Counter()
     for name, ps in groups:
         counts[assign[name]] += len(ps)
-    print(f"最终分配: {dict(counts)}  比例 " +
+    print(f"final assignment: {dict(counts)}  ratio " +
           " ".join(f"{k}={counts[k]/total*100:.0f}%" for k in ("train", "val", "test")))
     if bad:
-        print("覆盖不足的 split:")
+        print("splits with insufficient coverage:")
         for sp, mc, ms in bad:
-            print(f"  {sp}: 缺类 {mc} 缺状态 {ms}")
+            print(f"  {sp}: missing classes {mc} missing states {ms}")
     else:
-        print("覆盖校验: 三个 split 均有全部 6 类与 4 状态 ✓")
+        print("coverage check: all three splits have all 6 classes and 4 states")
 
-    # 图像不重叠校验
+    # Check that no image spans two splits
     img_split = {}
     conflict = 0
     for name, ps in groups:
@@ -265,10 +271,10 @@ def main() -> None:
                 if f in img_split and img_split[f] != assign[name]:
                     conflict += 1
                 img_split[f] = assign[name]
-    print(f"图像跨 split 冲突: {conflict} {'✓' if conflict == 0 else '✗'}")
+    print(f"images conflicting across splits: {conflict} {'OK' if conflict == 0 else 'FAIL'}")
 
     if not args.apply:
-        print("\n(检查模式, 未写入)")
+        print("\n(check mode, nothing written)")
         return
 
     if excluded:
@@ -279,8 +285,8 @@ def main() -> None:
             for p, sb, sa in excluded:
                 w.writerow([p["pair_id"], p["group"], p["before"], p["after"],
                             f"{sb[0]}x{sb[1]}", f"{sa[0]}x{sa[1]}",
-                            "before/after 分辨率不同, 机位同时改变, 不满足固定相机要求"])
-        print(f"\n排除清单 -> {args.drop_mixed}")
+                            "before/after resolution differs, the camera position changed as well, the fixed camera requirement is not met"])
+        print(f"\nexclusion list -> {args.drop_mixed}")
 
     with open("splits/split.csv", "w", newline="", encoding="utf-8") as f:
         w = csv.writer(f)
@@ -296,10 +302,11 @@ def main() -> None:
                 if assign[name] != sp:
                     continue
                 for p in ps:
-                    # 必须写绝对路径: ultralytics 按 CWD 解析清单, 相对路径会导致 0 张图被读到
+                    # Absolute paths are required: ultralytics resolves the manifest
+                    # against the CWD, so relative paths would lead to 0 images being read
                     f.write(os.path.abspath(os.path.join("data", "images", p["group"], p["before"])) + "\n")
                     f.write(os.path.abspath(os.path.join("data", "images", p["group"], p["after"])) + "\n")
-    print("\n已写入 splits/{train,val,test}.txt 与 splits/split.csv")
+    print("\nwrote splits/{train,val,test}.txt and splits/split.csv")
 
 
 if __name__ == "__main__":

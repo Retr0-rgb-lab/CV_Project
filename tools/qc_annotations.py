@@ -1,30 +1,37 @@
 #!/usr/bin/env python3
-"""标注质检: 定位漏标 / 错标 / 框松紧 / 框位置抖动, 并给出数据集一致性报告指标。
+"""Annotation QC: locate missed detections / class confusion / loose-tight boxes / box jitter, and report dataset consistency metrics.
 
-用途
-----
-1) 标签侧(不需要模型): 以采集日志判定"物理未动"的物体, 统计其 before/after 框中心位移
-   的 median / p95 / max, 并统计超过 tau 的样本数 —— 这些样本的状态标签会被标注抖动污染。
-2) 模型侧(需要权重): 在已标注图上预测, 与人工框按"同类别一对一"匹配(本项目每类最多一个实例,
-   匹配几乎无歧义), 输出 IoU / 中心位移 / 面积比 / 置信度, 并据此判定:
-     - missing  漏标: 模型对该类有高分框(conf>=--conf-miss), 人工却没有框
-     - wrongcls 错标: 模型框与人工框 IoU 高但类别不同, 且模型置信度高
-     - loose/tight 框松紧: 匹配上的框面积比系统性偏离 1(中位数偏移 > --area-tol)
-     - jitter   位置漂移: 人工框与模型框中心差 > --jitter-thr-px
-   同一 pair 内还会用模型位移仲裁: 人工位移大但模型位移小 => 更可能是标注框画错而非物体真动。
+Purpose
+-------
+1) Label side (no model needed): use the collection log to decide which objects did not physically move,
+   then report the median / p95 / max displacement of their before/after box centers and the number of
+   samples above tau -- the state labels of those samples are polluted by annotation jitter.
+2) Model side (weights needed): predict on the annotated images and match against the human boxes
+   one-to-one per class (this project has at most one instance per class, so the match is almost
+   unambiguous), reporting IoU / center displacement / area ratio / confidence, and use them to decide:
+     - missing   missed detection: the model has a high-confidence box for that class
+                  (conf>=--conf-miss) but there is no human box
+     - wrongcls  class confusion: the model box has a high IoU with the human box but a different
+                  class, and the model confidence is high
+     - loose/tight  box tightness: the area ratio of the matched boxes deviates systematically from 1
+                  (median offset > --area-tol)
+     - jitter   position drift: the center difference between the human box and the model box is
+                  > --jitter-thr-px
+   Inside the same pair the model displacement also arbitrates: a large human displacement with a small
+   model displacement means the human box is more likely drawn wrong than the object actually moving.
 
-输入
-----
---data data            数据根目录(images/<组>/*.jpg + labels/<组>/*.txt)
---model <权重>         检测器权重(可选; 不给则只跑标签侧统计)
---split train|val|test|all   限定图像范围(默认 all)
---out analysis         输出目录
+Inputs
+------
+--data data            dataset root (images/<group>/*.jpg + labels/<group>/*.txt)
+--model <weights>      detector weights (optional; without them only the label-side statistics run)
+--split train|val|test|all   restrict the image range (default all)
+--out analysis         output directory
 
-输出
-----
-analysis/qc_pair_jitter.csv   每个 (pair, 类别) 的标注位移与是否超 tau
-analysis/qc_box_compare.csv   每个匹配框的 IoU / 中心位移 / 面积比 / 异常标记
-analysis/qc_summary.json      分组 median/p95/max 与异常计数
+Outputs
+------
+analysis/qc_pair_jitter.csv   annotation displacement and above-tau flag per (pair, class)
+analysis/qc_box_compare.csv   IoU / center displacement / area ratio / anomaly flag per matched box
+analysis/qc_summary.json      per-group median/p95/max and anomaly counts
 """
 from __future__ import annotations
 
@@ -42,10 +49,10 @@ from dataset_format import (CLASSES, CLASS_CN, TAU, load_collection_log,   # noq
 CN2ID = {v: k for k, v in CLASS_CN.items()}
 
 
-# ----------------------------------------------------------------- 工具
+# ----------------------------------------------------------------- helpers
 
 def q(vals: list[float], p: float) -> float:
-    """分位数(线性插值)。"""
+    """Quantile (linear interpolation)."""
     if not vals:
         return float("nan")
     s = sorted(vals)
@@ -55,7 +62,7 @@ def q(vals: list[float], p: float) -> float:
 
 
 def disp_d(a: dict, b: dict, W: int, H: int) -> float:
-    """按冻结规则算归一化中心位移 d: 用各自图像尺寸, 不混用坐标系。"""
+    """Normalized center displacement d under the frozen rule: use each image's own size, never mix coordinate systems."""
     aspect = H / W
     dx = b["cx"] - a["cx"]
     dy = b["cy"] - a["cy"]
@@ -82,7 +89,7 @@ def load_pairs(data_root: str) -> list[dict]:
         return list(csv.DictReader(f))
 
 
-# ----------------------------------------------------------------- 标签侧: 框位移统计
+# ----------------------------------------------------------------- Label side: box displacement statistics
 
 def jitter_report(data_root: str, split_filter: str, out_dir: str) -> dict:
     labels = load_yolo_labels(data_root)
@@ -117,7 +124,7 @@ def jitter_report(data_root: str, split_filter: str, out_dir: str) -> dict:
                     "flag": ("state_flip_risk" if (d > TAU and not physical)
                              else "ok"),
                 })
-                if not physical:          # 物理未动 => 位移全部来自标注/相机微移
+                if not physical:          # physically unchanged => the displacement comes only from annotation/camera micro-shift
                     group_vals.setdefault(group, []).append(d)
 
     os.makedirs(out_dir, exist_ok=True)
@@ -128,7 +135,7 @@ def jitter_report(data_root: str, split_filter: str, out_dir: str) -> dict:
         for r in rows:
             f.write(",".join(str(r[c]) for c in cols) + "\n")
 
-    # 同图同类多框检查: 本项目约定"每类最多一个实例", 出现双框即为重复标注
+    # Same-class multi-box check: this project assumes "at most one instance per class", so two boxes mean a duplicate annotation
     dup_imgs, dup_gap = [], []
     for fn, rec in labels.items():
         by_c = {}
@@ -144,7 +151,7 @@ def jitter_report(data_root: str, split_filter: str, out_dir: str) -> dict:
                 dup_imgs.append(fn)
                 dup_gap.append(gap)
 
-    summary = {"tau": TAU, "groups": {}, "note": "static = 采集日志未记录物理变化的物体"}
+    summary = {"tau": TAU, "groups": {}, "note": "static = objects with no physical change recorded in the collection log"}
     for g, v in sorted(group_vals.items()):
         summary["groups"][g] = {
             "n_static_objects": len(v),
@@ -165,24 +172,25 @@ def jitter_report(data_root: str, split_filter: str, out_dir: str) -> dict:
         "n_dup_pairs": len(dup_gap),
         "gap_px_median": round(q(dup_gap, .5), 1) if dup_gap else None,
         "gap_px_max": round(max(dup_gap), 1) if dup_gap else None,
-        "note": "同图同类出现多个框; 间距很小 => 同一物体被重复标注, 训练前需合并",
+        "note": "multiple boxes of the same class in one image; a small spacing => the same object is annotated twice and must be merged before training",
     }
     with open(os.path.join(out_dir, "qc_summary.json"), "w", encoding="utf-8") as f:
         json.dump(summary, f, ensure_ascii=False, indent=1)
 
-    print("框位置一致性(物理未动物体):")
+    print("Box position consistency (physically unchanged objects):")
     for g, s in summary["groups"].items():
         print(f"  {g:6s} n={s['n_static_objects']:4d} d_median={s['d_median']:.4f} "
               f"d_p95={s['d_p95']:.4f} ({s['px_p95']:.0f}px) max={s['px_max']:.0f}px")
-    print(f"标注抖动导致状态翻转(人工 d>tau 且物理未动): {summary['state_flip_risk']['n']} 个 "
+    print(f"State flip caused by annotation jitter (human d>tau while physically unchanged): "
+          f"{summary['state_flip_risk']['n']} "
           f"({summary['state_flip_risk']['pct_of_static']}%) -> {summary['state_flip_risk']['by_group']}")
     d = summary["duplicate_boxes"]
-    print(f"同图同类多框: {d['n_images_with_dup']} 张图 / {d['n_dup_pairs']} 对, "
-          f"框中心距中位 {d['gap_px_median']}px (max {d['gap_px_max']}px) -> 重复标注")
+    print(f"Same-class multi-box: {d['n_images_with_dup']} images / {d['n_dup_pairs']} pairs, "
+          f"median box-center distance {d['gap_px_median']}px (max {d['gap_px_max']}px) -> duplicate annotation")
     return summary
 
 
-# ----------------------------------------------------------------- 模型侧: 与人工框比对
+# ----------------------------------------------------------------- Model side: comparison against human boxes
 
 def model_qc(data_root: str, split_filter: str, weight: str, out_dir: str,
              conf_miss: float, jitter_thr: float, area_tol: float) -> dict:
@@ -191,7 +199,7 @@ def model_qc(data_root: str, split_filter: str, weight: str, out_dir: str,
     split_map = load_split_map("splits/split.csv")
     pairs = load_pairs(data_root)
 
-    # 待检图像: 按 split 过滤
+    # Images to check: filtered by split
     imgs = []
     for pr in pairs:
         sp = split_map.get(pr["pair_id"], "")
@@ -202,7 +210,7 @@ def model_qc(data_root: str, split_filter: str, weight: str, out_dir: str,
             if os.path.exists(p):
                 imgs.append(p)
     imgs = sorted(set(imgs))
-    print(f"待检图像 {len(imgs)} 张")
+    print(f"Images to check: {len(imgs)}")
 
     model = YOLO(weight)
     results = model.predict(imgs, conf=0.05, iou=0.5, verbose=False)
@@ -259,7 +267,7 @@ def model_qc(data_root: str, split_filter: str, weight: str, out_dir: str,
                          "area_ratio": round(pa / ga, 3) if ga > 0 else "",
                          "conf": round(float(cf[best_i]), 3)})
 
-            # 错标: 别的类别的框与人工框高重叠
+            # Class confusion: a box of another class overlaps the human box heavily
             for cj in range(len(CLASSES)):
                 if cj == ci:
                     continue
@@ -289,19 +297,19 @@ def model_qc(data_root: str, split_filter: str, weight: str, out_dir: str,
            "iou_p05": round(q(ious, .05), 3) if ious else None,
            "center_offset_px_median": round(q(offs, .5), 1) if offs else None,
            "center_offset_px_p95": round(q(offs, .95), 1) if offs else None}
-    print("模型-人工框比对:", json.dumps(out, ensure_ascii=False))
+    print("Model-vs-human box comparison:", json.dumps(out, ensure_ascii=False))
     return out
 
 
 def main() -> None:
-    ap = argparse.ArgumentParser(description="标注质检: 漏标/错标/框松紧/框位置抖动")
-    ap.add_argument("--data", default="data", help="数据根目录")
-    ap.add_argument("--model", default="", help="检测器权重(不给则只跑标签侧统计)")
+    ap = argparse.ArgumentParser(description="Annotation QC: missed detections / class confusion / loose-tight boxes / box jitter")
+    ap.add_argument("--data", default="data", help="dataset root")
+    ap.add_argument("--model", default="", help="detector weights (without them only the label-side statistics run)")
     ap.add_argument("--split", default="all", choices=["train", "val", "test", "all"])
-    ap.add_argument("--out", default="analysis", help="输出目录")
-    ap.add_argument("--conf-miss", type=float, default=0.50, help="判漏标/错标的置信度门槛")
-    ap.add_argument("--jitter-thr-px", type=float, default=25.0, help="人工框与模型框中心差门槛")
-    ap.add_argument("--area-tol", type=float, default=0.15, help="框面积比允许偏差")
+    ap.add_argument("--out", default="analysis", help="output directory")
+    ap.add_argument("--conf-miss", type=float, default=0.50, help="confidence threshold for missed detection / class confusion")
+    ap.add_argument("--jitter-thr-px", type=float, default=25.0, help="center-difference threshold between human box and model box")
+    ap.add_argument("--area-tol", type=float, default=0.15, help="allowed deviation of the box area ratio")
     args = ap.parse_args()
 
     summary = jitter_report(args.data, args.split, args.out)

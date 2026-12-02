@@ -1,17 +1,17 @@
 #!/usr/bin/env python3
-"""统计 6 类物体在不同输入分辨率下的实际像素宽度。
+"""Measure the actual pixel width of the 6 object classes at different input resolutions.
 
-用途: 输入分辨率 imgsz 该定多大, 取决于物体缩放后还剩多少像素。
-      本脚本把每张图的每个标注框按 letterbox 单边比换算到目标 imgsz,
-      统计各类物体的像素尺寸分布, 并给出小目标分档计数。
+Purpose: how large the input resolution imgsz should be depends on how many pixels an object keeps after scaling.
+      This script converts every annotation box of every image to the target imgsz using the letterbox
+      single-side ratio, reports the pixel-size distribution per class, and counts the small-object bins.
 
-缩放规则(与 ultralytics letterbox 一致):
-    scale = imgsz / max(W, H)          # 单边比, 长边缩到 imgsz
-    框宽_px = 框宽_归一化 × W × scale
+Scaling rule (same as the ultralytics letterbox):
+    scale = imgsz / max(W, H)          # single-side ratio, the long side is scaled to imgsz
+    box_width_px = box_width_normalized * W * scale
 
-输出:
-  analysis/object_scale.csv      每类 × 每个 imgsz 的统计
-  analysis/object_scale_raw.csv  每个框的原始数值(便于画分布图)
+Outputs:
+  analysis/object_scale.csv      statistics per class x per imgsz
+  analysis/object_scale_raw.csv  raw per-box values (for plotting distributions)
 """
 from __future__ import annotations
 
@@ -38,7 +38,7 @@ def main() -> None:
     args = ap.parse_args()
     os.chdir(ROOT)
 
-    # 每张图所属 split(按 pair), 用于分别统计 train/val/test
+    # Split of each image (by pair), used to tally train/val/test separately
     split_of_img: dict[str, str] = {}
     if os.path.exists(args.split_manifest):
         with open(args.split_manifest, encoding="utf-8") as f:
@@ -73,7 +73,7 @@ def main() -> None:
                 cid = int(p[0])
                 if cid >= len(CLASSES):
                     continue
-                fw, fh = float(p[3]), float(p[4])     # 归一化宽高
+                fw, fh = float(p[3]), float(p[4])     # normalized width/height
                 rec = {"image": fn, "group": group, "split": split,
                        "class": CLASSES[cid], "class_cn": CLASS_CN[CLASSES[cid]],
                        "img_w": W, "img_h": H}
@@ -81,14 +81,14 @@ def main() -> None:
                     scale = s / max(W, H)
                     rec[f"w_{s}"] = round(fw * W * scale, 2)
                     rec[f"h_{s}"] = round(fh * H * scale, 2)
-                    # 短边: 细长物体(笔)的真正瓶颈是短边而非宽度
+                    # Short side: for slender objects (the pen) the short side, not the width, is the real bottleneck
                     rec[f"short_{s}"] = round(min(fw * W, fh * H) * scale, 2)
                 rows.append(rec)
                 n_box += 1
 
-    print(f"扫描 {n_img} 张图, {n_box} 个框")
+    print(f"Scanned {n_img} images, {n_box} boxes")
 
-    # ---- 汇总表 ----
+    # ---- Summary table ----
     os.makedirs(args.out, exist_ok=True)
     out_rows = []
     for cls in CLASSES:
@@ -96,7 +96,7 @@ def main() -> None:
         if not sub:
             continue
         orig_w = [r["img_w"] for r in sub]
-        # 原始像素宽度(用归一化宽 × 该图宽)
+        # Original pixel width (normalized width * that image's width)
         raw_w = []
         for r in sub:
             raw_w.append(r["w_640"] / (640 / max(r["img_w"], r["img_h"])))
@@ -123,7 +123,7 @@ def main() -> None:
                 "short_median": round(st.median(sorted(r[f"short_{s}"] for r in sub)), 1),
                 "short_min": round(min(r[f"short_{s}"] for r in sub), 1),
             })
-    # 全体
+    # All classes pooled
     for s in IMGSZ_LIST:
         ws = sorted(r[f"w_{s}"] for r in rows)
         n = len(ws)
@@ -157,9 +157,9 @@ def main() -> None:
         w.writeheader()
         w.writerows(rows)
 
-    # ---- 控制台摘要 ----
-    print("\n=== 各类物体输入宽度中位数(p05~p95) ===")
-    hdr = f"{'类别':<6}" + "".join(f"{s:>22}" for s in IMGSZ_LIST)
+    # ---- Console summary ----
+    print("\n=== Median input width per class (p05~p95) ===")
+    hdr = f"{'class':<6}" + "".join(f"{s:>22}" for s in IMGSZ_LIST)
     print(hdr)
     for cls in CLASSES:
         line = f"{CLASS_CN[cls]:<6}"
@@ -168,22 +168,22 @@ def main() -> None:
             line += f"{r['w_median']:>7.0f} ({r['w_p05']:.0f}~{r['w_p95']:.0f})".rjust(22)
         print(line)
     print()
-    print("=== 短边中位(细长物体的真实瓶颈) 与 τ 像素预算 ===")
-    print(f"{'类别':<6}" + "".join(f"{s:>18}" for s in IMGSZ_LIST))
+    print("=== Short-side median (the real bottleneck for slender objects) and tau pixel budget ===")
+    print(f"{'class':<6}" + "".join(f"{s:>18}" for s in IMGSZ_LIST))
     for cls in CLASSES:
         line = f"{CLASS_CN[cls]:<6}"
         for s in IMGSZ_LIST:
             r = next(x for x in out_rows if x["class"] == cls and x["imgsz"] == s)
             line += f"{r['short_median']:>7.0f} / min{r['short_min']:.0f}".rjust(18)
         print(line)
-    # τ 折算到模型输入像素: 图像 4:3 -> 对角线/长边 = 1.25
-    print("  τ预算" + "".join(f"{0.03*1.25*s:>18.1f}" for s in IMGSZ_LIST) + "   (τ=0.03 换算的中心误差上限)")
+    # tau converted to model input pixels: image 4:3 -> diagonal/long side = 1.25
+    print("  tau budget" + "".join(f"{0.03*1.25*s:>18.1f}" for s in IMGSZ_LIST) + "   (center-error budget implied by tau=0.03)")
     print()
-    print("=== 小目标占比(<16px / <32px) ===")
+    print("=== Small-object share (<16px / <32px) ===")
     for s in IMGSZ_LIST:
         r = next(x for x in out_rows if x["class"] == "ALL" and x["imgsz"] == s)
         print(f"  imgsz={s:5d}: <16px {r['pct_lt16']:5.1f}%   <32px {r['pct_lt32']:5.1f}%   "
-              f"中位 {r['w_median']:.0f}px  最小 {r['w_min']:.0f}px")
+              f"median {r['w_median']:.0f}px  min {r['w_min']:.0f}px")
     print(f"\n-> {args.out}/object_scale.csv")
     print(f"-> {args.out}/object_scale_raw.csv")
 

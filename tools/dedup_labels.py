@@ -1,16 +1,19 @@
 #!/usr/bin/env python3
-"""去除标签文件里的同类重复框。
+"""Remove duplicate boxes of the same class from the label files.
 
-背景: 组员 ck 的 Roboflow 导出里, 每个物体被标了两次(一次贴合、一次略松),
-      同类框对的 IoU 中位 0.987, 全部 > 0.75, 无一例是真正的不同实例。
-      YOLO 训练会把这两行当成两个实例, 相当于教检测器重复输出同一个物体。
+Background: in the Roboflow export of team member ck every object was labelled twice
+      (once tight, once slightly loose). The median IoU of those same-class box pairs is
+      0.987, all of them are > 0.75, and not a single one is a genuinely different
+      instance. YOLO training reads those two lines as two instances, which amounts to
+      teaching the detector to output the same object twice.
 
-规则: 同类别、IoU > --iou 阈值 时只保留第一个出现的框。
-      不同类别的框一律保留(遮挡关系下的同名不同物是合法的)。
+Rule: for the same class, when IoU > the --iou threshold only the first box that appears
+      is kept. Boxes of different classes are always kept (under occlusion two objects
+      of the same name are legitimate).
 
-用法:
+Usage:
   python3 tools/dedup_labels.py --data data --apply
-  python3 tools/dedup_labels.py --data data          # 只检查不写入
+  python3 tools/dedup_labels.py --data data          # check only, nothing written
 """
 from __future__ import annotations
 
@@ -93,15 +96,15 @@ def main() -> None:
                     with open(path, "w", encoding="utf-8") as f:
                         f.write("\n".join(kept) + "\n")
 
-    print(f"同类重复框(IoU > {args.iou}): {n_removed} 个, 分布在 {n_files} 个标签文件")
+    print(f"duplicate same-class boxes (IoU > {args.iou}): {n_removed} in {n_files} label files")
     for r in report[:10]:
-        print(f"  {r['group']}/{r['file']}: {r['before']} -> {r['after']} 行")
+        print(f"  {r['group']}/{r['file']}: {r['before']} -> {r['after']} lines")
     if len(report) > 10:
-        print(f"  ... 其余 {len(report)-10} 个文件")
+        print(f"  ... and {len(report)-10} more files")
     if report and not args.apply:
-        print("(检查模式, 未写入)")
+        print("(check mode, nothing written)")
     elif report:
-        print("原文件已备份为 *.txt.dup")
+        print("the original files were backed up as *.txt.dup")
     with open(args.out, "w", encoding="utf-8") as f:
         json.dump({"iou_threshold": args.iou, "files_changed": n_files,
                    "boxes_removed": n_removed, "detail": report},

@@ -1,4 +1,4 @@
-# DeskCheck 检测器训练配置
+# DeskCheck detector training configuration
 path: /mnt/e/College_Projects/CV/data
 train: ../splits/train.txt
 val: ../splits/val.txt

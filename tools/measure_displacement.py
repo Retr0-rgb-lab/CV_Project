@@ -1,15 +1,15 @@
 #!/usr/bin/env python3
-"""最终位移估计: 跨区域合并同一物体的新旧轮廓后, 计算质心差。
+"""Final displacement estimate: merge the old and new outlines of the same object across regions, then compute the centroid difference.
 
-步骤:
-  1. 差分 -> 变化区域
-  2. 每个区域内用梯度差分离: old_part(gB-gA>m) / new_part(gA-gB>m)
-  3. 归类区域:
-       moved  = 同时含大量 old 与 new (同一物体的前后足迹都在此)
-       left   = 只有 old (物体离开 / 移动的旧侧)
-       appeared = 只有 new (物体出现 / 移动的新侧)
-  4. 合并所有 moved+left 的 old_part 与 所有 moved+appeared 的 new_part,
-     两者质心差 = 位移
+Steps:
+  1. Difference -> change regions
+  2. Inside each region, split by gradient difference: old_part(gB-gA>m) / new_part(gA-gB>m)
+  3. Classify the regions:
+       moved  = contains plenty of both old and new (the before and after footprints of the same object are here)
+       left   = only old (the object left / the old side of a move)
+       appeared = only new (the object appeared / the new side of a move)
+  4. Merge the old_part of all moved+left with the new_part of all moved+appeared;
+     the difference of the two centroids = the displacement
 """
 from __future__ import annotations
 

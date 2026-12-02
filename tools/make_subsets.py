@@ -1,31 +1,35 @@
 #!/usr/bin/env python3
-"""生成 B1 学习曲线的训练子集(按 capture group 整组切)。
+"""Build the training subsets for the B1 learning curve (split by whole capture group).
 
-用途
+Purpose
 ----
-B1 要回答的是"250 张标注到底够不够"。做法是按**标注量**切训练集,
-在完全相同的验证集上训练, 画出 mAP/recall 随标注量的曲线。
+B1 answers the question "are 250 annotations enough". The approach is to split the training
+set by **annotation count**, train on exactly the same validation set, and plot the
+mAP/recall curve against the annotation count.
 
-为什么必须按 capture group 整组切
+Why the split must keep the capture groups intact
 --------------------------------
-本数据集是"同一张桌子的前后两张照片"构成的 pair。如果按图片随机切,
-同一个 pair 的 before/after 可能被拆到训练集和验证集两边 ->
-验证集里出现了训练时见过的物体和场景, 指标虚高, 曲线不可信。
-所以子集必须以 capture group 为最小单位整组取, 保证 pair 完整。
+This dataset consists of "before/after photos of the same desk" pairs. If the images are
+split at random, the before/after of the same pair may end up on both sides (training set
+and validation set) -> the validation set then contains objects and scenes already seen
+during training, the metrics are inflated and the curve is untrustworthy.
+So a subset must take whole capture groups as its smallest unit, which keeps every pair
+intact.
 
-注意
+Note
 ----
-子集只从 **train** 切(G6-G10 这类相机移动组也在 train 里, 它们对检测器
-仍有价值)。val/test 完全不参与, 保证学习曲线是横向比较而不是数据泄漏。
+The subsets are cut from **train** only (the camera-moved groups such as G6-G10 are in train
+as well, they are still valuable for the detector). val/test take no part at all, so that
+the learning curve stays a cross-comparison and not a data leak.
 
-输入 / 输出
+Input / Output
 -----------
-输入 : splits/split.csv(取 train 的 pair 与组) + splits/train.txt
-输出 : splits/subsets/train_25.txt / train_50.txt / train_100.txt
-       (每行一个图像绝对路径, 格式与 ultralytics 的 train.txt 一致)
-       splits/subsets/summary.csv(子集构成表)
+Input : splits/split.csv (the train pairs and groups) + splits/train.txt
+Output : splits/subsets/train_25.txt / train_50.txt / train_100.txt
+       (one absolute image path per line, the same format as the ultralytics train.txt)
+       splits/subsets/summary.csv (subset composition table)
 
-示例
+Examples
 ----
     python3 tools/make_subsets.py
     python3 tools/make_subsets.py --fractions 25 50 100 --dry-run
@@ -42,19 +46,22 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SPLITS = os.path.join(REPO, "splits")
 
-# 相机移动组(与 tools/make_splits.py 的常量保持一致): 这些组的"不变"事件 GT 不可靠,
-# 只用于检测器训练。子集里至少保留一个干净组, 避免学习曲线退化。
+# Camera-moved groups (kept consistent with the constant of tools/make_splits.py): the
+# "unchanged" event GT of these groups is unreliable, they are only used for the detector
+# training. Keep at least one clean group in the subset, otherwise the learning curve
+# degenerates.
 CAMERA_MOVED = {"G6", "G7", "G8", "G9", "G10"}
 
 
 def load_train_pairs() -> list[dict]:
-    """读 splits/split.csv 中 split=train 的 pair。"""
+    """Read the pairs with split=train from splits/split.csv."""
     path = os.path.join(SPLITS, "split.csv")
     rows = []
     with open(path, encoding="utf-8") as f:
         for r in csv.DictReader(f):
             if r["split"] == "train":
-                # split.csv 的 before/after 已经是 data/ 下的相对路径(images/<组>/<图>.jpg)
+                # the before/after of split.csv are already relative paths under data/
+                # (images/<group>/<image>.jpg)
                 r["_abs_before"] = os.path.join(REPO, "data", r["before"])
                 r["_abs_after"] = os.path.join(REPO, "data", r["after"])
                 rows.append(r)
@@ -62,16 +69,20 @@ def load_train_pairs() -> list[dict]:
 
 
 def make_subsets(pairs: list[dict], fractions: list[int]) -> list[dict]:
-    """按 capture group 整组取, 造出各百分比的子集。
+    """Take whole capture groups to build the subset of each percentage.
 
-    规则(确定、可复现):
-      1. 最小单位是 **capture group**(如 HK_c2 含 7 对), 不是 group。
-         同一 capture group 的 pair 必须整体进出, 否则 before/after 可能被拆散。
-      2. 穷举所有 capture group 组合(train 只有 10 个组, 2^10 组合, 代价可忽略),
-         取"pair 数最接近目标"的一组。
-      3. 子集里至少要有一个**干净组**(非相机移动组), 否则学习曲线会退化成
-         "在晃动画面上训练"的学习曲线, 结论不可用。
-      4. 并列时取组数少的、组名字典序小的, 保证结果唯一。
+    Rules (deterministic, reproducible):
+      1. The smallest unit is a **capture group** (e.g. HK_c2 holds 7 pairs), not a group.
+         The pairs of one capture group must enter and leave together, otherwise the
+         before/after may be split apart.
+      2. Enumerate every combination of capture groups (train has only 10 groups, 2^10
+         combinations, the cost is negligible) and take the one whose "pair count is
+         closest to the target".
+      3. The subset must contain at least one **clean group** (a non camera-moved group),
+         otherwise the learning curve degenerates into "a curve trained on shaky frames"
+         and the conclusion is unusable.
+      4. On ties take fewer groups first, then the lexicographically smaller group names,
+         so that the result is unique.
     """
     by_cg: dict[str, list[dict]] = {}
     for p in pairs:
@@ -107,39 +118,40 @@ def make_subsets(pairs: list[dict], fractions: list[int]) -> list[dict]:
 
 
 def main() -> None:
-    ap = argparse.ArgumentParser(description="生成 B1 学习曲线的训练子集")
+    ap = argparse.ArgumentParser(description="Build the training subsets for the B1 learning curve")
     ap.add_argument("--fractions", nargs="+", type=int, default=[25, 50, 100])
     ap.add_argument("--out-dir", default=os.path.join(SPLITS, "subsets"))
-    ap.add_argument("--dry-run", action="store_true", help="只打印构成, 不写文件")
+    ap.add_argument("--dry-run", action="store_true", help="Only print the composition, do not write files")
     args = ap.parse_args()
 
     pairs = load_train_pairs()
     if not pairs:
-        raise SystemExit("splits/split.csv 里没有 train 的 pair")
+        raise SystemExit("no train pair in splits/split.csv")
     subsets = make_subsets(pairs, args.fractions)
 
     total_pairs = len(pairs)
     for s in subsets:
         groups = ",".join(s["groups"])
-        print(f"train_{s['fraction']}%: {len(s['pairs'])}/{total_pairs} 对 "
-              f"(目标 {s['target_pairs']:.1f}), {len(s['images'])} 张, "
-              f"干净 {s['n_clean_pairs']} 对 / 相机移动 {s['n_camera_moved_pairs']} 对")
-        print(f"    组 = {groups}")
-        # pair 完整性自检: 同一 pair 的 before/after 必须在同一子集里
+        print(f"train_{s['fraction']}%: {len(s['pairs'])}/{total_pairs} pairs "
+              f"(target {s['target_pairs']:.1f}), {len(s['images'])} images, "
+              f"clean {s['n_clean_pairs']} pairs / camera-moved {s['n_camera_moved_pairs']} pairs")
+        print(f"    groups = {groups}")
+        # pair integrity self-check: the before/after of one pair must stay in the same subset
         imgs = set(s["images"])
         bad = [p for p in s["pairs"]
                if p["_abs_before"] not in imgs or p["_abs_after"] not in imgs]
         if bad:
-            raise SystemExit(f"子集 train_{s['fraction']}% 存在 pair 被拆散: {bad[:3]}")
-        # 与 train.txt 的一致性自检: 子集图片必须是原 train 清单的子集
+            raise SystemExit(f"subset train_{s['fraction']}% has pairs split apart: {bad[:3]}")
+        # consistency self-check against train.txt: the subset images must be a subset
+        # of the original train list
         train_imgs = {l.strip() for l in open(os.path.join(SPLITS, "train.txt"), encoding="utf-8")
                       if l.strip()}
         outside = imgs - train_imgs
         if outside:
-            raise SystemExit(f"子集含 train 清单之外的图片: {sorted(outside)[:3]}")
+            raise SystemExit(f"subset contains images outside the train list: {sorted(outside)[:3]}")
 
     if args.dry_run:
-        print("\n[dry-run] 未写文件")
+        print("\n[dry-run] no file written")
         return
 
     os.makedirs(args.out_dir, exist_ok=True)
@@ -149,7 +161,7 @@ def main() -> None:
         with open(path, "w", encoding="utf-8") as f:
             for ip in sorted(set(s["images"])):
                 f.write(ip + "\n")
-        print(f"已写出: {os.path.relpath(path, REPO)} ({len(set(s['images']))} 行)")
+        print(f"written: {os.path.relpath(path, REPO)} ({len(set(s['images']))} lines)")
         summary.append({
             "subset": f"train_{s['fraction']}", "fraction_pct": s["fraction"],
             "n_pairs": len(s["pairs"]), "n_images": len(set(s["images"])),
@@ -164,7 +176,7 @@ def main() -> None:
         w = csv.DictWriter(f, fieldnames=list(summary[0].keys()))
         w.writeheader()
         w.writerows(summary)
-    print(f"已写出: {os.path.relpath(os.path.join(args.out_dir, 'summary.csv'), REPO)}")
+    print(f"written: {os.path.relpath(os.path.join(args.out_dir, 'summary.csv'), REPO)}")
 
 
 if __name__ == "__main__":

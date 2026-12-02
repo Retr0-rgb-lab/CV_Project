@@ -1,36 +1,36 @@
 #!/usr/bin/env python3
-"""DeskCheck 统一检测评测脚本 —— 三人横向对比的唯一口径。
+"""DeskCheck unified detection evaluation script -- the single reference for the three-way comparison.
 
-为什么必须自写
+Why it must be written by hand
+------------------------------
+1. `yolo val model=<coco>.pt data=our.yaml` uses the **class names that come with the model**,
+   the 80 COCO classes do not match the 6 classes of this project, so the result is wrong without any error -> the B0 zero-shot baseline has to be written by hand.
+2. The state decision cares about "how accurate the box center is" (center error vs tau) and "whether it is detected at all"
+   (recall@conf), and ultralytics does not produce these two metrics.
+3. The three members must compute the metrics with **the same code**, otherwise implementation differences leak into the comparison.
+
+Produced metrics
+----------------
+  AP@0.5 / AP@0.75 / AP@0.5:0.95      101-point interpolation, aligned with ultralytics 8.4
+  P / R @ the F1-optimal confidence    note: not the conf that was passed in
+  recall@the application threshold (default 0.25)   the state decision (added/removed) relies on "whether it is detected at all"
+  box center error p50 / p95 / share over tau     maps directly onto the pixel budget of tau=0.03
+  small/medium/large object recall (binned by model input pixels)  <16 / 16-32 / >32 px
+
+Input / Output
 --------------
-1. `yolo val model=<coco>.pt data=我们的.yaml` 用的是**模型自带的类别名**,
-   COCO 80 类与本项目 6 类不一致, 结果算错且不报错 -> B0 零样本只能自写。
-2. 状态判定关心的是"框中心准不准"(中心误差 vs τ) 与 "检不检得到"
-   (recall@conf), 这两个指标 ultralytics 不产出。
-3. 三人必须用**同一份代码**算指标, 否则差异里混着实现差异。
+Input : --model weights (optionally with --coco-zero-shot) or --pred-csv existing predictions
+Output : --out metrics CSV; optional --json details; optional --save-preds prediction detail CSV
 
-产出指标
---------
-  AP@0.5 / AP@0.75 / AP@0.5:0.95      101 点插值, 与 ultralytics 8.4 对齐
-  P / R @ F1 最优置信度                注意: 不是传入的 conf
-  recall@应用阈值(默认 0.25)           状态判定(新增/移除)依赖"检不检得到"
-  框中心误差 p50 / p95 / 超 τ 占比     直接对应 τ=0.03 的像素预算
-  小/中/大目标召回(按模型输入像素分档)  <16 / 16-32 / >32 px
-
-输入 / 输出
------------
-输入 : --model 权重 (可加 --coco-zero-shot) 或 --pred-csv 已有预测
-输出 : --out 指标 CSV; 可选 --json 明细; 可选 --save-preds 预测明细 CSV
-
-示例
-----
-    # 训练好的模型
+Example
+-------
+    # A trained model
     python3 tools/eval_detector.py --model analysis/runs/li/baseline__xxx/stage2/weights/best.pt \
         --split val --out analysis/results/baseline_val.csv
-    # B0 零样本: COCO 权重直接推理, 类别名映射到本项目 6 类
+    # B0 zero-shot: run the COCO weights directly, map the class names onto the 6 classes of this project
     python3 tools/eval_detector.py --model models/yolov8n.pt --coco-zero-shot \
         --split val --out analysis/baseline/coco_zeroshot_val.csv
-    # 离线复算(不需要 GPU)
+    # Recompute offline (no GPU needed)
     python3 tools/eval_detector.py --pred-csv preds_val.csv --split val --out re_eval.csv
 """
 from __future__ import annotations
@@ -48,30 +48,30 @@ from dataset_format import CLASS_CN, CLASSES, TAU, canonical_class  # noqa: E402
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
-# COCO 类别名 -> 本项目类别(仅 B0 零样本用)。名称来自 ultralytics 的模型 names,
-# 已用 yolov8n.pt 实证: bottle=39, wine glass=40, cup=41, laptop=63, mouse=64, keyboard=66。
-# pen / calculator 在 COCO 里没有对应类 -> 结构性为 0。
+# COCO class name -> class of this project (only used for the B0 zero-shot baseline). The names come from the model names of ultralytics,
+# verified with yolov8n.pt: bottle=39, wine glass=40, cup=41, laptop=63, mouse=64, keyboard=66.
+# pen / calculator have no counterpart in COCO -> structurally 0.
 COCO_NAME_TO_OURS = {
     "bottle": "bottle",
-    "cup": "bottle",        # 水杯常被识别成 cup
+    "cup": "bottle",        # the water cup is often recognized as cup
     "wine glass": "bottle",
     "laptop": "laptop",
     "mouse": "mouse",
     "keyboard": "keyboard",
 }
 
-# AP 的召回采样点(与 ultralytics utils/metrics.py 的 _AP_X 一致)
+# The recall sampling points of AP (identical to _AP_X in ultralytics utils/metrics.py)
 AP_X = [i / 100 for i in range(101)]
 IOU_ALL = [round(0.5 + 0.05 * i, 2) for i in range(10)]
 
 
-# ----------------------------------------------------------------- 工具
+# ----------------------------------------------------------------- Tools
 
 def read_split_images(split: str) -> list[str]:
-    """读 splits/<split>.txt(绝对路径)。"""
+    """Read splits/<split>.txt (absolute paths)."""
     p = os.path.join(REPO, "splits", f"{split}.txt")
     if not os.path.exists(p):
-        raise SystemExit(f"找不到切分清单: {p}")
+        raise SystemExit(f"split manifest not found: {p}")
     with open(p, encoding="utf-8") as f:
         return [l.strip() for l in f if l.strip()]
 
@@ -83,10 +83,10 @@ def image_size(path: str) -> tuple[int, int]:
 
 
 def load_gt(img_paths: list[str], data_root: str) -> dict[str, dict]:
-    """读 GT: {图片路径: {"size":(W,H), "items":[{"cls","bbox","cx","cy","w","h"}]}}
+    """Read the GT: {image path: {"size":(W,H), "items":[{"cls","bbox","cx","cy","w","h"}]}}
 
-    标签是 YOLO 格式的**逐图归一化**坐标, 换算像素必须用该图自身尺寸
-    (数据集里有 5 种分辨率: 4032x3024 / 4080x3072 / 4624x3472 / 5780x4352 ...)。
+    The labels are **per-image normalized** coordinates in YOLO format, so converting them to pixels
+    must use the size of that very image (the dataset has 5 resolutions: 4032x3024 / 4080x3072 / 4624x3472 / 5780x4352 ...).
     """
     gt = {}
     for ip in img_paths:
@@ -130,7 +130,7 @@ def iou_matrix(dets: list, gts: list) -> list[list[float]]:
 
 
 def compute_ap(recall: list[float], precision: list[float]) -> float:
-    """101 点插值 AP —— 与 ultralytics 8.4 的 compute_ap 逐字对齐。"""
+    """101-point interpolated AP -- aligned word for word with the compute_ap of ultralytics 8.4."""
     if not recall:
         return 0.0
     mrec = [0.0] + list(recall) + [recall[-1] if len(recall) else 1.0, 1.0]
@@ -143,13 +143,13 @@ def compute_ap(recall: list[float], precision: list[float]) -> float:
         while idx < len(recall) and recall[idx] < thr:
             idx += 1
         ap += mpre[1 + idx] if 1 + idx < len(mpre) else 0.0
-    return ap / len(AP_X)      # 101 个召回点的均值(与 ultralytics 的 .mean() 一致)
+    return ap / len(AP_X)      # the mean over the 101 recall points (identical to the .mean() of ultralytics)
 
 
-# ----------------------------------------------------------------- 评测核心
+# ----------------------------------------------------------------- Evaluation core
 
 def evaluate(preds: dict[str, list[dict]], gt: dict[str, dict], imgsz: int) -> dict:
-    """preds: {图片路径: [{"cls","conf","bbox"}]}; gt: load_gt 的输出。"""
+    """preds: {image path: [{"cls","conf","bbox"}]}; gt: the output of load_gt."""
     per_class = {c: {"dets": [], "n_gt": 0} for c in CLASSES}
     for ip, g in gt.items():
         for it in g["items"]:
@@ -164,13 +164,13 @@ def evaluate(preds: dict[str, list[dict]], gt: dict[str, dict], imgsz: int) -> d
         dets = info["dets"]
         n_gt = info["n_gt"]
         dets_sorted = sorted(dets, key=lambda t: -t[1]["conf"])
-        # --- 逐 IoU 阈值做贪心匹配, 得到 TP/FP 序列 ---
+        # --- Greedy matching per IoU threshold, giving the TP/FP sequences ---
         tp_by_iou = {thr: [] for thr in [0.5, 0.75] + IOU_ALL}
         fp_by_iou = {thr: [] for thr in tp_by_iou}
-        matched_at = {}          # (iou_thr, ip) -> 已用 GT 下标集合
-        match50: dict[int, int] = {}   # 检测序号 -> IoU0.5 下配对的 GT 下标(-1 未配对)
-        gt_hit_conf: dict[tuple, float] = {}   # (图, 类内GT序号) -> 命中它的最高置信度
-        center_err = []         # (ip, px, d) 仅 IoU0.5 且 conf>=app_conf 的 TP 上统计
+        matched_at = {}          # (iou_thr, ip) -> the set of already used GT indices
+        match50: dict[int, int] = {}   # detection index -> the matched GT index at IoU 0.5 (-1 when unmatched)
+        gt_hit_conf: dict[tuple, float] = {}   # (image, GT index inside the class) -> the highest confidence that hit it
+        center_err = []         # (ip, px, d) counted only on the TP with IoU 0.5 and conf>=app_conf
         for di, (ip, d) in enumerate(dets_sorted):
             g = gt.get(ip)
             gts = [it["bbox"] for it in g["items"] if it["cls"] == cls] if g else []
@@ -198,7 +198,7 @@ def evaluate(preds: dict[str, list[dict]], gt: dict[str, dict], imgsz: int) -> d
                     fp_by_iou[thr].append(1)
                 if thr == 0.5:
                     match50[di] = best_j
-            # 中心误差: 必须用 IoU0.5 下**真正配上的**那个 GT 框
+            # Center error: must use the GT box that was **really matched** at IoU 0.5
             gj = match50.get(di, -1)
             if gj >= 0:
                 key = (ip, gj)
@@ -222,7 +222,7 @@ def evaluate(preds: dict[str, list[dict]], gt: dict[str, dict], imgsz: int) -> d
                 precisions.append(ctp / (ctp + cfp) if (ctp + cfp) else 0.0)
             return compute_ap(recalls, precisions)
 
-        # --- F1 最优置信度(按 conf 降序累计 TP/FP) ---
+        # --- F1-optimal confidence (accumulate TP/FP in descending conf order) ---
         best_f1, best_conf, best_p, best_r = 0.0, 0.0, 0.0, 0.0
         ctp = cfp = 0
         for i, (ip, d) in enumerate(dets_sorted):
@@ -252,18 +252,18 @@ def evaluate(preds: dict[str, list[dict]], gt: dict[str, dict], imgsz: int) -> d
 
 
 def _ap_avg(ap_at) -> float:
-    """mAP@0.5:0.95 —— 10 个 IoU 阈值下 AP 的平均(与 ultralytics 一致)。"""
+    """mAP@0.5:0.95 -- the mean of the AP over the 10 IoU thresholds (identical to ultralytics)."""
     vals = [ap_at(t) for t in IOU_ALL]
     vals = [v for v in vals if not math.isnan(v)]
     return sum(vals) / len(vals) if vals else float("nan")
 
 
-# ----------------------------------------------------------------- 预测生成
+# ----------------------------------------------------------------- Prediction generation
 
 def predict_with_model(model_path: str, img_paths: list[str], imgsz: int,
                        conf: float, iou: float, device: str | None,
                        coco_zero_shot: bool) -> tuple[dict, dict]:
-    """跑模型拿预测。返回 (preds, mapping_info)。"""
+    """Run the model to get the predictions. Returns (preds, mapping_info)."""
     from ultralytics import YOLO
 
     model = YOLO(model_path)
@@ -271,7 +271,7 @@ def predict_with_model(model_path: str, img_paths: list[str], imgsz: int,
     if isinstance(names, list):
         names = dict(enumerate(names))
 
-    # 按**类别名**映射(而不是硬编码索引), 避免两套编号混用
+    # Map by **class name** (instead of hard-coded indices) to avoid mixing two numbering schemes
     idx_to_ours, ignored = {}, []
     for idx, name in names.items():
         nm = str(name).strip().lower()
@@ -310,10 +310,11 @@ def predict_with_model(model_path: str, img_paths: list[str], imgsz: int,
 
 
 def predict_from_csv(path: str, keep: set[str] | None = None) -> dict:
-    """读已有预测 CSV: image,class,conf,x1,y1,x2,y2
+    """Read an existing prediction CSV: image,class,conf,x1,y1,x2,y2
 
-    keep 给定时只保留这些图 —— 预测文件可能覆盖了更大的范围(比如整库推理),
-    评测 split 之外的框必须丢掉, 否则它们会被算成 FP, 拉低 mAP。
+    When keep is given only those images are kept -- the prediction file may cover a wider range
+    (for example a run over the whole dataset), and the boxes outside the evaluated split must be
+    dropped, otherwise they are counted as FP and drag the mAP down.
     """
     preds: dict[str, list[dict]] = {}
     with open(path, encoding="utf-8") as f:
@@ -331,18 +332,18 @@ def predict_from_csv(path: str, keep: set[str] | None = None) -> dict:
     return preds
 
 
-# ----------------------------------------------------------------- 汇总输出
+# ----------------------------------------------------------------- Summary output
 
 def summarize(results: dict, preds: dict, gt: dict, imgsz: int,
               app_conf: float) -> tuple[list[dict], dict]:
-    """把逐类指标整理成表格行 + 明细 dict。"""
+    """Turn the per-class metrics into table rows plus a detail dict."""
     rows = []
-    # 尺寸分档: GT 框宽按 letterbox 缩放到模型输入像素
+    # Size bins: the GT box width scaled to the model input pixels with letterbox
     bins = {"<16px": [0, 0], "16-32px": [0, 0], ">32px": [0, 0]}   # [n_gt, n_hit]
     for ip, g in gt.items():
         W, H = g["size"]
         scale = imgsz / max(W, H)
-        cls_idx = {c: 0 for c in CLASSES}       # 每类在该图内的 GT 序号
+        cls_idx = {c: 0 for c in CLASSES}       # the GT index of each class inside this image
         for it in g["items"]:
             k = cls_idx[it["cls"]]
             cls_idx[it["cls"]] = k + 1
@@ -356,7 +357,7 @@ def summarize(results: dict, preds: dict, gt: dict, imgsz: int,
     for cls in CLASSES:
         r = results[cls]
         n_gt, n_det = r["n_gt"], r["n_det"]
-        # recall@应用阈值: 被"conf>=app_conf 且 IoU>=0.5"的检测框命中的 GT 占比
+        # recall@the application threshold: the share of GT hit by a detection box with "conf>=app_conf and IoU>=0.5"
         hit = sum(1 for v in r["gt_hit_conf"].values() if v >= app_conf)
         recall_app = hit / n_gt if n_gt else float("nan")
 
@@ -382,7 +383,7 @@ def summarize(results: dict, preds: dict, gt: dict, imgsz: int,
             "n_center_samples": len(ce),
         })
 
-    # 汇总行
+    # Summary row
     def mean(key):
         vals = [r[key] for r in rows if not math.isnan(r[key])]
         return sum(vals) / len(vals) if vals else float("nan")
@@ -412,26 +413,26 @@ def summarize(results: dict, preds: dict, gt: dict, imgsz: int,
 # ----------------------------------------------------------------- main
 
 def main() -> None:
-    ap = argparse.ArgumentParser(description="DeskCheck 统一检测评测")
-    ap.add_argument("--model", help="权重路径(.pt)")
+    ap = argparse.ArgumentParser(description="DeskCheck unified detection evaluation")
+    ap.add_argument("--model", help="weight path (.pt)")
     ap.add_argument("--coco-zero-shot", action="store_true",
-                    help="模型是 COCO 预训练权重, 按类别名映射到本项目 6 类(B0 用)")
-    ap.add_argument("--pred-csv", help="已有预测 CSV(image,class,conf,x1,y1,x2,y2)")
+                    help="the model is a COCO pretrained weight, map the class names onto the 6 classes of this project (for B0)")
+    ap.add_argument("--pred-csv", help="existing prediction CSV(image,class,conf,x1,y1,x2,y2)")
     ap.add_argument("--split", default="val", choices=["train", "val", "test"])
     ap.add_argument("--data", default=os.path.join(REPO, "data"))
     ap.add_argument("--imgsz", type=int, default=1280)
-    ap.add_argument("--conf", type=float, default=0.001, help="出框阈值(AP 用)")
+    ap.add_argument("--conf", type=float, default=0.001, help="box emission threshold (used for AP)")
     ap.add_argument("--iou", type=float, default=0.7, help="NMS IoU")
-    ap.add_argument("--app-conf", type=float, default=0.25, help="应用阈值(recall/中心误差用)")
+    ap.add_argument("--app-conf", type=float, default=0.25, help="application threshold (used for recall/center error)")
     ap.add_argument("--device", default=None)
-    ap.add_argument("--out", help="指标 CSV 输出路径")
-    ap.add_argument("--json", help="明细 JSON 输出路径")
-    ap.add_argument("--save-preds", help="保存预测明细 CSV")
+    ap.add_argument("--out", help="output path of the metrics CSV")
+    ap.add_argument("--json", help="output path of the detail JSON")
+    ap.add_argument("--save-preds", help="save the prediction detail CSV")
     ap.add_argument("--run-name", default="")
     args = ap.parse_args()
 
     if not args.model and not args.pred_csv:
-        ap.error("必须给 --model 或 --pred-csv")
+        ap.error("either --model or --pred-csv is required")
 
     img_paths = read_split_images(args.split)
     gt = load_gt(img_paths, args.data)
@@ -469,7 +470,7 @@ def main() -> None:
             w.writeheader()
             for r in rows:
                 w.writerow({k: (round(v, 5) if isinstance(v, float) else v) for k, v in r.items()})
-        print(f"指标表已写入: {os.path.relpath(args.out, REPO)}")
+        print(f"metrics table written: {os.path.relpath(args.out, REPO)}")
 
     if args.save_preds:
         os.makedirs(os.path.dirname(os.path.abspath(args.save_preds)), exist_ok=True)
@@ -480,7 +481,7 @@ def main() -> None:
                 for d in ds:
                     w.writerow([os.path.relpath(ip, REPO), d["cls"], round(d["conf"], 5)]
                                + [round(v, 2) for v in d["bbox"]])
-        print(f"预测明细已写入: {os.path.relpath(args.save_preds, REPO)}")
+        print(f"prediction details written: {os.path.relpath(args.save_preds, REPO)}")
 
     if args.json:
         os.makedirs(os.path.dirname(os.path.abspath(args.json)), exist_ok=True)
@@ -491,19 +492,19 @@ def main() -> None:
                        "rows": [{k: (None if isinstance(v, float) and math.isnan(v) else v)
                                  for k, v in r.items()} for r in rows]},
                       f, ensure_ascii=False, indent=1)
-        print(f"明细已写入: {os.path.relpath(args.json, REPO)}")
+        print(f"details written: {os.path.relpath(args.json, REPO)}")
 
-    # 控制台摘要(中文按两列宽计算, 否则表格会错位)
+    # Console summary (the Chinese text is measured with a width of two columns, otherwise the table would be misaligned)
     def dw(s: str, width: int) -> str:
-        """按显示宽度左对齐补空格(中日韩字符占 2 列)。"""
+        """Left-align and pad with spaces by display width (CJK characters take 2 columns)."""
         import unicodedata
         w = sum(2 if unicodedata.east_asian_width(c) in "WF" else 1 for c in str(s))
         return str(s) + " " * max(0, width - w)
 
     print(f"\n== {run_name} | split={args.split} | imgsz={args.imgsz} | "
-          f"app_conf={args.app_conf} | 图 {len(img_paths)} 张")
-    header = (dw("类别", 12) + f"{'n_gt':>6}{'AP50':>9}{'AP75':>9}{'AP50-95':>10}"
-              f"{'R@conf':>9}{'中心p50':>10}{'中心p95':>10}{'>τ占比':>9}")
+          f"app_conf={args.app_conf} | {len(img_paths)} images")
+    header = (dw("Class", 12) + f"{'n_gt':>6}{'AP50':>9}{'AP75':>9}{'AP50-95':>10}"
+              f"{'R@conf':>9}{'ctr p50':>10}{'ctr p95':>10}{'over tau':>9}")
     print(header)
     for r in rows:
         def fmt(v, n=4):
@@ -512,7 +513,7 @@ def main() -> None:
               f"{fmt(r['ap50_95']):>10}{fmt(r['recall_at_app_conf']):>9}"
               f"{fmt(r['center_err_p50']):>10}{fmt(r['center_err_p95']):>10}"
               f"{fmt(r['center_err_over_tau_pct'], 1):>9}")
-    print("\n尺寸分档召回(模型输入像素):")
+    print("\nRecall by size bin (model input pixels):")
     for k, v in size_stats.items():
         r = f"{v['recall']:.3f}" if not math.isnan(v["recall"]) else "n/a"
         print(f"  {k:<10} n_gt={v['n_gt']:<5} recall={r}")
