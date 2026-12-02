@@ -1,0 +1,9 @@
+pair_id,group,split,class,gt_status,pred_status,gt_d,pred_d,pred_conf_before,pred_conf_after,n_det_before,n_det_after,possible_cause
+G3_P10,G3,val,laptop,(无事件),移除,,,0.38718,,1,0,class confusion: this box overlaps the GT keyboard box with IoU=0.99 (before image)
+G4_P09,G4,test,keyboard,移除,(无事件),,,,,,,missed detection (the class was not detected in either image)
+G4_P09,G4,test,pen,(无事件),新增,,,,0.31453,0,2,"false positive (the class does not exist in GT, detected only in after)"
+HK_P20,HK,test,laptop,不变,(无事件),0.0014,,,,,,missed detection (the class was not detected in either image)
+HK_P22,HK,val,pen,不变,(无事件),0.0,,,,,,missed detection (the class was not detected in either image)
+HK_P37,HK,val,pen,不变,(无事件),0.0007,,,,,,missed detection (the class was not detected in either image)
+HK_P51,HK,test,calculator,(无事件),不变,,0.0010280113889103565,0.84038,0.80085,4,4,"false positive (the class does not exist in GT, detected in both images)"
+HK_P52,HK,test,calculator,(无事件),不变,,0.0008216189687421336,0.94711,0.95245,2,2,"false positive (the class does not exist in GT, detected in both images)"

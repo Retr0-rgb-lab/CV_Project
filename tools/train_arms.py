@@ -366,6 +366,20 @@ COMPARISON_SCHEMES: dict = {
                    "warmup_epochs": 3},
         "layerwise": {"bb_lr_mult": 0.1, "neck_lr_mult": 0.5, "head_lr_mult": 1.0},
     },
+    "lwhead2": {
+        "desc": "one-stage, backbone lr x0.1 and head lr x2.0 (head learns faster)",
+        "stage1": None,
+        "stage2": {"epochs": COMPARISON_EPOCHS, "freeze": None, "lr0": 1e-3,
+                   "warmup_epochs": 3},
+        "layerwise": {"bb_lr_mult": 0.1, "neck_lr_mult": 1.0, "head_lr_mult": 2.0},
+    },
+    "lwhead05": {
+        "desc": "one-stage, backbone lr x0.1 and head lr x0.5 (head learns slower)",
+        "stage1": None,
+        "stage2": {"epochs": COMPARISON_EPOCHS, "freeze": None, "lr0": 1e-3,
+                   "warmup_epochs": 3},
+        "layerwise": {"bb_lr_mult": 0.1, "neck_lr_mult": 1.0, "head_lr_mult": 0.5},
+    },
     "lwwd0": {
         "desc": "one-stage, uniform lr, backbone weight decay disabled",
         "stage1": None,

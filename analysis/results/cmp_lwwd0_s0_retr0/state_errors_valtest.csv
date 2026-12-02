@@ -1,0 +1,12 @@
+pair_id,group,split,class,gt_status,pred_status,gt_d,pred_d,pred_conf_before,pred_conf_after,n_det_before,n_det_after,possible_cause
+G2_P10,G2,test,pen,(无事件),移除,,,0.28452,,1,0,"false positive (the class does not exist in GT, detected only in before)"
+G3_P05,G3,val,pen,不变,(无事件),0.0013,,,,,,missed detection (the class was not detected in either image)
+G3_P09,G3,val,bottle,不变,移除,0.0004,,0.90909,,1,0,"suspected missed detection in the after image (GT has the object and the after image has a box, but it was not detected)"
+G4_P09,G4,test,calculator,(无事件),不变,,0.0025648770845046473,0.3128,0.28885,3,2,class confusion: this box overlaps the GT laptop box with IoU=0.67 (before image)
+G4_P10,G4,test,calculator,(无事件),新增,,,,0.77917,0,1,"false positive (the class does not exist in GT, detected only in after)"
+HK_P20,HK,test,laptop,不变,(无事件),0.0014,,,,,,missed detection (the class was not detected in either image)
+HK_P22,HK,val,pen,不变,(无事件),0.0,,,,,,missed detection (the class was not detected in either image)
+HK_P29,HK,val,calculator,不变,(无事件),0.0048,,,,,,missed detection (the class was not detected in either image)
+HK_P37,HK,val,pen,不变,(无事件),0.0007,,,,,,missed detection (the class was not detected in either image)
+HK_P51,HK,test,calculator,(无事件),不变,,0.0008428857758561876,0.9062,0.90508,3,3,"false positive (the class does not exist in GT, detected in both images)"
+HK_P52,HK,test,calculator,(无事件),不变,,0.0007031024652441933,0.96597,0.96922,4,4,"false positive (the class does not exist in GT, detected in both images)"
