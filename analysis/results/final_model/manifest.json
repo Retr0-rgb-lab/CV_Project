@@ -1,15 +1,17 @@
 {
- "arm": "final_s2",
- "desc": "最终模型 seed=2(基线配置)",
+ "arm": "cmp_lwneck05_s0",
+ "desc": "one-stage, backbone lr x0.1 and neck lr x0.5 -- seed 0, fixed 60 epochs",
  "tags": [
-  "final"
+  "comparison",
+  "fixed_length",
+  "lwneck05"
  ],
  "member": "retr0",
- "started_at": "2026-12-01T23:39:57",
+ "started_at": "2026-12-02T20:50:19",
  "argv": [
   "/mnt/e/College_Projects/CV/tools/run_experiment.py",
   "--arm",
-  "final_s2",
+  "cmp_lwneck05_s0",
   "--member",
   "retr0"
  ],
@@ -21,7 +23,7 @@
   "ultralytics": "8.4.224"
  },
  "git": {
-  "commit": "a9f0ce097b9f37858fa76b4a9406ff12cd3bcf5d",
+  "commit": "68e6b973f0cb08dd78751d895e5e2c4aaea7d8ce",
   "dirty": true
  },
  "data": {
@@ -33,7 +35,7 @@
  },
  "stages": [
   {
-   "stage": "stage1",
+   "stage": "stage2",
    "model_in": "/mnt/e/College_Projects/CV/models/yolov8n.pt",
    "args": {
     "imgsz": 1280,
@@ -43,10 +45,10 @@
     "momentum": 0.9,
     "weight_decay": 0.0005,
     "nbs": 16,
-    "patience": 20,
+    "patience": 1000,
     "cache": "ram",
     "workers": 0,
-    "seed": 2,
+    "seed": 0,
     "deterministic": true,
     "amp": true,
     "multi_scale": false,
@@ -64,91 +66,42 @@
     "hsv_h": 0.015,
     "hsv_s": 0.7,
     "hsv_v": 0.4,
-    "epochs": 30,
-    "freeze": 10,
-    "lr0": 0.001,
-    "warmup_epochs": 3,
-    "warmup_bias_lr": 0.1,
-    "warmup_momentum": 0.8
-   },
-   "run_dir": "analysis/runs/retr0/final_s2__20261201-233957/stage1",
-   "elapsed_sec": 206.5,
-   "best": {
-    "epochs_run": 30,
-    "epoch": 30.0,
-    "time": 186.114,
-    "train/box_loss": 0.1716,
-    "train/cls_loss": 0.15477,
-    "train/dfl_loss": 0.80603,
-    "metrics/precision(B)": 0.98673,
-    "metrics/recall(B)": 0.95734,
-    "metrics/mAP50(B)": 0.99824,
-    "metrics/mAP50-95(B)": 0.91626,
-    "val/box_loss": 0.3463,
-    "val/cls_loss": 0.23865,
-    "val/dfl_loss": 0.8679,
-    "lr/pg0": 4.3e-05,
-    "lr/pg1": 4.3e-05,
-    "lr/pg2": 4.3e-05
-   }
-  },
-  {
-   "stage": "stage2",
-   "model_in": "/mnt/e/College_Projects/CV/analysis/runs/retr0/final_s2__20261201-233957/stage1/weights/best.pt",
-   "args": {
-    "imgsz": 1280,
-    "batch": 8,
-    "optimizer": "AdamW",
-    "lrf": 0.01,
-    "momentum": 0.9,
-    "weight_decay": 0.0005,
-    "nbs": 16,
-    "patience": 20,
-    "cache": "ram",
-    "workers": 0,
-    "seed": 2,
-    "deterministic": true,
-    "amp": true,
-    "multi_scale": false,
-    "mosaic": 0.0,
-    "close_mosaic": 0,
-    "mixup": 0.0,
-    "copy_paste": 0.0,
-    "fliplr": 0.0,
-    "flipud": 0.0,
-    "degrees": 0.0,
-    "translate": 0.0,
-    "scale": 0.2,
-    "shear": 0.0,
-    "perspective": 0.0,
-    "hsv_h": 0.015,
-    "hsv_s": 0.7,
-    "hsv_v": 0.4,
-    "epochs": 100,
+    "epochs": 60,
     "freeze": null,
-    "lr0": 0.0005
+    "lr0": 0.001,
+    "warmup_epochs": 3
    },
-   "run_dir": "analysis/runs/retr0/final_s2__20261201-233957/stage2",
-   "elapsed_sec": 513.0,
+   "run_dir": "analysis/runs/retr0/cmp_lwneck05_s0__20261202-205019/stage2",
+   "elapsed_sec": 458.9,
    "best": {
-    "epochs_run": 71,
-    "epoch": 51.0,
-    "time": 347.502,
-    "train/box_loss": 0.1616,
-    "train/cls_loss": 0.14786,
-    "train/dfl_loss": 0.77748,
-    "metrics/precision(B)": 0.99291,
-    "metrics/recall(B)": 0.962,
-    "metrics/mAP50(B)": 0.99134,
-    "metrics/mAP50-95(B)": 0.93132,
-    "val/box_loss": 0.32355,
-    "val/cls_loss": 0.23266,
-    "val/dfl_loss": 0.83184,
-    "lr/pg0": 0.0002525,
-    "lr/pg1": 0.0002525,
-    "lr/pg2": 0.0002525
+    "epochs_run": 60,
+    "epoch": 58.0,
+    "time": 423.836,
+    "train/box_loss": 0.13135,
+    "train/cls_loss": 0.12127,
+    "train/dfl_loss": 0.77857,
+    "metrics/precision(B)": 0.97857,
+    "metrics/recall(B)": 0.99259,
+    "metrics/mAP50(B)": 0.99829,
+    "metrics/mAP50-95(B)": 0.94758,
+    "val/box_loss": 0.29056,
+    "val/cls_loss": 0.19595,
+    "val/dfl_loss": 0.82575,
+    "lr/pg0": 5.95e-05,
+    "lr/pg1": 5.95e-06,
+    "lr/pg2": 2.975e-05,
+    "lr/pg3": 5.95e-05,
+    "lr/pg4": 5.95e-05
    }
   }
  ],
- "finished_at": "2026-12-01T23:52:03"
+ "layerwise": {
+  "stage": "stage2",
+  "config": {
+   "bb_lr_mult": 0.1,
+   "neck_lr_mult": 0.5,
+   "head_lr_mult": 1.0
+  }
+ },
+ "finished_at": "2026-12-02T20:58:08"
 }
