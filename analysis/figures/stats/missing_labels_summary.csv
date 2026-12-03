@@ -1,0 +1,13 @@
+pair_id,split,class,image,max_conf,n_runs
+HK_P52,test,calculator,HK_P52_before_IMG20261127223730.jpg,0.9781,35
+HK_P52,test,calculator,HK_P52_after_IMG20261127223730_01.jpg,0.9766,34
+HK_P51,test,calculator,HK_P51_before_IMG20261127223727.jpg,0.9605,32
+HK_P51,test,calculator,HK_P51_after_IMG20261127223728.jpg,0.9592,31
+G2_P07,test,laptop,G2_P07_after_IMG_1991.jpg,0.9583,10
+G3_P10,val,laptop,G3_P10_before_IMG_2017.jpg,0.8943,7
+G3_P10,val,laptop,G3_P10_after_IMG_2018.jpg,0.8765,7
+G3_P09,val,laptop,G3_P09_before_IMG_2015.jpg,0.8426,3
+G2_P09,test,laptop,G2_P09_before_IMG_1994.jpg,0.8353,3
+HK_P29,val,laptop,HK_P29_after_IMG20261127222844.jpg,0.8332,3
+G2_P08,test,laptop,G2_P08_after_IMG_1993.jpg,0.8215,4
+G2_P08,test,laptop,G2_P08_before_IMG_1992.jpg,0.8174,4

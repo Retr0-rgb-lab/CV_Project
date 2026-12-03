@@ -1,0 +1,24 @@
+capture_group,split,n_pairs,desk,member
+G1,val,10,desk A (retr0 own desk),retr0
+G10,train,10,desk B (ck desk),ck
+G2,test,10,desk A (retr0 own desk),retr0
+G3,val,10,desk A (retr0 own desk),retr0
+G4,test,10,desk A (retr0 own desk),retr0
+G5,train,10,desk A (retr0 own desk),retr0
+G6,train,10,desk B (ck desk),ck
+G7,train,10,desk B (ck desk),ck
+G8,train,10,desk B (ck desk),ck
+G9,train,10,desk B (ck desk),ck
+HK_c1,train,2,"desk C (member huakun, two devices)",huakun
+HK_c10,val,1,"desk C (member huakun, two devices)",huakun
+HK_c11,val,2,"desk C (member huakun, two devices)",huakun
+HK_c12,train,3,"desk C (member huakun, two devices)",huakun
+HK_c13,test,2,"desk C (member huakun, two devices)",huakun
+HK_c2,train,7,"desk C (member huakun, two devices)",huakun
+HK_c3,test,1,"desk C (member huakun, two devices)",huakun
+HK_c4,test,1,"desk C (member huakun, two devices)",huakun
+HK_c5,val,1,"desk C (member huakun, two devices)",huakun
+HK_c6,test,1,"desk C (member huakun, two devices)",huakun
+HK_c7,val,1,"desk C (member huakun, two devices)",huakun
+HK_c8,train,2,"desk C (member huakun, two devices)",huakun
+HK_c9,test,1,"desk C (member huakun, two devices)",huakun

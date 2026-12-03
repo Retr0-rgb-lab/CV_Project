@@ -1,0 +1,13 @@
+scope,signal,label,n_missed,pct_missed,n_confusion,pct_confusion,n_false_positive,pct_false_positive,n_other,pct_other,n_all,pct_all
+all_runs,lowconf_box,Low-confidence box at site (0.05-0.25),371,43.24,37,39.78,13,13.4,28,59.57,449,41.0
+all_runs,zero_det_image,Zero-detection image,112,13.05,0,0.0,0,0.0,0,0.0,112,10.23
+all_runs,one_sided,Detection in one image only,113,13.17,20,21.51,3,3.09,0,0.0,136,12.42
+all_runs,cross_class,Cross-class high-confidence overlap,295,34.38,30,32.26,4,4.12,19,40.43,348,31.78
+all_runs,whole_image_lowconf,Whole-image low confidence,130,15.15,0,0.0,0,0.0,0,0.0,130,11.87
+all_runs,ANY_SIGNAL,Any of the signals above,688,80.19,65,69.89,17,17.53,34,72.34,804,73.42
+cmp_arms,lowconf_box,Low-confidence box at site (0.05-0.25),91,31.6,5,17.24,2,5.26,0,0.0,98,27.53
+cmp_arms,zero_det_image,Zero-detection image,104,36.11,0,0.0,0,0.0,0,0.0,104,29.21
+cmp_arms,one_sided,Detection in one image only,34,11.81,15,51.72,0,0.0,0,0.0,49,13.76
+cmp_arms,cross_class,Cross-class high-confidence overlap,97,33.68,13,44.83,0,0.0,0,0.0,110,30.9
+cmp_arms,whole_image_lowconf,Whole-image low confidence,104,36.11,0,0.0,0,0.0,0,0.0,104,29.21
+cmp_arms,ANY_SIGNAL,Any of the signals above,263,91.32,21,72.41,2,5.26,0,0.0,286,80.34

@@ -1,0 +1,7 @@
+class,mean_test_ap50_95,std_test_ap50_95,min,max,worst_scheme_seed
+keyboard,0.811803,0.206741,0.13597,0.99336,cmp_lwhead2_s1_retr0
+pen,0.848955,0.158818,0.12178,0.92121,cmp_lwhead2_s1_retr0
+laptop,0.89852,0.168864,0.10891,0.9505,cmp_lwhead2_s1_retr0
+bottle,0.908712,0.167337,0.12475,0.96129,cmp_lwhead2_s1_retr0
+calculator,0.912958,0.172988,0.14851,1.0,cmp_lwhead2_s1_retr0
+mouse,0.944233,0.174729,0.12871,1.0,cmp_lwhead2_s1_retr0

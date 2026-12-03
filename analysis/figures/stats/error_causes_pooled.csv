@@ -1,0 +1,111 @@
+possible_cause,count
+missed detection (the class was not detected in either image),641
+漏检(该类两图都没检出),76
+"suspected missed detection in the after image (GT has the object and the after image has a box, but it was not detected)",76
+"false positive (the class does not exist in GT, detected in both images)",60
+"suspected missed detection in the before image (GT has the object and the before image has a box, but it was not detected)",49
+"误检(GT 中该类不存在, 两图都检出了)",20
+class confusion or wrong state decision,15
+class confusion: this box overlaps the GT keyboard box with IoU=0.98 (before image),10
+"false positive (the class does not exist in GT, detected only in after)",10
+"疑似 before 漏检(GT 有该物体且 before 有框, 但 before 未检出)",8
+"疑似 after 漏检(GT 有该物体且 after 有框, 但 after 未检出)",7
+"false positive (the class does not exist in GT, detected only in before)",7
+class confusion: this box overlaps the GT keyboard box with IoU=0.97 (before image),3
+class confusion: this box overlaps the GT keyboard box with IoU=0.96 (before image),3
+class confusion: this box overlaps the GT keyboard box with IoU=0.99 (before image),3
+class confusion: this box overlaps the GT keyboard box with IoU=0.98 (after image),3
+class confusion: this box overlaps the GT keyboard box with IoU=0.97 (after image),2
+displacement does not exceed the threshold (d=0.0002 <= tau),2
+class confusion: this box overlaps the GT keyboard box with IoU=0.95 (before image),2
+class confusion: this box overlaps the GT keyboard box with IoU=0.92 (before image),2
+class confusion: this box overlaps the GT laptop box with IoU=0.94 (before image),2
+class confusion: this box overlaps the GT laptop box with IoU=0.96 (before image),2
+class confusion: this box overlaps the GT keyboard box with IoU=0.95 (after image),2
+class confusion: this box overlaps the GT calculator box with IoU=0.98 (after image),2
+类间混淆: 该框与 GT 的 keyboard 框重叠 IoU=0.97(after 图),2
+类别错判或状态错判,2
+类间混淆: 该框与 GT 的 calculator 框重叠 IoU=0.90(before 图),1
+类间混淆: 该框与 GT 的 bottle 框重叠 IoU=0.92(before 图),1
+box center displacement exceeds the threshold (d=0.3238 > tau),1
+box center displacement exceeds the threshold (d=0.1484 > tau),1
+box center displacement exceeds the threshold (d=0.4782 > tau),1
+class confusion: this box overlaps the GT laptop box with IoU=0.78 (after image),1
+displacement does not exceed the threshold (d=0.0136 <= tau),1
+box center displacement exceeds the threshold (d=0.0304 > tau),1
+class confusion: this box overlaps the GT laptop box with IoU=0.93 (before image),1
+class confusion: this box overlaps the GT laptop box with IoU=0.89 (before image),1
+class confusion: this box overlaps the GT laptop box with IoU=0.80 (before image),1
+class confusion: this box overlaps the GT calculator box with IoU=0.95 (before image),1
+box center displacement exceeds the threshold (d=0.1706 > tau),1
+displacement does not exceed the threshold (d=0.0019 <= tau),1
+class confusion: this box overlaps the GT laptop box with IoU=0.90 (before image),1
+box center displacement exceeds the threshold (d=0.3504 > tau),1
+box center displacement exceeds the threshold (d=0.3730 > tau),1
+class confusion: this box overlaps the GT calculator box with IoU=0.96 (before image),1
+displacement does not exceed the threshold (d=0.0006 <= tau),1
+box center displacement exceeds the threshold (d=0.0585 > tau),1
+box center displacement exceeds the threshold (d=0.2720 > tau),1
+class confusion: this box overlaps the GT keyboard box with IoU=0.94 (before image),1
+class confusion: this box overlaps the GT bottle box with IoU=0.97 (after image),1
+class confusion: this box overlaps the GT laptop box with IoU=0.91 (before image),1
+class confusion: this box overlaps the GT laptop box with IoU=0.95 (before image),1
+class confusion: this box overlaps the GT calculator box with IoU=0.83 (before image),1
+box center displacement exceeds the threshold (d=0.4530 > tau),1
+box center displacement exceeds the threshold (d=0.6421 > tau),1
+class confusion: this box overlaps the GT laptop box with IoU=0.98 (before image),1
+class confusion: this box overlaps the GT calculator box with IoU=0.89 (before image),1
+box center displacement exceeds the threshold (d=0.4760 > tau),1
+class confusion: this box overlaps the GT laptop box with IoU=0.88 (before image),1
+box center displacement exceeds the threshold (d=0.1267 > tau),1
+box center displacement exceeds the threshold (d=0.2239 > tau),1
+box center displacement exceeds the threshold (d=0.5115 > tau),1
+box center displacement exceeds the threshold (d=0.0889 > tau),1
+box center displacement exceeds the threshold (d=0.3598 > tau),1
+class confusion: this box overlaps the GT bottle box with IoU=0.94 (before image),1
+box center displacement exceeds the threshold (d=0.1120 > tau),1
+class confusion: this box overlaps the GT laptop box with IoU=0.95 (after image),1
+box center displacement exceeds the threshold (d=0.5223 > tau),1
+class confusion: this box overlaps the GT calculator box with IoU=0.93 (before image),1
+box center displacement exceeds the threshold (d=0.1322 > tau),1
+box center displacement exceeds the threshold (d=0.0813 > tau),1
+box center displacement exceeds the threshold (d=0.2121 > tau),1
+box center displacement exceeds the threshold (d=0.5142 > tau),1
+box center displacement exceeds the threshold (d=0.3113 > tau),1
+box center displacement exceeds the threshold (d=0.2132 > tau),1
+box center displacement exceeds the threshold (d=0.3233 > tau),1
+box center displacement exceeds the threshold (d=0.2382 > tau),1
+box center displacement exceeds the threshold (d=0.0510 > tau),1
+box center displacement exceeds the threshold (d=0.0923 > tau),1
+class confusion: this box overlaps the GT pen box with IoU=0.90 (before image),1
+class confusion: this box overlaps the GT laptop box with IoU=0.83 (after image),1
+class confusion: this box overlaps the GT calculator box with IoU=0.94 (before image),1
+class confusion: this box overlaps the GT laptop box with IoU=0.86 (after image),1
+class confusion: this box overlaps the GT calculator box with IoU=0.97 (before image),1
+class confusion: this box overlaps the GT laptop box with IoU=0.85 (before image),1
+box center displacement exceeds the threshold (d=0.0332 > tau),1
+box center displacement exceeds the threshold (d=0.3553 > tau),1
+class confusion: this box overlaps the GT laptop box with IoU=0.84 (before image),1
+displacement does not exceed the threshold (d=0.0013 <= tau),1
+box center displacement exceeds the threshold (d=0.1938 > tau),1
+box center displacement exceeds the threshold (d=0.3466 > tau),1
+box center displacement exceeds the threshold (d=0.2401 > tau),1
+box center displacement exceeds the threshold (d=0.2122 > tau),1
+box center displacement exceeds the threshold (d=0.0395 > tau),1
+box center displacement exceeds the threshold (d=0.3782 > tau),1
+box center displacement exceeds the threshold (d=0.3248 > tau),1
+box center displacement exceeds the threshold (d=0.6430 > tau),1
+class confusion: this box overlaps the GT keyboard box with IoU=0.80 (after image),1
+class confusion: this box overlaps the GT keyboard box with IoU=1.00 (after image),1
+class confusion: this box overlaps the GT keyboard box with IoU=0.94 (after image),1
+"suspected missed detection in the before image (GT has the object, detected in after but not in before)",1
+class confusion: this box overlaps the GT laptop box with IoU=0.67 (before image),1
+class confusion: this box overlaps the GT bottle box with IoU=0.95 (before image),1
+box center displacement exceeds the threshold (d=0.0400 > tau),1
+类间混淆: 该框与 GT 的 keyboard 框重叠 IoU=0.96(before 图),1
+类间混淆: 该框与 GT 的 keyboard 框重叠 IoU=0.99(before 图),1
+类间混淆: 该框与 GT 的 keyboard 框重叠 IoU=0.92(after 图),1
+类间混淆: 该框与 GT 的 keyboard 框重叠 IoU=0.95(before 图),1
+类间混淆: 该框与 GT 的 keyboard 框重叠 IoU=0.94(before 图),1
+框中心位移超阈(d=0.0329 > τ),1
+类间混淆: 该框与 GT 的 keyboard 框重叠 IoU=0.98(before 图),1

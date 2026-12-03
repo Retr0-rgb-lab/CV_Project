@@ -1,0 +1,52 @@
+{
+  "n_runs_all": 42,
+  "n_runs_cmp": 24,
+  "n_pooled_error_rows_all_runs": 1095,
+  "n_pooled_error_rows_cmp_arms": 356,
+  "pooled_error_decomposition_all_runs": {
+    "missed": 858,
+    "confusion": 93,
+    "false_positive": 97,
+    "other": 47
+  },
+  "pooled_error_decomposition_all_runs_pct": {
+    "missed": 78.36,
+    "confusion": 8.49,
+    "false_positive": 8.86,
+    "other": 4.29
+  },
+  "pooled_error_decomposition_cmp_arms": {
+    "missed": 288,
+    "confusion": 29,
+    "false_positive": 38,
+    "other": 1
+  },
+  "pooled_error_decomposition_cmp_arms_pct": {
+    "missed": 80.9,
+    "confusion": 8.15,
+    "false_positive": 10.67,
+    "other": 0.28
+  },
+  "per_scheme_errors": {
+    "cmp_lwbb01": 34,
+    "cmp_lwbb01wd0": 42,
+    "cmp_lwhead05": 45,
+    "cmp_lwhead2": 131,
+    "cmp_lwneck05": 19,
+    "cmp_lwwd0": 26,
+    "cmp_onestage": 34,
+    "cmp_twostage": 25
+  },
+  "event_support_val_test": {
+    "新增": 5,
+    "移除": 8,
+    "移动": 25,
+    "不变": 210
+  },
+  "false_alarm_denominator": 18,
+  "smallest_detectable_fa_rate": 0.1533,
+  "fa_pairs_needed_for_5_vs_10pct": 432,
+  "n_missing_label_candidates": 12,
+  "threshold_error_rows_all_runs": 47,
+  "threshold_error_rows_cmp_arms": 1
+}

@@ -1,0 +1,9 @@
+scope,error_type,count,pct
+all_runs,missed,858,78.36
+all_runs,confusion,93,8.49
+all_runs,false_positive,97,8.86
+all_runs,other,47,4.29
+cmp_arms,missed,288,80.9
+cmp_arms,confusion,29,8.15
+cmp_arms,false_positive,38,10.67
+cmp_arms,other,1,0.28

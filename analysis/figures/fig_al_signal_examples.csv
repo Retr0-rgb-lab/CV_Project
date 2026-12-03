@@ -1,0 +1,13 @@
+signal,arm,image,pair_id,class,max_conf
+s1_lowconf_object,cmp_lwbb01_s0,data/images/G2/G2_P07_after_IMG_1991.jpg,G2_P07,calculator,0.279
+s1_lowconf_object,cmp_lwbb01_s0,data/images/HK/HK_P20_before_IMG20261127222746.jpg,HK_P20,laptop,0.0
+s1_lowconf_object,cmp_lwbb01_s0,data/images/HK/HK_P37_after_IMG20261127222928_01.jpg,HK_P37,pen,0.39
+s2_zero_detections,cmp_lwhead2_s1,data/images/G2/G2_P03_after_IMG_1982.jpg,G2_P03,bottle,0.97
+s2_zero_detections,cmp_lwhead2_s1,data/images/G2/G2_P03_after_IMG_1982.jpg,G2_P03,calculator,0.968
+s2_zero_detections,cmp_lwhead2_s1,data/images/G2/G2_P03_after_IMG_1982.jpg,G2_P03,keyboard,0.969
+s3_class_one_sided,cmp_lwbb01_s1,data/images/G2/G2_P07_before_IMG_1990.jpg,G2_P07,keyboard,0.967
+s3_class_one_sided,cmp_lwbb01_s1,data/images/G2/G2_P07_after_IMG_1991.jpg,G2_P07,laptop,0.396
+s3_class_one_sided,cmp_lwbb01_s1,data/images/G3/G3_P10_before_IMG_2017.jpg,G3_P10,laptop,0.408
+s4_dual_class_region,cmp_lwbb01_s0,data/images/G2/G2_P07_before_IMG_1990.jpg,G2_P07,calculator,0.279
+s4_dual_class_region,cmp_lwbb01_s0,data/images/HK/HK_P52_before_IMG20261127223730.jpg,HK_P52,calculator,0.905
+s4_dual_class_region,cmp_lwbb01_s1,data/images/G3/G3_P10_before_IMG_2017.jpg,G3_P10,laptop,0.408
