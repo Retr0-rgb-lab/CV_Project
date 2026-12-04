@@ -4,7 +4,5 @@ HK_P19,HK,test,keyboard,不变,(无事件),0.0012,,,,,,missed detection (the cla
 HK_P20,HK,test,laptop,不变,(无事件),0.0014,,,,,,missed detection (the class was not detected in either image)
 HK_P29,HK,val,calculator,不变,(无事件),0.0048,,,,,,missed detection (the class was not detected in either image)
 HK_P37,HK,val,pen,不变,新增,0.0007,,,0.27287,0,3,"suspected missed detection in the before image (GT has the object and the before image has a box, but it was not detected)"
-HK_P51,HK,test,calculator,(无事件),不变,,0.001069976793947083,0.95201,0.95225,3,2,class confusion: this box overlaps the GT keyboard box with IoU=0.98 (before image)
 HK_P51,HK,test,keyboard,不变,(无事件),0.0021,,,,,,missed detection (the class was not detected in either image)
-HK_P52,HK,test,calculator,(无事件),不变,,0.00036070178597894404,0.96859,0.96952,3,3,class confusion: this box overlaps the GT keyboard box with IoU=0.98 (before image)
 HK_P52,HK,test,keyboard,不变,(无事件),0.0004,,,,,,missed detection (the class was not detected in either image)

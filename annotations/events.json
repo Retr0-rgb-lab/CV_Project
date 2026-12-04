@@ -29956,6 +29956,52 @@
    "split": "test",
    "before": "HK_P51_before_IMG20261127223727.jpg",
    "after": "HK_P51_after_IMG20261127223728.jpg",
+   "class": "calculator",
+   "class_cn": "计算器",
+   "change": "moved",
+   "status": "不变",
+   "bbox_before": [
+    2105.0,
+    490.0,
+    2668.3,
+    1013.3
+   ],
+   "bbox_after": [
+    2090.0,
+    485.0,
+    2670.0,
+    1025.0
+   ],
+   "center_before": [
+    2386.7,
+    751.6
+   ],
+   "center_after": [
+    2380.0,
+    755.0
+   ],
+   "displacement_px": 7.4,
+   "d": 0.0015,
+   "above_tau": false,
+   "image_size": [
+    4080,
+    3072
+   ],
+   "after_size": [
+    4080,
+    3072
+   ],
+   "same_aspect": true,
+   "diagonal_px": 5107.2,
+   "matched": true,
+   "deliberate": false
+  },
+  {
+   "pair_id": "HK_P51",
+   "group": "HK",
+   "split": "test",
+   "before": "HK_P51_before_IMG20261127223727.jpg",
+   "after": "HK_P51_after_IMG20261127223728.jpg",
    "class": "keyboard",
    "class_cn": "键盘",
    "change": "moved",
@@ -30166,6 +30212,52 @@
    ],
    "displacement_px": 12.1,
    "d": 0.0024,
+   "above_tau": false,
+   "image_size": [
+    4080,
+    3072
+   ],
+   "after_size": [
+    4080,
+    3072
+   ],
+   "same_aspect": true,
+   "diagonal_px": 5107.2,
+   "matched": true,
+   "deliberate": false
+  },
+  {
+   "pair_id": "HK_P52",
+   "group": "HK",
+   "split": "test",
+   "before": "HK_P52_before_IMG20261127223730.jpg",
+   "after": "HK_P52_after_IMG20261127223730_01.jpg",
+   "class": "calculator",
+   "class_cn": "计算器",
+   "change": "moved",
+   "status": "不变",
+   "bbox_before": [
+    2075.0,
+    530.0,
+    2645.0,
+    1056.7
+   ],
+   "bbox_after": [
+    2070.0,
+    530.0,
+    2658.3,
+    1060.0
+   ],
+   "center_before": [
+    2360.0,
+    793.4
+   ],
+   "center_after": [
+    2364.2,
+    795.0
+   ],
+   "displacement_px": 4.5,
+   "d": 0.0009,
    "above_tau": false,
    "image_size": [
     4080,

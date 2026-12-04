@@ -19,6 +19,10 @@ DeskCheck — COMP4423 计算机视觉小组项目。对比同一张桌子的前
 - 阈值标定：`python3 tools/calibrate_threshold.py`
 - 渲染可视化：`python3 tools/render_annotations.py --data data --out .`
 - 打包提交物：`python3 tools/build_dataset_zip.py --data data --out dist`
+- 预测侧事件表（与标注侧同 schema）：`python3 tools/write_pred_events.py --pred-csv <preds_*.csv> --split val test`
+  - `--self-check` 用 YOLO 标签当预测，要求与 `annotations/events.csv` 逐格一致（`deliberate` 列除外）
+- change-only 与 no-change 分来源误报：`python3 tools/eval_change_only.py --results analysis/results/<臂>_<成员>`
+  - 需要该臂已有 `pred_events_valtest.csv`（误报判定必须读预测侧事件表，读 `state_errors` 会把漏检误算成误报）
 - 无 lint / typecheck / 单元测试框架；**"测试"= 跑 `make_splits.py` 的覆盖与冲突校验**，任何改动后必须重跑并确认：三个 split 均 6/6 类 + 4/4 状态、图像跨 split 冲突 0、比例约 60/20/20。
 
 ## 项目结构

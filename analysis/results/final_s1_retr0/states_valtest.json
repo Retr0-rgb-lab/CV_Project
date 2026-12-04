@@ -8,8 +8,8 @@
  "metrics": {
   "n_pairs": 51,
   "n_records": 306,
-  "accuracy": 0.9640522875816994,
-  "n_spurious_events": 2,
+  "accuracy": 0.9705882352941176,
+  "n_spurious_events": 0,
   "per_status": {
    "新增": {
     "precision": 0.8333333333333334,
@@ -39,16 +39,16 @@
     "fn": 0
    },
    "不变": {
-    "precision": 0.9901477832512315,
-    "recall": 0.9571428571428572,
-    "f1": 0.9733656174334142,
-    "support": 210,
-    "tp": 201,
-    "fp": 2,
+    "precision": 1.0,
+    "recall": 0.9575471698113207,
+    "f1": 0.9783132530120482,
+    "support": 212,
+    "tp": 203,
+    "fp": 0,
     "fn": 9
    }
   },
-  "macro_f1": 0.9706141316310808,
+  "macro_f1": 0.9718510405257393,
   "confusion": {
    "新增": {
     "新增": 5,
@@ -72,21 +72,21 @@
     "新增": 1,
     "移除": 0,
     "移动": 0,
-    "不变": 201,
+    "不变": 203,
     "(无事件)": 8
    }
   },
   "nochange_pairs": 18,
   "false_alarm_pairs": 0,
   "false_alarm_rate": 0.0,
-  "static_center_p50": 0.00047683694544055496,
-  "static_center_p95": 0.0025863705672261816,
+  "static_center_p50": 0.00047807373960916604,
+  "static_center_p95": 0.002584025294362893,
   "static_center_max": 0.018460740660539626,
   "static_over_tau_pct": 0.0,
-  "n_static_samples": 201,
+  "n_static_samples": 203,
   "moving_center_p50": 0.1109541542428318,
   "moving_center_p95": 0.27858724328247536,
   "n_moving_samples": 25
  },
- "n_errors": 11
+ "n_errors": 9
 }

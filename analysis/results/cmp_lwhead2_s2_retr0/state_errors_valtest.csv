@@ -8,5 +8,4 @@ G4_P09,G4,test,keyboard,移除,(无事件),,,,,,,missed detection (the class was
 HK_P20,HK,test,laptop,不变,(无事件),0.0014,,,,,,missed detection (the class was not detected in either image)
 HK_P29,HK,val,calculator,不变,(无事件),0.0048,,,,,,missed detection (the class was not detected in either image)
 HK_P37,HK,val,pen,不变,新增,0.0007,,,0.25678,0,4,"suspected missed detection in the before image (GT has the object and the before image has a box, but it was not detected)"
-HK_P51,HK,test,calculator,(无事件),移除,,,0.38015,,3,0,"false positive (the class does not exist in GT, detected only in before)"
-HK_P52,HK,test,calculator,(无事件),不变,,0.0009109581442972786,0.83699,0.86395,4,3,"false positive (the class does not exist in GT, detected in both images)"
+HK_P51,HK,test,calculator,不变,移除,0.0015,,0.38015,,3,0,"suspected missed detection in the after image (GT has the object and the after image has a box, but it was not detected)"

@@ -10,6 +10,4 @@ G4_P07,G4,test,mouse,(无事件),移除,,,0.37291,,3,0,class confusion: this box
 HK_P20,HK,test,laptop,不变,(无事件),0.0014,,,,,,missed detection (the class was not detected in either image)
 HK_P29,HK,val,calculator,不变,(无事件),0.0048,,,,,,missed detection (the class was not detected in either image)
 HK_P37,HK,val,pen,不变,(无事件),0.0007,,,,,,missed detection (the class was not detected in either image)
-HK_P51,HK,test,calculator,(无事件),不变,,0.0009778313095475718,0.92505,0.9328,2,2,"false positive (the class does not exist in GT, detected in both images)"
 HK_P51,HK,test,pen,不变,移除,0.0033,,0.48155,,2,0,"suspected missed detection in the after image (GT has the object and the after image has a box, but it was not detected)"
-HK_P52,HK,test,calculator,(无事件),不变,,0.0008728346248736197,0.94251,0.9434,3,3,"false positive (the class does not exist in GT, detected in both images)"

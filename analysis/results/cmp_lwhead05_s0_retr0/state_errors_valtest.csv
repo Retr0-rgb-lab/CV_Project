@@ -11,5 +11,3 @@ G4_P08,G4,test,pen,新增,(无事件),,,,,,,missed detection (the class was not 
 G4_P09,G4,test,keyboard,移除,(无事件),,,,,,,missed detection (the class was not detected in either image)
 HK_P20,HK,test,laptop,不变,(无事件),0.0014,,,,,,missed detection (the class was not detected in either image)
 HK_P37,HK,val,pen,不变,(无事件),0.0007,,,,,,missed detection (the class was not detected in either image)
-HK_P51,HK,test,calculator,(无事件),不变,,0.0009308989323235496,0.96048,0.95916,3,3,"false positive (the class does not exist in GT, detected in both images)"
-HK_P52,HK,test,calculator,(无事件),不变,,0.0007601758283559358,0.95227,0.95462,4,4,"false positive (the class does not exist in GT, detected in both images)"

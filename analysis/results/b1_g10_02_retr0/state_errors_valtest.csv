@@ -155,9 +155,7 @@ HK_P38,HK,val,bottle,不变,(无事件),0.0014,,,,,,missed detection (the class 
 HK_P38,HK,val,calculator,不变,移除,0.0017,,0.44985,,46,0,"suspected missed detection in the after image (GT has the object and the after image has a box, but it was not detected)"
 HK_P38,HK,val,pen,(无事件),不变,,0.0019005332487144545,0.38486,0.45492,48,44,class confusion: this box overlaps the GT calculator box with IoU=0.89 (before image)
 HK_P51,HK,test,bottle,不变,(无事件),0.0026,,,,,,missed detection (the class was not detected in either image)
-HK_P51,HK,test,calculator,(无事件),不变,,0.00033589116899417147,0.47116,0.43943,38,39,class confusion: this box overlaps the GT laptop box with IoU=0.94 (before image)
 HK_P51,HK,test,laptop,不变,移除,0.0012,,0.26555,,2,0,"suspected missed detection in the after image (GT has the object and the after image has a box, but it was not detected)"
 HK_P51,HK,test,pen,不变,移动,0.0033,0.4760451189062329,0.32391,0.34051,51,51,box center displacement exceeds the threshold (d=0.4760 > tau)
 HK_P52,HK,test,bottle,不变,(无事件),0.0024,,,,,,missed detection (the class was not detected in either image)
-HK_P52,HK,test,calculator,(无事件),不变,,0.003778845838104865,0.62843,0.62567,35,38,class confusion: this box overlaps the GT laptop box with IoU=0.88 (before image)
 HK_P52,HK,test,laptop,不变,(无事件),0.0007,,,,,,missed detection (the class was not detected in either image)

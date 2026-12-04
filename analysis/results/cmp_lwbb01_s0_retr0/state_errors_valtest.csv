@@ -3,5 +3,4 @@ G2_P07,G2,test,calculator,不变,移除,0.0003,,0.27946,,1,0,"suspected missed d
 HK_P20,HK,test,laptop,不变,(无事件),0.0014,,,,,,missed detection (the class was not detected in either image)
 HK_P22,HK,val,pen,不变,(无事件),0.0,,,,,,missed detection (the class was not detected in either image)
 HK_P37,HK,val,pen,不变,移除,0.0007,,0.39003,,2,0,"suspected missed detection in the after image (GT has the object and the after image has a box, but it was not detected)"
-HK_P51,HK,test,calculator,(无事件),不变,,0.0009727131022514979,0.82007,0.81434,5,5,"false positive (the class does not exist in GT, detected in both images)"
-HK_P52,HK,test,calculator,(无事件),移动,,0.2935651618633968,0.86984,0.90451,4,4,class confusion or wrong state decision
+HK_P52,HK,test,calculator,不变,移动,0.0009,0.2935651618633968,0.86984,0.90451,4,4,box center displacement exceeds the threshold (d=0.2936 > tau)

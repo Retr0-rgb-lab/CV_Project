@@ -1,5 +1,3 @@
 pair_id,group,split,class,gt_status,pred_status,gt_d,pred_d,pred_conf_before,pred_conf_after,n_det_before,n_det_after,possible_cause
 HK_P20,HK,test,laptop,不变,(无事件),0.0014,,,,,,missed detection (the class was not detected in either image)
 HK_P22,HK,val,pen,不变,(无事件),0.0,,,,,,missed detection (the class was not detected in either image)
-HK_P51,HK,test,calculator,(无事件),不变,,0.0010874014856990363,0.935,0.93896,2,2,"false positive (the class does not exist in GT, detected in both images)"
-HK_P52,HK,test,calculator,(无事件),不变,,0.0007239605823255523,0.96176,0.96119,4,4,"false positive (the class does not exist in GT, detected in both images)"

@@ -16,7 +16,5 @@ HK_P22,HK,val,pen,不变,(无事件),0.0,,,,,,missed detection (the class was no
 HK_P29,HK,val,calculator,不变,(无事件),0.0048,,,,,,missed detection (the class was not detected in either image)
 HK_P29,HK,val,laptop,(无事件),新增,,,,0.42099,0,1,class confusion: this box overlaps the GT keyboard box with IoU=0.97 (after image)
 HK_P37,HK,val,pen,不变,(无事件),0.0007,,,,,,missed detection (the class was not detected in either image)
-HK_P51,HK,test,calculator,(无事件),不变,,0.0018892501205621697,0.95932,0.95804,7,7,class confusion: this box overlaps the GT keyboard box with IoU=0.95 (before image)
 HK_P51,HK,test,keyboard,不变,(无事件),0.0021,,,,,,missed detection (the class was not detected in either image)
-HK_P52,HK,test,calculator,(无事件),不变,,0.0007788040219481459,0.9781,0.97656,6,6,class confusion: this box overlaps the GT keyboard box with IoU=0.94 (before image)
 HK_P52,HK,test,keyboard,不变,(无事件),0.0004,,,,,,missed detection (the class was not detected in either image)
