@@ -179,17 +179,35 @@ STAT_COLS = [
 ]
 
 
-def scheme_of(arm_name: str) -> str:
-    """Group by the naming convention <scheme>_s<seed>; a name without suffix forms its own group."""
+def _split_arm_name(arm_name: str) -> tuple[str, int | None, str | None]:
+    """Split `<scheme>_s<seed>[_<member>]` into (scheme, seed, member).
+
+    The optional member suffix matters: result directories are named `<arm>_<member>`
+    (e.g. `cmp_lwneck05_s0_retr0`), so a pattern that requires `_s<seed>` at the very end
+    never matches and every arm ends up in its own group with seed=None, which silently
+    breaks the mean+/-std aggregation across seeds.
+
+    A name without `_s<seed>` forms its own group (scheme = the whole name, seed = None).
+    """
     import re
-    m = re.match(r"^(.*?)_s(\d+)$", arm_name)
-    return m.group(1) if m else arm_name
+    m = re.match(r"^(.*?)_s(\d+)(?:_([A-Za-z0-9]+))?$", arm_name)
+    if not m:
+        return arm_name, None, None
+    return m.group(1), int(m.group(2)), m.group(3)
+
+
+def scheme_of(arm_name: str) -> str:
+    """Group by the naming convention <scheme>_s<seed>[_<member>]; a name without suffix forms its own group."""
+    return _split_arm_name(arm_name)[0]
 
 
 def seed_of(arm_name: str) -> int | None:
-    import re
-    m = re.match(r"^.*?_s(\d+)$", arm_name)
-    return int(m.group(1)) if m else None
+    return _split_arm_name(arm_name)[1]
+
+
+def member_of(arm_name: str) -> str | None:
+    """The member suffix, e.g. `retr0` for `cmp_lwneck05_s0_retr0`; None when absent."""
+    return _split_arm_name(arm_name)[2]
 
 
 def mean_std(vals: list[float]) -> tuple[float | None, float | None, int]:
