@@ -1,0 +1,284 @@
+% DeskCheck Individual Report -- Skeleton v3 (English, post-audit)
+% Author: retr0
+% Skeleton only: section headings + per-section notes. Body text to be filled next.
+%
+% Changes from v2, driven by the independent audit of v1:
+%   - Section 4.5 now states the COST of the backbone learning rate (macro-F1 -0.0179,
+%     false-alarm rate 0.019 -> 0.111), not only its detection-layer gain.
+%   - Every number that exists under two conventions carries an explicit scope tag.
+%   - Five "not done" disclosures added (imgsz ablation, augmentation ablation,
+%     loss-weight ablation, raw-vs-reannotated training, YOLO11n comparison).
+%   - Section 6 split into "Evaluation results" and "Error analysis".
+%   - Added: environment/dependency subsection, checkpoint+threshold table,
+%     start-up/usage subsection, three-way comparison table.
+%   - Active learning moved to "next steps".
+%   - d is defined once (Section 1.2); Section 5.2 only discusses the normalization trap.
+%   - Dataset statement (G1-G5, 100 images) promoted to the abstract and Section 2.
+%
+% Status vocabulary: the CSV files store Chinese status names
+% (新增 / 移除 / 移动 / 不变); this report uses added / removed / moved / unchanged.
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{geometry}
+\geometry{margin=2.4cm}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{hyperref}
+\usepackage{enumitem}
+\usepackage{microtype}
+
+\title{DeskCheck: Object Change Detection from Before/After Desk Photographs\\Individual Report}
+\author{retr0}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+% 5-8 lines: problem, method, results, limitations.
+% REQUIRED: the data I collected myself is G1-G5, 100 images (50 pairs, 5 capture groups).
+% Must include: test AP50 0.9871+-0.0026, macro-F1 0.9511+-0.0807 (n=3),
+% delivered checkpoint macro-F1 0.9988, false alarm 0/18 (95% upper bound 18.53%).
+% Must state: the detector is our own fine-tuned YOLOv8n, not a generic model.
+% Must state: cross-desk generalization was NOT measured (0 held-out-desk samples).
+\end{abstract}
+
+\section{Problem and Task Definition}
+% 1.1 Problem statement: two photographs of the same desk from a fixed camera; report the
+%     state of 6 object classes (bottle / calculator / keyboard / laptop / mouse / pen) as
+%     one of 4 states.
+% 1.2 Frozen state rules (fixed BEFORE any model was trained).
+%     Table: state decision rules, including the ONLY definition of d in this report:
+%       d = sqrt((x_b - x_a)^2 + (y_b - y_a)^2) / sqrt(W^2 + H^2), tau = 0.03,
+%       app_conf = 0.25, both frozen.
+%     Status vocabulary mapping: 新增 = added, 移除 = removed, 移动 = moved,
+%     不变 = unchanged (the CSV files store the Chinese names).
+%     Argument: the rules were frozen before modelling, so the detector is only an
+%     intermediate quantity -- this is the premise that makes every number interpretable.
+% 1.3 The six course tasks and the scope of this report.
+
+\section{Work Allocation and Individual Contribution}
+% 2.1 Allocation model: shared dataset -> individual detectors -> shared application
+%     -> three-way comparison.
+% 2.2 Task 1 was completed jointly by all three members. State this and nothing further
+%     about the other members' work.
+% 2.3 Dataset statement (REQUIRED, prominent): the data I collected myself is
+%     G1 to G5, 100 images in total (5 capture groups x 10 pairs x 2 images).
+%     Context: of the 250 images in the full dataset, G1-G5 account for 100, HK for 50
+%     (member huakun), G6-G10 for 100 (member ck).
+% 2.4 Tasks 2-5 were completed individually; they form the body of this report.
+% 2.5 Contribution table: Task / what was done / output files. First row must repeat the
+%     G1-G5 100-image statement.
+
+\section{Task 1: Dataset Preparation and Splitting (joint)}
+% Compressed to three subsections; the detail lives in docs/progress/task1/.
+% 3.1 Capture and annotation. Capture plan: 4 layouts, the per-group 10-pair execution
+%     table, three displacement bands (1-3.5% is a forbidden zone near tau), the 8-step
+%     shooting procedure. Annotation: boxes are the single source of truth, states are
+%     derived by script and never hand-edited; Roboflow manual annotation with
+%     class-name mapping (not id); CLASS_ALIASES for the misspelled "calcualtor"; the
+%     copy-box rule (the same person labels before and after while looking at both).
+% 3.2 Quality control and splitting. QC: 17 device-mismatch pairs, 16 hand-in-frame
+%     images (12 pairs), the annotation jitter table (G1-G5 d median 0.00044-0.00136 vs
+%     G6-G10 0.00967-0.01567), duplicate removal (IoU >= 0.7, 567 boxes / 100 files),
+%     G6-G10 camera-moved so train-only. Split: 74 / 25 / 26 pairs = 59 / 20 / 21; all
+%     three splits cover 6/6 classes and 4/4 states; 0 images conflicting across splits.
+%     Table: dataset statistics per split.
+% 3.3 Shared limitation: all 26 test pairs come from the 2 physical desks already seen in
+%     training, so the number of held-out-desk samples is 0.
+
+\section{Task 2: Detector Training}
+% 4.1 Model selection and baselines. Why YOLOv8n; the COCO zero-shot baseline (Table 2).
+%     NOT DONE: the YOLO11n and YOLO26n comparisons proposed in the original plan were
+%     never run.
+% 4.2 Environment and dependencies (Task 2 checklist item 4). ultralytics 8.4.224,
+%     torch 2.11.0+cu128, Python 3.14.3, RTX 4060 Laptop GPU, WSL2 with an 8 GB cap.
+%     Two root causes of an early crash: workers>0 with cache=ram exhausted memory
+%     (the machine froze), and Python 3.14 defaults multiprocessing to forkserver, which
+%     broke the DataLoader workers. Fix: workers=0, forced fork, data moved to ext4.
+% 4.3 Deriving the input resolution. imgsz = 1280 was not tuned, it was derived from the
+%     pixel budget of tau (tau corresponds to 0.0375 x imgsz; the pen's short side is
+%     93.6 px against a 48 px budget). Zero-shot evidence: laptop AP50 0.0924 at 640 vs
+%     0.8949 at 1280.
+%     NOT DONE: the imgsz ablation on the fine-tuned model (only the zero-shot comparison
+%     exists).
+% 4.4 Experimental protocol (the source of credibility). Same data / same tau / same
+%     scripts; AP reported at conf = 0.001 with 101-point interpolation, cross-checked
+%     against the built-in ultralytics val (AP50 within 0.01, mAP50-95 within 0.03);
+%     model and thresholds chosen on val, test run once; fixed training length.
+% 4.5 Fine-tuning strategy: from a three-scheme pilot to the controlled 24-arm matrix.
+%     Narrative: round 1 (3 schemes x 3 seeds, but each scheme had a different training
+%     protocol) -> early stopping identified as a confound -> round 2 (8 schemes x 3
+%     seeds, fixed 60 epochs with patience=1000) -> final selection.
+%     Table 1 (method comparison) + Table 3 (ablation).
+%     Effect decomposition -- MUST state both the gain and the cost:
+%       backbone lr -> 0.1x : test AP50-95 +0.0324 (the only detection-layer gain outside
+%         the noise, variance /5), BUT state macro-F1 -0.0179 and the false-alarm rate
+%         rises 0.019 -> 0.111, which violates the hard constraint.
+%       neck lr -> 0.5x    : small detection gain, but macro-F1 +0.0351 and the
+%         false-alarm rate falls 0.111 -> 0.000, i.e. it repairs the damage.
+%       head lr            : interior optimum -- 0.5x cannot learn (test AP50 -0.0267),
+%         1.0x is best, 2.0x collapses (test AP50 -0.2902, macro-F1 -0.0996).
+%       backbone wd -> 0   : +0.0173 test AP50 and macro-F1 +0.0229 on the one-stage
+%         parent, but -0.0324 test AP50 on the layer-wise parent, i.e. lr and wd interact.
+%     NOT DONE: the augmentation ablation and the box/cls loss-weight ablation.
+% 4.6 Pre-registered decision rule and the final scheme. The four-step rule table;
+%     lwwd0 and lwneck05 tie at the state layer, decided by test AP50.
+% 4.7 Learning curve: quantity is saturated (74 images already give 0.965; 74 -> 148 adds
+%     only +0.0185); power-law extrapolation says 119 images reach 0.98. The decoupled
+%     experiment shows that adding images on the SAME desk makes test AP50 go DOWN, so the
+%     bottleneck is scene diversity, not image count.
+% 4.8 Three methodological lessons: (i) early stopping makes a comparison unattributable;
+%     (ii) a high detection score does not imply a high system score; (iii) cross-class
+%     box overlap is not an annotation error.
+% 4.9 Delivered model. cmp_lwneck05_s0, selected by val AP50-95 (NOT val AP50: seed 1 has
+%     a perfect val AP50 of 1.0 but its state layer collapses to 0.8567 after
+%     re-annotation). Inference configuration table. Size: 6.62 MB on disk (6.3 MiB),
+%     3.15 M parameters.
+%     NOT DONE: the "raw vs re-annotated labels" training comparison.
+
+\section{Task 3: Object Matching and Change Analysis}
+% 5.1 Rules and implementation: the confidence filter runs BEFORE pairing; NMS iou=0.7;
+%     one-to-one pairing within a class taking the highest confidence; a one-sided
+%     detection becomes added / removed; nothing detected on either side produces no
+%     record at all.
+% 5.2 The normalization trap. Cross-reference Section 1.2 for the definition of d; here
+%     only explain why it must be computed in normalized coordinates (each image with its
+%     own size): otherwise a difference in coordinate systems is mistaken for object
+%     movement. Also warn that dataset_format.displacement() uses a fixed 4032x3024
+%     diagonal and must not be used.
+% 5.3 The prediction-side event table: same 19-column schema as the annotation side;
+%     --self-check feeds the YOLO labels in as predictions and passes on all 682 rows x
+%     18 columns; the artifacts hold 248 / 247 / 248 rows for the three seeds.
+% 5.4 Input completeness hardening (found by audit): a missing image used to be read as
+%     "nothing detected" and silently produced fake events; now it exits with code 2.
+
+\section{Evaluation Results}
+% 6.1 Two-layer evaluation conventions. The detection layer (AP / recall / centre error)
+%     and the state layer (per-state P/R/F1, macro-F1, false-alarm rate on unchanged
+%     pairs) are reported separately; both scripts self-check.
+% 6.2 Detection-layer results. Table 2 lower half + the per-class table.
+%     SCOPE TAGS REQUIRED:
+%       - pen has the lowest AP50-95 (0.8268) for the DELIVERED CHECKPOINT (seed 0);
+%       - across the 24-arm mean the weakest class is keyboard (0.8118 +- 0.2067) with pen
+%         at 0.8490 +- 0.1588.
+%     val is saturated (all 24 arms have val AP50 >= 0.9779).
+% 6.3 State-layer results. macro-F1 0.9511+-0.0807 (n=3, pre-re-annotation table);
+%     the delivered checkpoint reaches 0.9988 (post-re-annotation, source
+%     analysis/results/cmp_lwneck05_s0_retr0/states_valtest.csv).
+%     change-only: seed 0 and seed 2 give micro and macro 1.0000, seed 1 gives
+%     0.8750 / 0.8162 (tp 35 / fp 7 / fn 3).
+%     Localization margin: static centre error p95 0.00255 = tau / 11.7, 0% above tau
+%     (seed 0, 210 static samples; the 24-arm mean is 0.00269).
+% 6.4 False alarms by provenance. Of the 18 unchanged pairs only 6 were shot as dedicated
+%     no-change pairs, 2 are micro-moves absorbed by the threshold, 10 are imported pairs
+%     that happened to be unchanged. Dedicated 0/6, overall 0/18.
+%     Power: the 95% upper bound of 0/18 is 18.53%, the smallest detectable difference is
+%     15.33%, and distinguishing 5% from 10% needs 432 pairs.
+% 6.5 Three-way comparison (Table 4). One row for retr0; the other two members have not
+%     delivered, so those rows stay empty and this is stated as incomplete.
+
+\section{Error Analysis}
+% 7.1 Error decomposition: missed 288 (80.9%) / confusion 29 (8.15%) / hallucination 38
+%     (10.67%) / rule 1 (0.28%), 24-arm pooled. The state-layer bottleneck is the recall,
+%     not the localization accuracy or the threshold.
+% 7.2 Confidence structure and "can this be fixed by tuning the threshold". The stable
+%     plateau is 0.15-0.30; 0.35-0.50 introduces false alarms; class confusion has a median
+%     confidence of 0.866 in the 24-arm scope (0.792 over all runs), so threshold tuning
+%     cannot help.
+% 7.3 Case attribution (success / no-change / failure, three stages: detection / pairing /
+%     rule application).
+%     4 success cases (G1_P10 three states, G2_P07 large-displacement keyboard, G3_P10 two
+%     moves + a removal, G4_P10).
+%     Failures: seed 0 has two misses (HK_P20 laptop occluded by the keyboard, HK_P22
+%     transparent pen); seed 1's 13 errors are 100% in the detection stage (5 misses +
+%     2 hallucinations + 6 state errors), and the failure mode is keyboard<->laptop
+%     cross-class confusion (164 occurrences, 6.83 per run, in the 24-arm scope;
+%     225 occurrences / 5.357 per run over all runs).
+% 7.4 Audit and correction of the error profile (dedicated section).
+%     The dark-object hypothesis -> an independent audit judged it "direction right,
+%     magnitude overstated" -> narrowed to dark keyboards (5/5 physical objects missed).
+%     Three defects: the 0.35 cut point sits at the peak of the sweep, there is row-level
+%     pseudo-replication, and the metric measures relative brightness, not contrast.
+%     This is a tail phenomenon with insufficient sample size (11-16 dark objects; 37 are
+%     needed for adequate power).
+% 7.5 Re-annotation and shadow computation. 4 unlabelled face-down calculators in
+%     HK_P51/P52 -> re-annotated. The ranking effect MUST be stated per metric:
+%     the macro-F1 ranking is unchanged, but the AP50 ranking changed (the top-1 moved
+%     from cmp_lwbb01wd0_s0 at 0.9901 to cmp_lwneck05_s2 at 0.9917, 8 of 14 positions
+%     moved), and 7 of the 14 arms still have hallucinated events after the fix.
+
+\section{Task 5: Local Application}
+% 8.1 Form and stack. Next.js 15.5.29 + React 19 + TypeScript + Tailwind on the front end;
+%     FastAPI 0.165 + uvicorn 0.55 on the back end.
+% 8.2 Key design. The state derivation reuses the frozen rules of tools/eval_states.py
+%     rather than reimplementing them. At start-up the back end compares its constants with
+%     the argparse defaults of the evaluation scripts and refuses to start on any mismatch.
+%     Table: checkpoint and thresholds actually used (best.pt path and md5, app_conf 0.25,
+%     tau 0.03, imgsz 1280, conf 0.001, iou 0.7, and the start-up verification result).
+% 8.3 Start-up and usage. `bash app/start.sh`, then open http://127.0.0.1:3000; the script
+%     syncs the front-end source to an ext4 working copy first (npm install takes over
+%     600 s on the NTFS mount versus 25 s on ext4).
+% 8.4 Interface. Parameter panel + SVG box overlay + a change list grouped by state;
+%     clicking a row highlights that object; a checkbox reveals low-confidence candidates.
+% 8.5 Measured. G1_P10 end-to-end agrees with the ground truth on 3/3 objects and
+%     reproduces the numbers of success case A digit for digit. Inference 0.4 s, end-to-end
+%     0.8 s per pair on the RTX 4060.
+% 8.6 Three bugs fixed along the way (FastAPI UploadFile scope, box overlay viewBox
+%     mismatch, highlight/show-all precedence).
+% 8.7 Scope decision. The three-way model comparison was not built (the other two members
+%     have not delivered).
+
+\section{Conclusion and Limitations}
+% 9.1 Main conclusions (3-5 items).
+% 9.2 Limitations (each one must be stated):
+%     L1 3 physical desks / 23 capture groups; test contains no unseen desk -> cannot claim
+%        cross-desk generalization.
+%     L2 Statistical power: n=3; of 140 pairwise comparisons 131 overlap, 5 touch, 4 are
+%        separated -> never write "significant".
+%     L3 The 95% upper bound of 0/18 is 18.53% -> cannot say "zero false alarms".
+%     L4 Event support: added has only 5 events (the 95% lower bound of recall=1.0 is
+%        0.4782), unchanged 212 (0.9828) -> cannot treat "added recall 1.0" as reliable.
+%     L5 No active-learning round was run; there is no unlabelled pool.
+%     L6 The three-way comparison is incomplete (only one member's model exists).
+%     L7 AP convention: our own scripts, conf=0.001 with 101-point interpolation; not
+%        directly comparable with papers using a different interpolation.
+%     L8 Single-seed numbers must be labelled (learning curve, decoupled experiment,
+%        shadow computation, delivered-checkpoint point table).
+%     L9 The "dark object" finding is a tail phenomenon with insufficient sample size.
+%     L10 Ablations not run: imgsz on the fine-tuned model, augmentation, loss weights,
+%        raw-vs-re-annotated labels, YOLO11n/YOLO26n.
+% 9.3 Next steps: capture a new desk, add dedicated no-change pairs, add seeds, run one
+%     active-learning round (design and signal feasibility already analysed; no round
+%     executed), complete the three-way comparison once the other models arrive.
+
+\section*{Use of Generative AI and Its Limitations}
+% Rewrite from the planning document: what AI did / what the human did / known limits
+% (list the real mistakes).
+% Must include: AI was NOT used for capturing or annotating data, for choosing the final
+% scheme, or for defining the state rules and thresholds.
+% Must include the real mistakes: the cross-class-overlap misjudgement, the missing
+% division by 101 in AP, the workers>0 memory exhaustion, the capture-group and arm-count
+% typos, and the "14 arms ranked identically" claim (false under the AP50 metric).
+
+\begin{thebibliography}{9}
+% Use fixed bibkeys and bind every quoted number to a file path, e.g.
+%   \bibitem{task4-eval} docs/progress/task4/2026-12-04-评测口径与结果.md
+%   \bibitem{states-s0} analysis/results/cmp_lwneck05_s0_retr0/states_valtest.csv
+% so that Task 6 checklist item 2 (citation sources) is substantively satisfied.
+\end{thebibliography}
+
+\appendix
+\section{Reproduction Commands}
+% make_splits / dataset_stats / write_pred_events --self-check / eval_change_only /
+% reeval_all / run_analysis / make_tables / the figure scripts.
+% Must state the compile command: xelatex (needed for the CJK characters in the file
+% paths and status names). Note that wide tables need tabularx or \resizebox.
+\section{Number Provenance Table}
+% Every quoted number -> its single source file, with the scope tag
+% (pre- or post-re-annotation, which seed, which arm scope).
+\end{document}

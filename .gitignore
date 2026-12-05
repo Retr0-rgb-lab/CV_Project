@@ -38,3 +38,9 @@ venv/
 /app/frontend/out/
 /app/frontend/next-env.d.ts
 
+# LaTeX 中间产物(可由 xelatex 重建); .tex 源码与最终 PDF 入库
+*.aux
+*.out
+*.toc
+
+
