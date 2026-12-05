@@ -31,3 +31,10 @@ venv/
 # 注意: 关键**表格**(manifest.json / eval_*.csv / results.csv)会另存一份到
 # analysis/results/<成员>/ 下并入库 —— 组内规则要求实验结果必须落盘可查
 /analysis/runs/
+
+# Task 5 本地应用: 前端依赖与构建产物(可由 npm install / next build 重建)
+/app/frontend/node_modules/
+/app/frontend/.next/
+/app/frontend/out/
+/app/frontend/next-env.d.ts
+
