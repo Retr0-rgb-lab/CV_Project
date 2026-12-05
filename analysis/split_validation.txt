@@ -1,0 +1,58 @@
+QC excluded 0 pairs (a hand was detected in frame): ['HK_P03', 'HK_P06', 'HK_P11', 'HK_P13', 'HK_P21', 'HK_P24', 'HK_P25', 'HK_P26', 'HK_P27', 'HK_P34', 'HK_P39', 'HK_P46']
+annotation jitter per capture group (smaller is more consistent):
+  G1       0.0008 (    4px)  
+  G10      0.0112 (   52px)  <-- train only
+  G2       0.0002 (    1px)  
+  G3       0.0002 (    1px)  
+  G4       0.0004 (    2px)  
+  G5       0.0004 (    2px)  
+  G6       0.0105 (   49px)  <-- train only
+  G7       0.0145 (   67px)  <-- train only
+  G8       0.0109 (   50px)  <-- train only
+  G9       0.0101 (   47px)  <-- train only
+  HK_c1    0.0045 (   21px)  
+  HK_c2    0.0025 (   12px)  
+  HK_c3    0.0010 (    5px)  
+  HK_c4    0.0014 (    6px)  
+  HK_c5    0.0000 (    0px)  
+  HK_c6    0.0017 (    8px)  
+  HK_c7    0.0035 (   16px)  
+  HK_c8    0.0001 (    1px)  
+  HK_c9    0.0005 (    2px)  
+  HK_c10   0.0004 (    2px)  
+  HK_c11   0.0009 (    4px)  
+  HK_c12   0.0006 (    3px)  
+  HK_c13   0.0008 (    4px)  
+capture group details:
+  G1        10 pairs  classes 6/6  states 4/4
+  G10       10 pairs  classes 6/6  states 4/4
+  G2        10 pairs  classes 6/6  states 4/4
+  G3        10 pairs  classes 6/6  states 4/4
+  G4        10 pairs  classes 6/6  states 4/4
+  G5        10 pairs  classes 6/6  states 4/4
+  G6        10 pairs  classes 6/6  states 4/4
+  G7        10 pairs  classes 6/6  states 4/4
+  G8        10 pairs  classes 6/6  states 4/4
+  G9        10 pairs  classes 6/6  states 4/4
+  HK_c1      2 pairs  classes 6/6  states 3/4
+  HK_c2      7 pairs  classes 6/6  states 4/4
+  HK_c3      1 pairs  classes 6/6  states 1/4
+  HK_c4      1 pairs  classes 6/6  states 1/4
+  HK_c5      1 pairs  classes 6/6  states 1/4
+  HK_c6      1 pairs  classes 4/6  states 1/4
+  HK_c7      1 pairs  classes 5/6  states 2/4
+  HK_c8      2 pairs  classes 6/6  states 1/4
+  HK_c9      1 pairs  classes 6/6  states 1/4
+  HK_c10     1 pairs  classes 3/6  states 1/4
+  HK_c11     2 pairs  classes 4/6  states 1/4
+  HK_c12     3 pairs  classes 6/6  states 2/4
+  HK_c13     2 pairs  classes 6/6  states 1/4
+
+Groups with too much jitter, forced to train only: ['G10', 'G6', 'G7', 'G8', 'G9']
+
+initial greedy assignment: {'train': 100, 'val': 13, 'test': 12} (total 125/125)
+final assignment: {'val': 25, 'train': 74, 'test': 26}  ratio train=59% val=20% test=21%
+coverage check: all three splits have all 6 classes and 4 states
+images conflicting across splits: 0 OK
+
+wrote splits/{train,val,test}.txt and splits/split.csv

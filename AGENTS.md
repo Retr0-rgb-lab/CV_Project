@@ -16,6 +16,7 @@ DeskCheck — COMP4423 计算机视觉小组项目。对比同一张桌子的前
 - 检测相关（独立 venv，避免污染系统）：`pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu` + `pip install ultralytics`
 - 生成标签与清单：`python3 tools/build_labels.py`
 - 切分并自检：`python3 tools/make_splits.py --apply`
+- 数据集统计表（按 split 的对数/图数/每类实例/每状态事件）：`python3 tools/dataset_stats.py`
 - 阈值标定：`python3 tools/calibrate_threshold.py`
 - 渲染可视化：`python3 tools/render_annotations.py --data data --out .`
 - 打包提交物：`python3 tools/build_dataset_zip.py --data data --out dist`
