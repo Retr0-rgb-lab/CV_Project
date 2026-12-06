@@ -426,6 +426,76 @@ def _expand_comparison_arms() -> None:
 _expand_comparison_arms()
 
 
+# --------------------------------------------------------------------------
+# Round-2 ablation matrix: every arm is the FINAL recipe (lwneck05) with exactly
+# ONE variable changed.
+# --------------------------------------------------------------------------
+# WHY relative to lwneck05 and not to the old baseline: the report argues about the
+# delivered configuration, so an ablation has to isolate the effect of a variable
+# *given* the delivered recipe. Reusing the old abl_* arms would compare against the
+# two-stage baseline instead and answer a different question.
+#
+# Every arm therefore inherits: one stage / nothing frozen / lr0=1e-3 / warmup 3 /
+# backbone lr x0.1 + neck lr x0.5 + head lr x1.0 / fixed 60 epochs / patience=1000.
+#
+# The four groups:
+#   imgsz  640 / 960 / 1600   -- verifies the tau pixel-budget derivation
+#   aug    scale=0 / hsv=0    -- the only geometric aug, and all photometric aug
+#   loss   cls x2 / box x2    -- ultralytics defaults are cls=0.5, box=7.5
+#   labels raw (with the 567 duplicate boxes restored)
+ABL2_RAW_TRAIN_LIST = "splits/abl2_raw_train.txt"
+
+ABLATION2_VARIANTS: dict = {
+    # ---- input resolution ----
+    "imgsz640": {"desc": "final recipe, imgsz=640 (tau budget 24 px)",
+                 "stage2": {"imgsz": 640}},
+    "imgsz960": {"desc": "final recipe, imgsz=960 (tau budget 36 px)",
+                 "stage2": {"imgsz": 960}},
+    "imgsz1600": {"desc": "final recipe, imgsz=1600 (tau budget 60 px, batch drops to 4)",
+                  "stage2": {"imgsz": 1600, "batch": 4, "nbs": 8}},
+    # ---- augmentation ----
+    "scale0": {"desc": "final recipe, scale=0 (the only geometric augmentation removed)",
+               "stage2": {"scale": 0.0}},
+    "hsv0": {"desc": "final recipe, photometric augmentation off (hsv_h/s/v = 0)",
+             "stage2": {"hsv_h": 0.0, "hsv_s": 0.0, "hsv_v": 0.0}},
+    # ---- loss weights ----
+    "cls1": {"desc": "final recipe, cls loss weight x2 (0.5 -> 1.0)",
+             "stage2": {"cls": 1.0}},
+    "box15": {"desc": "final recipe, box loss weight x2 (7.5 -> 15.0)",
+              "stage2": {"box": 15.0}},
+    # ---- label provenance ----
+    "rawlabels": {"desc": "final recipe, labels with the 567 duplicate boxes restored",
+                  "train_subset": ABL2_RAW_TRAIN_LIST},
+}
+
+
+def _expand_ablation2_arms() -> None:
+    """Generate abl2_<variant>_s<seed> arms: the final recipe with one variable changed."""
+    base = COMPARISON_SCHEMES["lwneck05"]
+    for name, cfg in ABLATION2_VARIANTS.items():
+        for seed in COMPARISON_SEEDS:
+            stage2 = dict(base["stage2"])
+            stage2["seed"] = seed
+            stage2["patience"] = 1000        # early stopping disabled, as in the matrix
+            stage2.update(cfg.get("stage2") or {})
+            arm = {
+                "desc": cfg["desc"] + " -- seed " + str(seed)
+                        + ", fixed " + str(COMPARISON_EPOCHS) + " epochs",
+                "kind": "train",
+                "stage1": None,
+                "stage2": stage2,
+                "layerwise": dict(base["layerwise"]),
+                "layerwise_stage": "stage2",
+                "tags": ["ablation2", "fixed_length", name],
+            }
+            if cfg.get("train_subset"):
+                arm["train_subset"] = cfg["train_subset"]
+            ARMS["abl2_" + name + "_s" + str(seed)] = arm
+
+
+_expand_ablation2_arms()
+
+
 def build_stage_args(arm: str, stage: str, overrides: dict | None = None) -> dict:
     """Resolve the parameters of one stage of one arm into a dict that ultralytics train() takes directly.
 
