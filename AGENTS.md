@@ -24,6 +24,9 @@ DeskCheck — COMP4423 计算机视觉小组项目。对比同一张桌子的前
   - `--self-check` 用 YOLO 标签当预测，要求与 `annotations/events.csv` 逐格一致（`deliberate` 列除外）
 - change-only 与 no-change 分来源误报：`python3 tools/eval_change_only.py --results analysis/results/<臂>_<成员>`
   - 需要该臂已有 `pred_events_valtest.csv`（误报判定必须读预测侧事件表，读 `state_errors` 会把漏检误算成误报）
+- 生成未去重训练标签镜像树：`python3 tools/make_raw_label_split.py`（输出 `~/deskcheck_raw/` 与 `splits/abl2_raw_train.txt`，供 `abl2_rawlabels` 对照使用）
+- 串行跑第二轮消融矩阵：`bash tools/run_ablation2.sh`（内置内存门禁、产物校验与精简归档，单次只跑 1 个臂）
+- 生成第二轮消融对比图与定性案例图：`python3 tools/figs/fig_ablation2.py`、`python3 tools/figs/fig_qualitative_cases.py`（输出至 `analysis/figures/`）
 - 无 lint / typecheck / 单元测试框架；**"测试"= 跑 `make_splits.py` 的覆盖与冲突校验**，任何改动后必须重跑并确认：三个 split 均 6/6 类 + 4/4 状态、图像跨 split 冲突 0、比例约 60/20/20。
 
 ## 项目结构
@@ -67,6 +70,21 @@ DeskCheck — COMP4423 计算机视觉小组项目。对比同一张桌子的前
 - 不提交密钥、`.env`、个人身份信息
 - 数据集已确认无 EXIF/GPS；新增图像须复查"手入镜"与"可识别人"（用 `tools/scan_hands.py`）
 - 原始数据压缩包不留在工作区，内容并入 `data/` 后删除，来源记录在 `PROVENANCE.md`
+
+## 个人报告（提交物，优先级高于写作习惯）
+
+课程最终提交物只有两样：**一份个人报告**和**一份代码 zip**。`docs/progress/taskN/` 是过程材料，用来写报告，**不提交、不在报告正文里引用**。
+
+写或改 `docs/progress/task6/Project_Report_*.tex` 时遵守：
+
+1. **姓名只写全名。** 组员是 HUANG Haoran (24101322D)、HUANG Huakun (24101467D)、LUI Hoi Chun (24095117D)。不写昵称、仓库名、群名片（retr0、huakun、ck、Rachel、华坤、艾米等）。
+2. **报告不引用本地路径。** 正文、图注、参考文献、附录都不得出现仓库路径、`docs/progress/`、`analysis/`、`tools/`、`app/`、`~/`、`/mnt/`、脚本名或 csv 文件名。图表用 `\includegraphics` 嵌进 PDF；数字写在正文和表里。过程文档只当素材，不写进参考文献。
+3. **这是个人报告，不是全组报告。** 数据集写明三人共同采集，本人采集并提交的是 G1–G5。Task 2、3、4 各自训练、各自做匹配和评测。他人模型的对比表先留空，等对方 benchmark 出来再填，不编造。
+4. **Data link 未定时不要写一个假链接。** 队内链接没统一之前，报告里写明“待组内确认后补上”。
+5. **主线是分层学习率。** 交付模型在报告里叫 **Layerwise-LR**（YOLOv8n，单阶段，骨干 0.1×、neck 0.5×、head 1.0×）。内部臂名（`cmp_lwneck05` 等）不出现在报告里。其余实验写成对照，不抢主线。
+6. **本地应用从轻写。** 几句话说明有一个本地页面、加载的是同一份权重和同一套阈值即可。
+7. **生成式 AI 的反思按这三点写：** 未经形式化核对就会答、会漏答或藏起未核实的部分；核心想法（按 YOLO 的骨干 / neck / head 用不同学习率）是人提出的，AI 不擅长提出这种方向；结论是人掌握大方向，并明确指出哪里可以深挖。
+8. **报告插图不要并排缩成半栏，也不要把多张照片拼成一张小图。** 每张图单独占满行宽。一张里超过两幅照片时，拆成多张图。图内文字用报告里的模型名 Layerwise-LR，不写内部臂名。
 
 ## 版本控制
 

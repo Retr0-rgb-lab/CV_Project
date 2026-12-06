@@ -53,22 +53,22 @@ export const STATUS_STYLE: Record<
   新增: {
     badge: "bg-emerald-100 text-emerald-800 border-emerald-300",
     dot: "#10b981",
-    label: "新增",
+    label: "Added",
   },
   移除: {
     badge: "bg-rose-100 text-rose-800 border-rose-300",
     dot: "#f43f5e",
-    label: "移除",
+    label: "Removed",
   },
   移动: {
     badge: "bg-amber-100 text-amber-900 border-amber-300",
     dot: "#f59e0b",
-    label: "移动",
+    label: "Moved",
   },
   不变: {
     badge: "bg-slate-100 text-slate-600 border-slate-300",
     dot: "#94a3b8",
-    label: "不变",
+    label: "Unchanged",
   },
 };
 

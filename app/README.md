@@ -16,24 +16,25 @@
 
 ## 2. 启动
 
+在仓库根目录启动后端：
+
 ```bash
-bash app/start.sh
+~/venvs/deskcheck/bin/python app/backend/server.py --port 8000
 ```
 
-然后打开 <http://127.0.0.1:3000>。
+另开一个终端启动前端：
 
-脚本做三件事：把前端源码同步到 ext4 工作副本、启动后端、启动前端。
-分步执行见 §6。
+```bash
+cd app/frontend && npm run dev
+```
 
-**为什么前端要复制到 ext4**：`/mnt/e` 是 Windows 挂载盘，读速约 7.6 MB/s，
-而 Next.js 要读几万个 small file。实测同一份代码：
+打开 <http://127.0.0.1:3001>。后端没起来时页面仍能打开，此时不能分析图片。
 
-| 位置 | `npm install` | 首页首次加载 |
-| --- | --- | --- |
-| `/mnt/e`（NTFS 挂载） | > 600 s 超时 | 170 s |
-| `~/deskcheck_app`（ext4） | 25 s | 4.2 s |
+这台 Windows 上 3000 端口无法绑定（`netstat` 看不到占用进程，但 `listen` 返回 `EADDRINUSE`，常见于 Hyper-V 保留端口）。所以前端开发端口是 **3001**。
 
-源码的唯一真源仍是本仓库的 `app/frontend/`，`start.sh` 每次启动都会重新同步。
+依赖装在项目里：`app/frontend/node_modules`。Windows PowerShell 和 WSL 都从这里找 `next`。第一次或依赖缺失时，在 `app/frontend` 执行 `npm install`。不要把 `node_modules` 链到仓库外的目录，Windows 认不出那种链接，会报 `next 不是内部或外部命令`。
+
+`bash app/start.sh` 是可选的旧脚本。日常启动不用它。
 
 ## 3. 加载的 checkpoint 与阈值（须与评测一致）
 
@@ -87,7 +88,7 @@ bash app/start.sh
 # 期望输出 []
 
 # 前端
-cd ~/deskcheck_app/frontend && node node_modules/next/dist/bin/next dev -p 3000
+cd app/frontend && npm run dev
 ```
 
 接口：
@@ -118,5 +119,5 @@ app/
     components/ChangeList.tsx  变化列表
     lib/types.ts             与后端对齐的类型 + 状态样式
     next.config.mjs          /api 代理到 127.0.0.1:8000
-  start.sh                   一键启动
+  start.sh                   可选的旧启动脚本，日常不用
 ```

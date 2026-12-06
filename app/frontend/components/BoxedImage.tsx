@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import { Detection, STATUS_STYLE } from "@/lib/types";
 
 interface Props {
@@ -37,11 +37,12 @@ export default function BoxedImage({
   const [natural, setNatural] = useState<number[]>(imageSize);
   const imgRef = useRef<HTMLImageElement | null>(null);
 
-  useEffect(() => {
-    if (imageSize && imageSize.length === 2) setNatural(imageSize);
-  }, [imageSize]);
+  const backendSize =
+    imageSize && imageSize.length === 2 && imageSize[0] > 0 && imageSize[1] > 0
+      ? imageSize
+      : null;
 
-  const [W, H] = natural;
+  const [W, H] = backendSize ?? natural;
   // Keep the aspect ratio of the box coordinate system, so a preview whose own aspect
   // differs from the original does not stretch the overlay.
   const aspect = W > 0 && H > 0 ? `${W} / ${H}` : undefined;
@@ -60,14 +61,18 @@ export default function BoxedImage({
           {visible.length} / {detections.length} boxes shown
         </span>
       </figcaption>
-      <div className="relative overflow-hidden rounded-lg border border-slate-200 bg-slate-50">
+      <div
+        className="relative w-full overflow-hidden rounded-lg border border-slate-200 bg-slate-50"
+        style={aspect ? { aspectRatio: aspect } : undefined}
+      >
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           ref={imgRef}
           src={src}
           alt={title}
-          className="block h-auto w-full"
+          className="absolute inset-0 h-full w-full object-fill"
           onLoad={(e) => {
+            if (backendSize) return;
             const el = e.currentTarget;
             if (el.naturalWidth && el.naturalHeight) {
               setNatural([el.naturalWidth, el.naturalHeight]);
@@ -77,7 +82,7 @@ export default function BoxedImage({
         <svg
           className="pointer-events-none absolute inset-0 h-full w-full"
           viewBox={`0 0 ${W} ${H}`}
-          preserveAspectRatio="xMidYMid meet"
+          preserveAspectRatio="none"
         >
           {visible.map((d, i) => {
             const [x1, y1, x2, y2] = d.bbox;

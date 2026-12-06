@@ -25,15 +25,16 @@ export default function ChangeList({ events, highlightClass, onHighlight, tau }:
   return (
     <section className="rounded-lg border border-slate-200 bg-white">
       <header className="flex items-baseline justify-between border-b border-slate-200 px-4 py-3">
-        <h2 className="text-base font-semibold text-slate-900">变化列表</h2>
+        <h2 className="text-base font-semibold text-slate-900">Changes</h2>
         <span className="text-sm text-slate-600">
-          {changeCount} 项变化 / {events.length} 个物体
+          {changeCount} change{changeCount === 1 ? "" : "s"} / {events.length} object
+          {events.length === 1 ? "" : "s"}
         </span>
       </header>
 
       {events.length === 0 ? (
         <p className="px-4 py-8 text-center text-sm text-slate-500">
-          没有检测到任何物体（两张图都没有置信度 ≥ {tau === 0 ? "" : "0.25"} 的框）。
+          No object was detected in either photo.
         </p>
       ) : (
         <div className="divide-y divide-slate-100">
@@ -49,15 +50,15 @@ export default function ChangeList({ events, highlightClass, onHighlight, tau }:
                   >
                     {style.label}
                   </span>
-                  <span className="text-xs text-slate-500">{rows.length} 个</span>
+                  <span className="text-xs text-slate-500">{rows.length}</span>
                 </div>
                 <table className="w-full text-sm">
                   <thead>
                     <tr className="text-left text-xs text-slate-500">
-                      <th className="px-4 py-1.5 font-normal">物体</th>
+                      <th className="px-4 py-1.5 font-normal">Object</th>
                       <th className="px-2 py-1.5 font-normal">d</th>
-                      <th className="px-2 py-1.5 font-normal">与 τ=0.03</th>
-                      <th className="px-2 py-1.5 font-normal">置信度 前/后</th>
+                      <th className="px-2 py-1.5 font-normal">Against τ={tau}</th>
+                      <th className="px-2 py-1.5 font-normal">Confidence before / after</th>
                     </tr>
                   </thead>
                   <tbody>
@@ -72,20 +73,17 @@ export default function ChangeList({ events, highlightClass, onHighlight, tau }:
                           }`}
                         >
                           <td className="px-4 py-2 font-medium text-slate-800">
-                            {e.class_cn}
-                            <span className="ml-1.5 text-xs font-normal text-slate-400">
-                              {e.class}
-                            </span>
+                            {e.class}
                           </td>
                           <td className="px-2 py-2 tabular-nums text-slate-700">
                             {formatD(e.d)}
                           </td>
                           <td className="px-2 py-2 text-xs text-slate-500">
                             {e.d === null
-                              ? "单侧出现"
+                              ? "One side only"
                               : e.d > tau
-                                ? `> τ（${(e.d / tau).toFixed(1)}×）`
-                                : `≤ τ（${(e.d / tau).toFixed(2)}×）`}
+                                ? `Above τ (${(e.d / tau).toFixed(1)}×)`
+                                : `At or below τ (${(e.d / tau).toFixed(2)}×)`}
                           </td>
                           <td className="px-2 py-2 tabular-nums text-xs text-slate-500">
                             {e.conf_before === null ? "—" : e.conf_before.toFixed(2)}

@@ -1,9 +1,14 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import BoxedImage from "@/components/BoxedImage";
 import ChangeList from "@/components/ChangeList";
 import { AnalyzeResponse, AppConfig, isChange } from "@/lib/types";
+
+// Talk to the backend directly. The Next.js dev rewrite times out at 30s, and a
+// pair of phone photos (about 10 MB each) does not get through that proxy in time.
+// The model itself finishes in well under a second.
+const API_BASE = "http://127.0.0.1:8000";
 
 export default function Home() {
   const [config, setConfig] = useState<AppConfig | null>(null);
@@ -22,7 +27,7 @@ export default function Home() {
   const [showAllBoxes, setShowAllBoxes] = useState(false);
 
   useEffect(() => {
-    fetch("/api/config")
+    fetch(`${API_BASE}/api/config`)
       .then((r) => {
         if (!r.ok) throw new Error(`backend returned ${r.status}`);
         return r.json();
@@ -31,12 +36,20 @@ export default function Home() {
       .catch((e: Error) => setConfigError(e.message));
   }, []);
 
+  // Revoke blob URLs only when that photo is replaced, or when the page unmounts.
+  // A cleanup that depends on both URLs revokes the before URL as soon as the after
+  // file is chosen. The upload preview can keep showing a decoded image, but the
+  // result view mounts a new <img> and the revoked before URL fails to load.
+  const beforeUrlRef = useRef<string | null>(null);
+  const afterUrlRef = useRef<string | null>(null);
+  beforeUrlRef.current = beforeUrl;
+  afterUrlRef.current = afterUrl;
   useEffect(() => {
     return () => {
-      if (beforeUrl) URL.revokeObjectURL(beforeUrl);
-      if (afterUrl) URL.revokeObjectURL(afterUrl);
+      if (beforeUrlRef.current) URL.revokeObjectURL(beforeUrlRef.current);
+      if (afterUrlRef.current) URL.revokeObjectURL(afterUrlRef.current);
     };
-  }, [beforeUrl, afterUrl]);
+  }, []);
 
   const pickFile = useCallback(
     (which: "before" | "after", file: File | null) => {
@@ -66,7 +79,7 @@ export default function Home() {
       const fd = new FormData();
       fd.append("before", beforeFile);
       fd.append("after", afterFile);
-      const res = await fetch("/api/analyze", { method: "POST", body: fd });
+      const res = await fetch(`${API_BASE}/api/analyze`, { method: "POST", body: fd });
       if (!res.ok) {
         const detail = await res.text();
         throw new Error(`HTTP ${res.status}: ${detail.slice(0, 300)}`);
@@ -81,7 +94,7 @@ export default function Home() {
 
   const classNames = useMemo(() => {
     const m: Record<string, string> = {};
-    for (const c of config?.classes ?? []) m[c.id] = c.name_cn;
+    for (const c of config?.classes ?? []) m[c.id] = c.name;
     return m;
   }, [config]);
 
@@ -92,16 +105,17 @@ export default function Home() {
       <header className="mb-6">
         <h1 className="text-2xl font-bold text-slate-900">DeskCheck</h1>
         <p className="mt-1 text-sm text-slate-600">
-          对比同一机位的前后两张桌面照片，报告物体变化（新增 / 移除 / 移动 / 不变）。
+          Compare a before photo and an after photo of the same desk. Each object is
+          reported as added, removed, moved, or unchanged.
         </p>
       </header>
 
       {configError && (
         <div className="mb-6 rounded-lg border border-rose-300 bg-rose-50 p-4 text-sm text-rose-800">
-          <p className="font-medium">后端未连接</p>
+          <p className="font-medium">Backend not connected</p>
           <p className="mt-1">
-            无法访问 <code className="font-mono">/api/config</code>：{configError}。
-            请确认后端已启动（见 README）。
+            Could not load <code className="font-mono">/api/config</code>: {configError}.
+            Start the backend, then reload this page.
           </p>
         </div>
       )}
@@ -109,25 +123,25 @@ export default function Home() {
       {config && (
         <section className="mb-6 rounded-lg border border-slate-200 bg-white p-4">
           <h2 className="mb-2 text-sm font-semibold text-slate-700">
-            模型与推理参数（与评测一致）
+            Model and inference settings (same as evaluation)
           </h2>
           <dl className="grid grid-cols-2 gap-x-6 gap-y-1 text-sm sm:grid-cols-3 lg:grid-cols-6">
             <div>
-              <dt className="text-xs text-slate-500">权重</dt>
+              <dt className="text-xs text-slate-500">Weights</dt>
               <dd className="truncate font-mono text-xs text-slate-800" title={config.model_path}>
                 {config.model_path.split("/").slice(-2).join("/")}
               </dd>
             </div>
             <div>
-              <dt className="text-xs text-slate-500">应用阈值 app_conf</dt>
+              <dt className="text-xs text-slate-500">App confidence</dt>
               <dd className="tabular-nums text-slate-800">{config.app_conf}</dd>
             </div>
             <div>
-              <dt className="text-xs text-slate-500">位移阈值 τ</dt>
+              <dt className="text-xs text-slate-500">Move threshold τ</dt>
               <dd className="tabular-nums text-slate-800">{config.tau}</dd>
             </div>
             <div>
-              <dt className="text-xs text-slate-500">输入分辨率</dt>
+              <dt className="text-xs text-slate-500">Input size</dt>
               <dd className="tabular-nums text-slate-800">{config.imgsz}</dd>
             </div>
             <div>
@@ -135,9 +149,9 @@ export default function Home() {
               <dd className="tabular-nums text-slate-800">{config.iou}</dd>
             </div>
             <div>
-              <dt className="text-xs text-slate-500">参数校验</dt>
+              <dt className="text-xs text-slate-500">Parameter check</dt>
               <dd className={config.params_match_eval ? "text-emerald-700" : "text-rose-700"}>
-                {config.params_match_eval ? "与评测一致" : "不一致"}
+                {config.params_match_eval ? "Matches evaluation" : "Does not match"}
               </dd>
             </div>
           </dl>
@@ -153,15 +167,18 @@ export default function Home() {
               key={which}
               className="rounded-lg border border-dashed border-slate-300 bg-white p-4"
             >
-              <label className="block text-sm font-medium text-slate-700">
-                {which === "before" ? "before（变化前）" : "after（变化后）"}
+              <p className="text-sm font-medium text-slate-700">
+                {which === "before" ? "Before" : "After"}
+              </p>
+              <label className="mt-2 inline-flex cursor-pointer rounded bg-slate-100 px-3 py-1.5 text-sm font-medium text-slate-700 hover:bg-slate-200">
+                Choose file
+                <input
+                  type="file"
+                  accept="image/*"
+                  onChange={(e) => pickFile(which, e.target.files?.[0] ?? null)}
+                  className="sr-only"
+                />
               </label>
-              <input
-                type="file"
-                accept="image/*"
-                onChange={(e) => pickFile(which, e.target.files?.[0] ?? null)}
-                className="mt-2 block w-full text-sm text-slate-600 file:mr-3 file:rounded file:border-0 file:bg-slate-100 file:px-3 file:py-1.5 file:text-sm file:font-medium file:text-slate-700 hover:file:bg-slate-200"
-              />
               {url ? (
                 // eslint-disable-next-line @next/next/no-img-element
                 <img
@@ -170,11 +187,11 @@ export default function Home() {
                   className="mt-3 max-h-48 w-full rounded border border-slate-200 object-contain"
                 />
               ) : (
-                <p className="mt-3 text-xs text-slate-400">未选择图片</p>
+                <p className="mt-3 text-xs text-slate-400">No image selected</p>
               )}
               {file && (
                 <p className="mt-1 truncate text-xs text-slate-500" title={file.name}>
-                  {file.name}（{(file.size / 1024 / 1024).toFixed(2)} MB）
+                  {file.name} ({(file.size / 1024 / 1024).toFixed(2)} MB)
                 </p>
               )}
             </div>
@@ -188,7 +205,7 @@ export default function Home() {
           disabled={!beforeFile || !afterFile || loading}
           className="rounded-lg bg-slate-900 px-5 py-2 text-sm font-medium text-white transition-colors hover:bg-slate-700 disabled:cursor-not-allowed disabled:bg-slate-300"
         >
-          {loading ? "分析中…" : "开始分析"}
+          {loading ? "Analyzing…" : "Analyze"}
         </button>
         {result && (
           <>
@@ -199,18 +216,18 @@ export default function Home() {
                 onChange={(e) => setShowAllBoxes(e.target.checked)}
                 className="rounded border-slate-300"
               />
-              显示全部候选框（含 conf &lt; 0.25）
+              Show every candidate box (including confidence below 0.25)
             </label>
             {highlightClass && (
               <button
                 onClick={() => setHighlightClass(null)}
                 className="text-sm text-sky-700 underline"
               >
-                取消高亮
+                Clear highlight
               </button>
             )}
             <span className="text-sm text-slate-500">
-              推理耗时 {result.timing.inference_sec.toFixed(2)} s
+              Inference {result.timing.inference_sec.toFixed(2)} s
             </span>
           </>
         )}
@@ -232,8 +249,8 @@ export default function Home() {
             }`}
           >
             {changeCount > 0
-              ? `检测到 ${changeCount} 项变化。点击下方列表的行可高亮对应物体。`
-              : "两张图之间没有检测到物体变化（所有物体均为「不变」）。"}
+              ? `${changeCount} change${changeCount === 1 ? "" : "s"} detected. Click a row to highlight that object.`
+              : "No object change was detected. Every matched object is unchanged."}
           </div>
 
           <section className="mb-6 grid gap-4 lg:grid-cols-2">
@@ -241,7 +258,7 @@ export default function Home() {
               src={beforeUrl}
               detections={result.detections.before}
               imageSize={result.image_size.before}
-              title="before（变化前）"
+              title="Before"
               classNames={classNames}
               highlightClass={highlightClass}
               showAll={showAllBoxes}
@@ -250,7 +267,7 @@ export default function Home() {
               src={afterUrl}
               detections={result.detections.after}
               imageSize={result.image_size.after}
-              title="after（变化后）"
+              title="After"
               classNames={classNames}
               highlightClass={highlightClass}
               showAll={showAllBoxes}

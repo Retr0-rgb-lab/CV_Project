@@ -14,7 +14,7 @@ REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 VENV_PY="${VENV_PY:-$HOME/venvs/deskcheck/bin/python}"
 WORK="${WORK:-$HOME/deskcheck_app/frontend}"
 BACKEND_PORT="${BACKEND_PORT:-8000}"
-FRONTEND_PORT="${FRONTEND_PORT:-3000}"
+FRONTEND_PORT="${FRONTEND_PORT:-3001}"
 
 if [ ! -x "$VENV_PY" ]; then
   echo "error: python with torch not found at $VENV_PY" >&2
