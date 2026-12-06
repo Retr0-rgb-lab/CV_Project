@@ -1,0 +1,8 @@
+pair_id,group,split,class,gt_status,pred_status,gt_d,pred_d,pred_conf_before,pred_conf_after,n_det_before,n_det_after,possible_cause
+G2_P06,G2,test,calculator,不变,新增,0.0006,,,0.26475,0,1,"suspected missed detection in the before image (GT has the object and the before image has a box, but it was not detected)"
+G2_P07,G2,test,laptop,(无事件),新增,,,,0.57451,0,1,class confusion: this box overlaps the GT keyboard box with IoU=0.90 (after image)
+G2_P08,G2,test,mouse,不变,新增,0.0002,,,0.62341,0,1,"suspected missed detection in the before image (GT has the object and the before image has a box, but it was not detected)"
+G2_P09,G2,test,mouse,不变,(无事件),0.0003,,,,,,missed detection (the class was not detected in either image)
+HK_P20,HK,test,laptop,不变,(无事件),0.0014,,,,,,missed detection (the class was not detected in either image)
+HK_P22,HK,val,pen,不变,(无事件),0.0,,,,,,missed detection (the class was not detected in either image)
+HK_P29,HK,val,calculator,不变,新增,0.0048,,,0.37206,0,2,"suspected missed detection in the before image (GT has the object and the before image has a box, but it was not detected)"

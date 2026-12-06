@@ -1,0 +1,35 @@
+pair_id,group,split,class,gt_status,pred_status,gt_d,pred_d,pred_conf_before,pred_conf_after,n_det_before,n_det_after,possible_cause
+G1_P01,G1,val,mouse,不变,(无事件),0.0028,,,,,,missed detection (the class was not detected in either image)
+G1_P10,G1,val,mouse,移动,移除,0.0659,,0.91083,,1,0,"suspected missed detection in the after image (GT has the object and the after image has a box, but it was not detected)"
+G2_P01,G2,test,bottle,不变,(无事件),0.0018,,,,,,missed detection (the class was not detected in either image)
+G2_P02,G2,test,bottle,不变,(无事件),0.0017,,,,,,missed detection (the class was not detected in either image)
+G2_P02,G2,test,mouse,不变,(无事件),0.0004,,,,,,missed detection (the class was not detected in either image)
+G2_P03,G2,test,bottle,不变,新增,0.0017,,,0.3263,0,1,"suspected missed detection in the before image (GT has the object and the before image has a box, but it was not detected)"
+G2_P03,G2,test,mouse,移动,新增,0.0612,,,0.36253,0,1,"suspected missed detection in the before image (GT has the object and the before image has a box, but it was not detected)"
+G2_P05,G2,test,calculator,不变,(无事件),0.0004,,,,,,missed detection (the class was not detected in either image)
+G2_P05,G2,test,mouse,不变,(无事件),0.0,,,,,,missed detection (the class was not detected in either image)
+G2_P06,G2,test,calculator,不变,(无事件),0.0006,,,,,,missed detection (the class was not detected in either image)
+G2_P06,G2,test,mouse,不变,(无事件),0.0006,,,,,,missed detection (the class was not detected in either image)
+G2_P06,G2,test,pen,移动,移除,0.0401,,0.9135,,3,0,"suspected missed detection in the after image (GT has the object and the after image has a box, but it was not detected)"
+G2_P07,G2,test,calculator,不变,(无事件),0.0003,,,,,,missed detection (the class was not detected in either image)
+G2_P07,G2,test,mouse,不变,(无事件),0.0003,,,,,,missed detection (the class was not detected in either image)
+G2_P08,G2,test,mouse,不变,新增,0.0002,,,0.54432,0,2,"suspected missed detection in the before image (GT has the object and the before image has a box, but it was not detected)"
+G2_P10,G2,test,mouse,移除,(无事件),,,,,,,missed detection (the class was not detected in either image)
+G3_P01,G3,val,mouse,不变,新增,0.0006,,,0.31511,0,1,"suspected missed detection in the before image (GT has the object and the before image has a box, but it was not detected)"
+G3_P02,G3,val,mouse,不变,(无事件),0.0002,,,,,,missed detection (the class was not detected in either image)
+G3_P03,G3,val,mouse,不变,(无事件),0.0004,,,,,,missed detection (the class was not detected in either image)
+G3_P04,G3,val,mouse,不变,(无事件),0.0004,,,,,,missed detection (the class was not detected in either image)
+G3_P05,G3,val,mouse,不变,新增,0.0011,,,0.2777,0,1,"suspected missed detection in the before image (GT has the object and the before image has a box, but it was not detected)"
+G3_P06,G3,val,mouse,不变,(无事件),0.0,,,,,,missed detection (the class was not detected in either image)
+G3_P07,G3,val,mouse,移动,新增,0.1966,,,0.62447,0,1,"suspected missed detection in the before image (GT has the object and the before image has a box, but it was not detected)"
+G3_P08,G3,val,mouse,不变,新增,0.0002,,,0.33489,0,1,"suspected missed detection in the before image (GT has the object and the before image has a box, but it was not detected)"
+G3_P09,G3,val,mouse,不变,(无事件),0.0006,,,,,,missed detection (the class was not detected in either image)
+G3_P10,G3,val,mouse,不变,(无事件),0.0007,,,,,,missed detection (the class was not detected in either image)
+G4_P01,G4,test,mouse,不变,(无事件),0.0021,,,,,,missed detection (the class was not detected in either image)
+G4_P03,G4,test,mouse,不变,(无事件),0.0004,,,,,,missed detection (the class was not detected in either image)
+HK_P20,HK,test,laptop,不变,(无事件),0.0014,,,,,,missed detection (the class was not detected in either image)
+HK_P29,HK,val,calculator,不变,(无事件),0.0048,,,,,,missed detection (the class was not detected in either image)
+HK_P37,HK,val,pen,不变,新增,0.0007,,,0.25437,0,8,"suspected missed detection in the before image (GT has the object and the before image has a box, but it was not detected)"
+HK_P51,HK,test,calculator,不变,(无事件),0.0015,,,,,,missed detection (the class was not detected in either image)
+HK_P51,HK,test,keyboard,不变,新增,0.0021,,,0.26579,0,1,"suspected missed detection in the before image (GT has the object and the before image has a box, but it was not detected)"
+HK_P52,HK,test,calculator,不变,(无事件),0.0009,,,,,,missed detection (the class was not detected in either image)

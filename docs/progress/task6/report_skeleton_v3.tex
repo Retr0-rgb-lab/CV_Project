@@ -6,8 +6,9 @@
 %   - Section 4.5 now states the COST of the backbone learning rate (macro-F1 -0.0179,
 %     false-alarm rate 0.019 -> 0.111), not only its detection-layer gain.
 %   - Every number that exists under two conventions carries an explicit scope tag.
-%   - Five "not done" disclosures added (imgsz ablation, augmentation ablation,
-%     loss-weight ablation, raw-vs-reannotated training, YOLO11n comparison).
+%   - Four of the five "not done" ablations were completed in Round-2 (imgsz,
+%     augmentation, loss weights, raw-vs-dedup labels; docs/progress/task2/2026-12-06-第二轮消融结果.md);
+%     only the YOLO11n/YOLO26n comparison remains not done.
 %   - Section 6 split into "Evaluation results" and "Error analysis".
 %   - Added: environment/dependency subsection, checkpoint+threshold table,
 %     start-up/usage subsection, three-way comparison table.
@@ -104,8 +105,15 @@
 %     pixel budget of tau (tau corresponds to 0.0375 x imgsz; the pen's short side is
 %     93.6 px against a 48 px budget). Zero-shot evidence: laptop AP50 0.0924 at 640 vs
 %     0.8949 at 1280.
-%     NOT DONE: the imgsz ablation on the fine-tuned model (only the zero-shot comparison
-%     exists).
+%     Fine-tuned imgsz ablation (n=3 relative to cmp_lwneck05, post-reannotation baseline
+%     test AP50 0.9872+-0.0076 / AP50-95 0.9415+-0.0121 / macro-F1 0.9515+-0.0820, FA 0/54):
+%       640  : test AP50 0.5975+-0.0014, AP50-95 0.4624+-0.0073, macro-F1 0.6462+-0.0339,
+%              FA 0.2778 (15/54), static p95 0.0395 > tau=0.03 (breaks detection & localization).
+%       960  : test AP50 0.9731+-0.0112, AP50-95 0.8974+-0.0082, macro-F1 0.9024+-0.0110,
+%              FA 0.0741 (4/54), static p95 0.0043.
+%       1600 : test AP50 0.9345+-0.0344, AP50-95 0.8925+-0.0267, recall 0.8623+-0.0205,
+%              macro-F1 0.8656+-0.0601, FA 0.0741 (4/54) -- note 8 GB VRAM forced batch=4, nbs=8.
+%     Supports imgsz=1280 as the optimal working point (source: analysis/results/abl2_stats.csv).
 % 4.4 Experimental protocol (the source of credibility). Same data / same tau / same
 %     scripts; AP reported at conf = 0.001 with 101-point interpolation, cross-checked
 %     against the built-in ultralytics val (AP50 within 0.01, mAP50-95 within 0.03);
@@ -125,7 +133,15 @@
 %         1.0x is best, 2.0x collapses (test AP50 -0.2902, macro-F1 -0.0996).
 %       backbone wd -> 0   : +0.0173 test AP50 and macro-F1 +0.0229 on the one-stage
 %         parent, but -0.0324 test AP50 on the layer-wise parent, i.e. lr and wd interact.
-%     NOT DONE: the augmentation ablation and the box/cls loss-weight ablation.
+%     Round-2 augmentation & loss-weight ablations (n=3 relative to cmp_lwneck05, source:
+%     analysis/results/abl2_stats.csv & docs/progress/task2/2026-12-06-第二轮消融结果.md):
+%       scale=0 : test AP50 0.9389+-0.0121 (-0.0483), AP50-95 0.8668+-0.0268 (-0.0747),
+%                 recall 0.8986+-0.0375, FA 2/54 -> retaining scale=0.2 is necessary.
+%       hsv=0   : test AP50 0.9768+-0.0127, AP50-95 0.9276+-0.0205, macro-F1 0.9422+-0.0132,
+%                 FA 1/54 (overlapping intervals with baseline; dedicated 0/18).
+%       cls x2  : test AP50 0.9651+-0.0448, AP50-95 0.9220+-0.0429, macro-F1 0.9280+-0.0902, FA 2/54.
+%       box x2  : test AP50 0.9699+-0.0221, AP50-95 0.9328+-0.0242, recall 0.9304+-0.0484,
+%                 macro-F1 0.9063+-0.0350, FA 3/54 -> loss weights are not the bottleneck.
 % 4.6 Pre-registered decision rule and the final scheme. The four-step rule table;
 %     lwwd0 and lwneck05 tie at the state layer, decided by test AP50.
 % 4.7 Learning curve: quantity is saturated (74 images already give 0.965; 74 -> 148 adds
@@ -139,7 +155,12 @@
 %     a perfect val AP50 of 1.0 but its state layer collapses to 0.8567 after
 %     re-annotation). Inference configuration table. Size: 6.62 MB on disk (6.3 MiB),
 %     3.15 M parameters.
-%     NOT DONE: the "raw vs re-annotated labels" training comparison.
+%     Raw-vs-dedup training-label ablation (abl2_rawlabels, 567 duplicate boxes restored in
+%     G6-G10 train only; distinct from the 4 test-side missing-calculator re-annotations
+%     already verified by shadow evaluation): test AP50 0.9717+-0.0218, AP50-95 0.9309+-0.0141,
+%     recall 0.9652+-0.0314, macro-F1 0.9453+-0.0474, FA 0/54 (0/18 all seeds). Slightly lower
+%     mean than deduplicated baseline with overlapping intervals; dedup remains necessary
+%     for dataset consistency and the 1-to-1 class-pairing contract.
 
 \section{Task 3: Object Matching and Change Analysis}
 % 5.1 Rules and implementation: the confidence filter runs BEFORE pairing; NMS iou=0.7;
@@ -250,8 +271,9 @@
 %     L8 Single-seed numbers must be labelled (learning curve, decoupled experiment,
 %        shadow computation, delivered-checkpoint point table).
 %     L9 The "dark object" finding is a tail phenomenon with insufficient sample size.
-%     L10 Ablations not run: imgsz on the fine-tuned model, augmentation, loss weights,
-%        raw-vs-re-annotated labels, YOLO11n/YOLO26n.
+%     L10 Ablations not run: YOLO11n/YOLO26n architecture comparison (imgsz, augmentation,
+%         loss weights, and raw-vs-dedup label ablations were completed in Round-2; note
+%         that imgsz=1600 was paired with batch=4, nbs=8 due to the 8 GB VRAM cap).
 % 9.3 Next steps: capture a new desk, add dedicated no-change pairs, add seeds, run one
 %     active-learning round (design and signal feasibility already analysed; no round
 %     executed), complete the three-way comparison once the other models arrive.

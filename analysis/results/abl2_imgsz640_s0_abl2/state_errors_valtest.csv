@@ -1,0 +1,78 @@
+pair_id,group,split,class,gt_status,pred_status,gt_d,pred_d,pred_conf_before,pred_conf_after,n_det_before,n_det_after,possible_cause
+G1_P01,G1,val,calculator,不变,(无事件),0.0021,,,,,,missed detection (the class was not detected in either image)
+G1_P01,G1,val,keyboard,不变,移动,0.0018,0.32549244483166573,0.33823,0.2886,2,2,box center displacement exceeds the threshold (d=0.3255 > tau)
+G1_P02,G1,val,calculator,不变,(无事件),0.0016,,,,,,missed detection (the class was not detected in either image)
+G1_P02,G1,val,mouse,不变,(无事件),0.007,,,,,,missed detection (the class was not detected in either image)
+G1_P03,G1,val,calculator,不变,(无事件),0.0008,,,,,,missed detection (the class was not detected in either image)
+G1_P03,G1,val,mouse,不变,(无事件),0.001,,,,,,missed detection (the class was not detected in either image)
+G1_P04,G1,val,calculator,不变,(无事件),0.0004,,,,,,missed detection (the class was not detected in either image)
+G1_P04,G1,val,mouse,不变,(无事件),0.0004,,,,,,missed detection (the class was not detected in either image)
+G1_P05,G1,val,calculator,不变,(无事件),0.002,,,,,,missed detection (the class was not detected in either image)
+G1_P05,G1,val,keyboard,移动,不变,0.1571,0.0008025891752887922,0.87996,0.8875,2,2,displacement does not exceed the threshold (d=0.0008 <= tau)
+G1_P05,G1,val,mouse,不变,(无事件),0.0039,,,,,,missed detection (the class was not detected in either image)
+G1_P06,G1,val,calculator,移动,(无事件),0.1266,,,,,,missed detection (the class was not detected in either image)
+G1_P06,G1,val,keyboard,不变,移动,0.0015,0.12204644215195344,0.90993,0.88054,3,3,box center displacement exceeds the threshold (d=0.1220 > tau)
+G1_P06,G1,val,mouse,不变,(无事件),0.0014,,,,,,missed detection (the class was not detected in either image)
+G1_P07,G1,val,calculator,不变,(无事件),0.0004,,,,,,missed detection (the class was not detected in either image)
+G1_P08,G1,val,calculator,不变,(无事件),0.0017,,,,,,missed detection (the class was not detected in either image)
+G1_P08,G1,val,mouse,不变,移除,0.001,,0.25391,,2,0,"suspected missed detection in the after image (GT has the object and the after image has a box, but it was not detected)"
+G1_P09,G1,val,calculator,(无事件),新增,,,,0.336,0,2,"false positive (the class does not exist in GT, detected only in after)"
+G1_P09,G1,val,mouse,不变,(无事件),0.0004,,,,,,missed detection (the class was not detected in either image)
+G1_P10,G1,val,keyboard,(无事件),移除,,,0.45637,,1,0,class confusion: this box overlaps the GT calculator box with IoU=0.94 (before image)
+G1_P10,G1,val,laptop,(无事件),移除,,,0.27446,,2,0,class confusion: this box overlaps the GT mouse box with IoU=0.98 (before image)
+G2_P01,G2,test,calculator,不变,(无事件),0.0004,,,,,,missed detection (the class was not detected in either image)
+G2_P01,G2,test,mouse,不变,(无事件),0.0007,,,,,,missed detection (the class was not detected in either image)
+G2_P03,G2,test,calculator,不变,移除,0.0002,,0.39155,,1,0,"suspected missed detection in the after image (GT has the object and the after image has a box, but it was not detected)"
+G2_P04,G2,test,calculator,移动,新增,0.2517,,,0.60127,0,1,"suspected missed detection in the before image (GT has the object and the before image has a box, but it was not detected)"
+G2_P04,G2,test,keyboard,(无事件),新增,,,,0.91653,0,3,class confusion: this box overlaps the GT calculator box with IoU=0.97 (after image)
+G2_P05,G2,test,calculator,不变,(无事件),0.0004,,,,,,missed detection (the class was not detected in either image)
+G2_P05,G2,test,keyboard,(无事件),不变,,0.0002343370728110842,0.9154,0.91507,2,3,class confusion: this box overlaps the GT calculator box with IoU=0.97 (before image)
+G2_P06,G2,test,calculator,不变,(无事件),0.0006,,,,,,missed detection (the class was not detected in either image)
+G2_P06,G2,test,keyboard,(无事件),不变,,0.000589426824267899,0.91995,0.92492,3,1,class confusion: this box overlaps the GT calculator box with IoU=0.97 (before image)
+G2_P07,G2,test,calculator,不变,(无事件),0.0003,,,,,,missed detection (the class was not detected in either image)
+G2_P07,G2,test,keyboard,移动,不变,0.2491,0.0003598005172237858,0.91881,0.90163,4,2,displacement does not exceed the threshold (d=0.0004 <= tau)
+G2_P08,G2,test,calculator,新增,(无事件),,,,,,,missed detection (the class was not detected in either image)
+G2_P08,G2,test,keyboard,(无事件),新增,,,,0.49768,0,3,class confusion: this box overlaps the GT calculator box with IoU=0.98 (after image)
+G2_P08,G2,test,laptop,(无事件),移除,,,0.44387,,3,0,"false positive (the class does not exist in GT, detected only in before)"
+G2_P09,G2,test,calculator,不变,(无事件),0.0004,,,,,,missed detection (the class was not detected in either image)
+G2_P09,G2,test,keyboard,(无事件),移除,,,0.32612,,3,0,class confusion: this box overlaps the GT calculator box with IoU=0.99 (before image)
+G2_P09,G2,test,laptop,(无事件),不变,,0.0001531284627027066,0.32733,0.3689,4,4,"false positive (the class does not exist in GT, detected in both images)"
+G2_P10,G2,test,calculator,不变,新增,0.0002,,,0.32028,0,4,"suspected missed detection in the before image (GT has the object and the before image has a box, but it was not detected)"
+G2_P10,G2,test,keyboard,(无事件),不变,,0.0001966789329610298,0.89261,0.84996,2,1,class confusion: this box overlaps the GT calculator box with IoU=0.99 (before image)
+G3_P01,G3,val,keyboard,不变,移除,0.0002,,0.27829,,4,0,"suspected missed detection in the after image (GT has the object and the after image has a box, but it was not detected)"
+G3_P01,G3,val,laptop,不变,(无事件),0.0002,,,,,,missed detection (the class was not detected in either image)
+G3_P02,G3,val,keyboard,不变,(无事件),0.0,,,,,,missed detection (the class was not detected in either image)
+G3_P02,G3,val,laptop,不变,(无事件),0.0006,,,,,,missed detection (the class was not detected in either image)
+G3_P03,G3,val,calculator,移动,不变,0.0451,0.00033896067229779363,0.94055,0.92371,9,7,displacement does not exceed the threshold (d=0.0003 <= tau)
+G3_P03,G3,val,laptop,不变,新增,0.0007,,,0.55409,0,4,"suspected missed detection in the before image (GT has the object and the before image has a box, but it was not detected)"
+G3_P04,G3,val,bottle,移动,移除,0.0774,,0.3535,,1,0,"suspected missed detection in the after image (GT has the object and the after image has a box, but it was not detected)"
+G3_P04,G3,val,laptop,不变,移除,0.0006,,0.6387,,4,0,"suspected missed detection in the after image (GT has the object and the after image has a box, but it was not detected)"
+G3_P05,G3,val,bottle,不变,(无事件),0.0012,,,,,,missed detection (the class was not detected in either image)
+G3_P05,G3,val,keyboard,移动,不变,0.0588,0.0005589536101700154,0.955,0.95672,2,2,displacement does not exceed the threshold (d=0.0006 <= tau)
+G3_P05,G3,val,laptop,不变,新增,0.0007,,,0.29583,0,5,"suspected missed detection in the before image (GT has the object and the before image has a box, but it was not detected)"
+G3_P09,G3,val,bottle,不变,(无事件),0.0004,,,,,,missed detection (the class was not detected in either image)
+G3_P10,G3,val,bottle,移动,新增,0.281,,,0.9549,0,1,"suspected missed detection in the before image (GT has the object and the before image has a box, but it was not detected)"
+G3_P10,G3,val,keyboard,不变,(无事件),0.0008,,,,,,missed detection (the class was not detected in either image)
+G4_P02,G4,test,pen,不变,新增,0.0004,,,0.29074,0,7,"suspected missed detection in the before image (GT has the object and the before image has a box, but it was not detected)"
+G4_P03,G4,test,calculator,(无事件),不变,,0.0006204839678093201,0.90417,0.92412,4,4,"false positive (the class does not exist in GT, detected in both images)"
+G4_P03,G4,test,pen,不变,(无事件),0.0004,,,,,,missed detection (the class was not detected in either image)
+G4_P04,G4,test,bottle,不变,新增,0.002,,,0.29814,0,4,"suspected missed detection in the before image (GT has the object and the before image has a box, but it was not detected)"
+G4_P04,G4,test,calculator,(无事件),不变,,0.0001657814976891719,0.90923,0.89443,3,3,"false positive (the class does not exist in GT, detected in both images)"
+G4_P04,G4,test,keyboard,不变,移除,0.0006,,0.87074,,1,0,"suspected missed detection in the after image (GT has the object and the after image has a box, but it was not detected)"
+G4_P05,G4,test,calculator,(无事件),不变,,0.0005908985331405045,0.88381,0.89113,3,3,"false positive (the class does not exist in GT, detected in both images)"
+G4_P05,G4,test,keyboard,移动,新增,0.2243,,,0.88452,0,3,"suspected missed detection in the before image (GT has the object and the before image has a box, but it was not detected)"
+G4_P06,G4,test,calculator,移动,不变,0.193,0.0006010463969004429,0.79792,0.89852,3,3,displacement does not exceed the threshold (d=0.0006 <= tau)
+G4_P06,G4,test,keyboard,(无事件),移动,,0.19342849264647405,0.39864,0.95628,2,1,class confusion: this box overlaps the GT calculator box with IoU=0.97 (before image)
+G4_P07,G4,test,keyboard,(无事件),不变,,0.00013331354964721766,0.95825,0.95554,2,1,class confusion: this box overlaps the GT calculator box with IoU=0.98 (before image)
+G4_P08,G4,test,calculator,(无事件),不变,,0.0004532438338412428,0.90272,0.81169,3,3,"false positive (the class does not exist in GT, detected in both images)"
+G4_P08,G4,test,mouse,不变,(无事件),0.0003,,,,,,missed detection (the class was not detected in either image)
+G4_P09,G4,test,keyboard,移除,(无事件),,,,,,,missed detection (the class was not detected in either image)
+G4_P09,G4,test,laptop,不变,移动,0.0006,0.3289880686759696,0.81669,0.69613,7,5,box center displacement exceeds the threshold (d=0.3290 > tau)
+G4_P10,G4,test,calculator,(无事件),移动,,0.0806691413825257,0.48316,0.87367,4,3,class confusion or wrong state decision
+HK_P19,HK,test,bottle,不变,移动,0.0022,0.2795098382360643,0.89957,0.86256,5,4,box center displacement exceeds the threshold (d=0.2795 > tau)
+HK_P22,HK,val,calculator,不变,移动,0.0015,0.45109519943706966,0.72238,0.7746,8,7,box center displacement exceeds the threshold (d=0.4511 > tau)
+HK_P33,HK,test,laptop,不变,移动,0.0005,0.6693098005004141,0.34627,0.29421,7,8,box center displacement exceeds the threshold (d=0.6693 > tau)
+HK_P37,HK,val,calculator,(无事件),不变,,0.0013829173997620332,0.87279,0.81887,1,1,"false positive (the class does not exist in GT, detected in both images)"
+HK_P37,HK,val,laptop,(无事件),不变,,0.0010740680333527753,0.58358,0.49843,4,3,"false positive (the class does not exist in GT, detected in both images)"
+HK_P38,HK,val,laptop,(无事件),不变,,0.0013695066371632494,0.60345,0.30194,4,5,"false positive (the class does not exist in GT, detected in both images)"
+HK_P38,HK,val,pen,(无事件),不变,,0.0012045367325859901,0.42733,0.48028,2,4,"false positive (the class does not exist in GT, detected in both images)"

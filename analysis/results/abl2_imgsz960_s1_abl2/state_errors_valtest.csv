@@ -1,0 +1,13 @@
+pair_id,group,split,class,gt_status,pred_status,gt_d,pred_d,pred_conf_before,pred_conf_after,n_det_before,n_det_after,possible_cause
+G2_P01,G2,test,pen,不变,(无事件),0.0012,,,,,,missed detection (the class was not detected in either image)
+G2_P02,G2,test,pen,不变,移动,0.0,0.100220098637462,0.44868,0.41762,5,4,box center displacement exceeds the threshold (d=0.1002 > tau)
+G2_P05,G2,test,pen,不变,移动,0.0016,0.10063785575630897,0.56276,0.62619,6,6,box center displacement exceeds the threshold (d=0.1006 > tau)
+G2_P10,G2,test,pen,(无事件),移除,,,0.39169,,1,0,"false positive (the class does not exist in GT, detected only in before)"
+G3_P02,G3,val,laptop,不变,移动,0.0006,0.030807829642670703,0.90928,0.92408,4,5,box center displacement exceeds the threshold (d=0.0308 > tau)
+G3_P10,G3,val,laptop,(无事件),不变,,0.0005884433613943448,0.30982,0.25826,1,1,class confusion: this box overlaps the GT keyboard box with IoU=0.95 (before image)
+G4_P08,G4,test,pen,新增,(无事件),,,,,,,missed detection (the class was not detected in either image)
+G4_P09,G4,test,keyboard,移除,(无事件),,,,,,,missed detection (the class was not detected in either image)
+HK_P20,HK,test,laptop,不变,(无事件),0.0014,,,,,,missed detection (the class was not detected in either image)
+HK_P51,HK,test,laptop,不变,(无事件),0.0012,,,,,,missed detection (the class was not detected in either image)
+HK_P52,HK,test,calculator,不变,(无事件),0.0009,,,,,,missed detection (the class was not detected in either image)
+HK_P52,HK,test,laptop,不变,移除,0.0007,,0.26746,,2,0,"suspected missed detection in the after image (GT has the object and the after image has a box, but it was not detected)"

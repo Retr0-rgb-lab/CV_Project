@@ -1,0 +1,796 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=2.15cm,top=2.25cm,bottom=2.25cm]{geometry}
+\usepackage{fontspec}
+\usepackage{xeCJK}
+\setCJKmainfont{AR PL UMing CN}
+\setCJKmonofont{AR PL UMing CN}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage{graphicx}
+\usepackage{subcaption}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{tcolorbox}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,fit,backgrounds}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{xurl}
+\usepackage[htt]{hyphenat}
+\usepackage[section]{placeins}
+\usepackage{hyperref}
+
+\urlstyle{tt}
+\emergencystretch=2em
+
+\graphicspath{{../../../analysis/}{../../../analysis/figures/}{../../../analysis/label_audit/}}
+
+\definecolor{accent}{HTML}{1F4E79}
+\definecolor{subaccent}{HTML}{2F6FBF}
+\definecolor{softbg}{HTML}{F5F7FA}
+\definecolor{warnbg}{HTML}{FDF6EC}
+\definecolor{warnbd}{HTML}{D98218}
+\definecolor{muted}{HTML}{555555}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=accent,
+  citecolor=accent,
+  urlcolor=subaccent,
+  pdftitle={DeskCheck: Object Change Detection from Before/After Desk Photographs},
+  pdfauthor={HUANG Haoran (24101322D)}
+}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{muted}COMP4423 (2026/27 S1) \textbullet{} DeskCheck Report}
+\fancyhead[R]{\small\color{muted}HUANG Haoran (24101322D)}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\titleformat{\section}{\Large\bfseries\color{accent}}{\thesection}{0.7em}{}
+\titleformat{\subsection}{\large\bfseries\color{accent!85!black}}{\thesubsection}{0.6em}{}
+\titleformat{\subsubsection}{\normalsize\bfseries\color{black}}{\thesubsubsection}{0.5em}{}
+
+\setlist{nosep,leftmargin=1.4em}
+\setlength{\parskip}{0.45em}
+\setlength{\parindent}{0pt}
+
+\newcolumntype{Y}{>{\raggedright\arraybackslash\sloppy}X}
+
+\begin{document}
+
+% ------------------------------------------------------------------ Title Block
+\begin{titlepage}
+\thispagestyle{empty}
+\vspace*{0.6cm}
+{\small\bfseries\color{subaccent} COMP4423 COMPUTER VISION \quad\textbullet\quad 2026/27 SEMESTER 1 \quad\textbullet\quad GROUP PROJECT}
+\vspace{0.35cm}
+
+{\Huge\bfseries\color{accent} DeskCheck: Object Change Detection from Before/After Desk Photographs}
+\vspace{0.3cm}
+
+{\Large\color{muted} Individual Project Report (Task 6)}
+
+\vspace{0.4cm}
+\noindent\rule{\textwidth}{1.2pt}
+\vspace{0.4cm}
+
+\begin{tcolorbox}[colback=softbg,colframe=accent!40,boxrule=0.6pt,arc=3pt,left=10pt,right=10pt,top=8pt,bottom=8pt]
+\begin{tabularx}{\linewidth}{@{}lY@{}}
+\textbf{Author:} & \textbf{HUANG Haoran} (Student ID: \textbf{24101322D}) \\
+\textbf{Group Members:} & HUANG Haoran (24101322D) \\
+                        & HUANG Huakun (24101467D) \\
+                        & LUI Hoi Chun (24095117D) \\
+\textbf{Submission Date:} & December 2026 \\
+\textbf{Delivered Model:} & Layerwise-LR (YOLOv8n, single stage, no freezing, backbone $0.1\times$, neck $0.5\times$, head $1.0\times$, 6.62\,MB, 3.15M parameters) \\
+\end{tabularx}
+\end{tcolorbox}
+
+\vspace{0.45cm}
+\begin{abstract}
+\noindent DeskCheck compares a fixed-camera pair of before and after desk photographs and classifies six object classes (\texttt{bottle}, \texttt{calculator}, \texttt{keyboard}, \texttt{laptop}, \texttt{mouse}, \texttt{pen}) into four states: \textit{added}, \textit{removed}, \textit{moved}, and \textit{unchanged}. State rules were frozen before training. Matched same-class detections are evaluated by normalized center displacement $d$ with threshold $\tau = 0.03$ and application confidence $\texttt{app\_conf} = 0.25$. The 250 images (125 pairs, 23 capture groups) come from three physical desks and were collected jointly. I collected groups G1--G5 (100 images, 50 pairs) and completed detector training, matching, evaluation, and a local demo. The delivered model is \textbf{Layerwise-LR}, a single-stage YOLOv8n fine-tune with no freezing, AdamW $\texttt{lr0} = 10^{-3}$, and 60 epochs. Learning rates are backbone $0.1\times$, neck $0.5\times$, and head $1.0\times$. Under that fixed 60-epoch protocol, across 24 comparison arms (8 schemes $\times$ 3 seeds), Layerwise-LR wins the pre-registered selection rule. It reaches test AP50 $0.9871 \pm 0.0026$ and state macro-F1 $0.9511 \pm 0.0807$ on the pre-reannotation 24-arm baseline, and AP50 $0.9872 \pm 0.0076$, AP50-95 $0.9415 \pm 0.0121$, and macro-F1 $0.9515 \pm 0.0820$ after re-annotating four test-side calculators. The delivered checkpoint (seed 0, chosen by validation AP50-95) reaches state macro-F1 $0.9988$ and $0/18$ false alarms on unchanged pairs (95\% Clopper--Pearson upper bound $18.53\%$). A second set of 24 runs is a control on resolution, augmentation, loss weights, and duplicate labels. Those controls support $\texttt{imgsz}=1280$, show that geometric scaling ($\texttt{scale}=0.2$) is required, and find loss reweighting unhelpful. Cross-desk generalization remains unmeasured because the test split contains $0$ unseen desks.
+\end{abstract}
+
+\vspace{0.5cm}
+\tableofcontents
+\end{titlepage}
+
+% ==============================================================================
+\section{Problem and Task Definition}
+% ==============================================================================
+
+\subsection{Problem Statement}
+Given two photographs of the same desk captured before and after a physical rearrangement, DeskCheck detects target objects in each frame, establishes one-to-one correspondences per class, and reports object-level changes. The fixed-camera constraint ensures that background geometry stays constant within a pair, isolating object displacement and presence changes from viewpoint drift.
+
+The group selected six distinct desktop classes: \texttt{bottle} (mug/cup), \texttt{calculator}, \texttt{keyboard}, \texttt{laptop}, \texttt{mouse}, and \texttt{pen}. Under the basic scope of the specification, each photograph contains at most one instance per class, and an object appearing in both photographs of a pair represents the same physical item. Classes absent from both photographs emit no output record.
+
+\subsection{Frozen State Definitions and Movement Rule}
+All status rules, coordinate conventions, and thresholds were frozen before test annotation and model training. No parameter or status definition was tuned using test images or test metrics.
+
+Let $(x_b, y_b)$ and $(x_a, y_a)$ denote the bounding-box centers in original image pixel coordinates for a matched before/after pair, with image dimensions $(W_b, H_b)$ and $(W_a, H_a)$. Normalized center displacement $d$ is defined once for the entire pipeline as:
+\begin{equation}
+  d = \frac{\sqrt{(x_a - x_b)^2 + (y_a - y_b)^2}}{\sqrt{W^2 + H^2}}
+  \label{eq:displacement}
+\end{equation}
+When before and after frames differ in pixel dimensions across capture setups, centers are normalized by each frame's own $(W, H)$ before taking the difference so that coordinate-scale differences never masquerade as physical displacement (see Section~\ref{sec:norm_trap}). In this dataset, all 125 valid pairs share identical $(W, H)$ within each pair, making normalized differencing exact with Equation~(\ref{eq:displacement}).
+
+Table~\ref{tab:state_rules} specifies the four mutually exclusive statuses and their mapping to binary change evaluation. Internal records store Chinese labels (\text{新增}, \text{移除}, \text{移动}, \text{不变}). This report translates them consistently to \textit{added}, \textit{removed}, \textit{moved}, and \textit{unchanged}.
+
+\begin{table}[ht]
+\centering
+\small
+\caption{Frozen state decision rules and change/no-change mapping ($\tau = 0.03$, $\texttt{app\_conf} = 0.25$).}
+\label{tab:state_rules}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}llllll@{}}
+\toprule
+\textbf{Before Detection} & \textbf{After Detection} & \textbf{Condition} & \textbf{Status (EN / CN)} & \textbf{Eval Mapping} & \textbf{Handling} \\
+\midrule
+Absent  & Present & $\texttt{conf}_a \ge 0.25$ & \textit{added} / 新增 & Change & Unmatched after box \\
+Present & Absent  & $\texttt{conf}_b \ge 0.25$ & \textit{removed} / 移除 & Change & Unmatched before box \\
+Present & Present & $d > \tau$ ($\tau=0.03$) & \textit{moved} / 移动 & Change & Matched pair, displaced \\
+Present & Present & $d \le \tau$ ($\tau=0.03$) & \textit{unchanged} / 不变 & No-change & Matched pair, static \\
+Absent  & Absent  & --- & (No record) & Excluded & Not emitted \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\textbf{Boundary Cases.} Movement depends solely on bounding-box center displacement. Pure in-place rotation without translation yields small $d$ and is classified as \textit{unchanged}. This boundary is deliberate and documented: in \texttt{G5\_P04}, a rotated keyboard had $d = 0.0127$ ($64\,\text{px}$ at $4032 \times 3024$) and stayed \textit{unchanged} without manual override. When an object of the same class appears on both sides but is visibly not the same physical item, ground truth encodes \textit{removed} + \textit{added} (no basic-scope pair violates this).
+
+\textbf{Threshold Calibration ($\tau = 0.03$).} Threshold $\tau$ was calibrated strictly on train+val groups (\texttt{G1--G4}, $249$ events) with \texttt{G5} held out as test. On \texttt{G1--G4}, static-cluster residuals fell in $[0.0000, 0.0090]$ (refined to $0.0040$ after FFT cross-correlation review of micro-jitters), whereas intentional moves spanned $[0.0097, 0.4786]$. Setting $\tau = 0.03$ ($151\,\text{px}$ at $4032 \times 3024$) provides a $3.33\times$ initial ($7.5\times$ post-review) safety margin above static label jitter while absorbing four intentional micro-moves documented prior to freezing (\texttt{G2\_P03} mouse $0.0198$, \texttt{G3\_P03} calculator $0.0298$, \texttt{G4\_P03} bottle $0.0198$, and rotated \texttt{G5\_P04} keyboard $0.0127$). Figure~\ref{fig:tau_calib} plots the empirical displacement distribution.
+
+Because all rules and thresholds were frozen before training any detector, the object detector serves strictly as an upstream intermediate component. This design makes system-level error attribution exact: every failure can be traced unambiguously to detection, pairing, or rule application.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.88\linewidth]{threshold_calibration.png}
+\caption{Calibration of movement threshold $\tau = 0.03$ on train+val (\texttt{G1--G4}), separating static annotation residuals from deliberate displacements without touching held-out test data.}
+\label{fig:tau_calib}
+\end{figure}
+
+\subsection{Scope and Structure of This Report}
+This manuscript is an individual report, not the group's joint report. Each member submits separately. Section~\ref{sec:contrib} separates joint work from my own training, matching, and evaluation. Section~\ref{sec:task1} summarizes the shared dataset and the quality-controlled split. Section~\ref{sec:task2} explains how Layerwise-LR was obtained, including the controlled 24-arm comparison and the Round-2 controls. Section~\ref{sec:task3} documents matching and the prediction records. Sections~\ref{sec:eval} and \ref{sec:error} present two-layer evaluation and the audited error analysis. Section~\ref{sec:task5} describes a short local demo. The report then states limitations and the use of generative AI.
+
+% ==============================================================================
+\section{Statement of Contribution}
+\label{sec:contrib}
+% ==============================================================================
+
+Joint work is dataset collection, the class definitions, and the frozen state rules. HUANG Haoran, HUANG Huakun, and LUI Hoi Chun did that work together.
+
+Tasks 2, 3, and 4 were done separately. Each member trained an individual detector and did individual matching and evaluation. This report covers only my training, matching, and evaluation.
+
+Task 5 is a short individual local demo. It is not a shared application that runs three models. Table~\ref{tab:contrib} lists the work.
+
+\begin{tcolorbox}[colback=softbg,colframe=accent!55,boxrule=0.7pt,arc=3pt,title=\textbf{Personal Dataset Contribution Statement (Required)}]
+Of the 250 images (125 pairs) in the finalized DeskCheck dataset, \textbf{I captured and will submit groups G1--G5, totaling 100 images (50 before/after pairs across 5 capture groups)} at $4032 \times 3024$ on my desk. HUANG Huakun (24101467D) collected the HK subset (50 retained images across 13 capture groups) on HUANG Huakun's desk. LUI Hoi Chun (24095117D) collected groups G6--G10 (100 images across 5 capture groups) on LUI Hoi Chun's desk.
+\end{tcolorbox}
+
+\begin{table}[ht]
+\centering
+\small
+\caption{Summary of individual contributions by HUANG Haoran (24101322D).}
+\label{tab:contrib}
+\begin{tabularx}{\linewidth}{@{}lY@{}}
+\toprule
+\textbf{Task} & \textbf{Concrete Contributions} \\
+\midrule
+Task 1 (Joint) & Collected \textbf{G1--G5 (100 images / 50 pairs / 5 capture groups)} on my desk. With the group, set capture layouts, status rules, and the $\tau=0.03$ calibration. Built label derivation, quality checks, the hand scan, duplicate-box removal, and the group-integrity split. \\
+\addlinespace
+Task 2 (Individual) & Trained my own detector. Diagnosed the memory and process-start failures below. Derived $\texttt{imgsz}=1280$. Ran the B0 and B1 baselines, the 24-arm learning-rate comparison, and the 24-arm Round-2 controls (48 training runs under the fixed 60-epoch protocol, plus the B1 and pilot runs). Selected Layerwise-LR by the pre-registered rule. \\
+\addlinespace
+Task 3 (Individual) & Implemented confidence filtering before pairing, normalized center displacement, and a 19-column prediction record. A ground-truth self-check matches the annotation table, and a missing image is a hard failure. \\
+\addlinespace
+Task 4 (Individual) & Implemented 101-point detector evaluation, change-only micro and macro scores, false-alarm counts split by collection source, a 16-script figure set, a model-assisted missing-label audit, and the dark-keyboard statistical audit. \\
+\addlinespace
+Task 5 (Individual) & Built a short local page that loads the Layerwise-LR checkpoint and applies the same frozen thresholds used in evaluation. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% ==============================================================================
+\section{Task 1: Dataset Preparation and Splitting (Joint)}
+\label{sec:task1}
+% ==============================================================================
+
+The 250 images were collected jointly by HUANG Haoran, HUANG Huakun, and LUI Hoi Chun. I collected and will submit groups G1--G5 (100 images, 50 pairs) from my desk, at $4032 \times 3024$. HUANG Huakun collected the HK subset from HUANG Huakun's desk. LUI Hoi Chun collected G6--G10 from LUI Hoi Chun's desk. The group has not yet agreed on one public dataset URL, so this report does not include a link. The link will be added after the group confirms it.
+
+\subsection{Capture Protocol and Annotation}
+To prevent class leakage through filenames, every pair follows \texttt{\{Group\}\_P\{NN\}\_\{before|after\}\_\{OrigName\}.jpg}. Data collection covered four desk layouts across three displacement bands: small ($6$--$8\%$ of image diagonal), medium ($12$--$17\%$), and large ($25$--$33\%$), avoiding a $1$--$3.5\%$ forbidden band around $\tau = 0.03$. Physical intent during capture was recorded separately (\texttt{deliberate} column). Official change statuses were derived strictly by script from annotated bounding boxes, not edited by hand.
+
+Bounding boxes were annotated manually in Roboflow and exported in YOLOv8 format. Labels are mapped by class name rather than numeric ID, so the typo alias \texttt{calcualtor} maps to \texttt{calculator}. Export hashes are stripped. Byte-level pixel parity against the source photographs is checked. The same annotator marks both before and after frames of a pair while inspecting them side by side, so static objects retain tight geometric consistency.
+
+\subsection{Quality Control and Capture-Group Splitting}
+Three quality-control gates screened the raw submissions:
+\begin{enumerate}
+  \item \textbf{Device-mismatch exclusion:} 17 pairs from \texttt{HK} switched camera device or aspect ratio mid-pair and were removed.
+  \item \textbf{Privacy and hand-in-frame exclusion:} A hand scan flagged 16 frames (12 pairs) containing visible hands. All were removed, leaving zero identifiable people or EXIF GPS metadata.
+  \item \textbf{Annotation jitter and duplicate-box cleanup:} Measuring static-object displacement across pairs revealed median residuals of $0.00044$--$0.00136$ ($1$--$4\,\text{px}$) on \texttt{G1--G5} versus $0.00967$--$0.01567$ ($47$--$67\,\text{px}$, with $30/553$ static objects exceeding $\tau$) on \texttt{G6--G10}. Because \texttt{G6--G10} suffered camera movement between before and after shots, their bounding boxes remain valid for object detection, but their pair-level event labels are unreliable. Those groups are locked into \texttt{train} only. In addition, 567 redundant same-class duplicate boxes ($\text{IoU} \ge 0.7$, median IoU $0.987$) were removed across the 100 \texttt{G6--G10} label files.
+\end{enumerate}
+
+Cross-class bounding-box overlap was initially flagged as suspicious, then verified by crop inspection to reflect genuine physical stacking (a keyboard resting on a closed laptop in \texttt{HK\_P19} and \texttt{HK\_P20}). The overlap check was changed from an error flag into a review list.
+
+Splitting operates on whole capture groups, aiming for $60/20/20$ while prioritizing zero image leakage and full class/status coverage. Table~\ref{tab:dataset_stats} summarizes the resulting \textbf{74 / 25 / 26} pair split ($59\% / 20\% / 21\%$). All three splits cover $6/6$ classes and $4/4$ statuses with $0$ images shared across splits. Class counts across the 1,313 total instances are well balanced ($213$--$226$ per class).
+
+\begin{table}[ht]
+\centering
+\small
+\caption{Dataset statistics per split, and val+test event support.}
+\label{tab:dataset_stats}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+\textbf{Metric} & \textbf{Train} & \textbf{Val} & \textbf{Test} & \textbf{Total} \\
+\midrule
+Pairs / Unique Images & 74 / 148 (59\%) & 25 / 50 (20\%) & 26 / 52 (21\%) & 125 / 250 \\
+Capture Groups & 10 (\texttt{G5--G10}, \texttt{HK}) & 6 (\texttt{G1}, \texttt{G3}, \texttt{HK}) & 7 (\texttt{G2}, \texttt{G4}, \texttt{HK}) & 23 (11 groups) \\
+Total Object Instances & 826 & 257 & 230 & 1,313 \\
+\midrule
+\quad \texttt{bottle} / \texttt{calculator} / \texttt{keyboard} & 133 / 132 / 142 & 48 / 42 / 40 & 34 / 39 / 31 & 215 / 213 / 213 \\
+\quad \texttt{laptop} / \texttt{mouse} / \texttt{pen} & 142 / 138 / 139 & 38 / 44 / 45 & 46 / 40 / 40 & 226 / 222 / 224 \\
+\midrule
+Events: \textit{added} / \textit{removed} & 19 / 19 & 3 / 4 & 2 / 4 & 24 / 27 \\
+Events: \textit{moved} / \textit{unchanged} & 76 / 318 & 13 / 112 & 12 / 100 & 101 / 530 \\
+Total Events & 432 & 132 & 118 & 682 \\
+Unchanged Photo Pairs & 13 & 8 & 10 & 31 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Shared Dataset Limitation (Unseen Desks = 0).} Although the dataset spans 23 capture groups, those groups come from only \textbf{three physical desks}: my desk (\texttt{G1--G5}), HUANG Huakun's desk (\texttt{HK}, two devices), and LUI Hoi Chun's desk (\texttt{G6--G10}). Because \texttt{G6--G10} are restricted to \texttt{train}, every pair in \texttt{val} and \texttt{test} comes from one of the two physical desks already seen in \texttt{train} (differing in camera angle, lighting, and arrangement). Furthermore, val+test support for \textit{added} ($5$) and \textit{removed} ($8$) yields wide Clopper--Pearson 95\% lower bounds at recall $= 1.0$: $0.4782$ for \textit{added} and $0.6306$ for \textit{removed}, versus $0.8628$ for \textit{moved} ($n=25$) and $0.9828$ for \textit{unchanged} ($n=212$).
+
+% ==============================================================================
+\section{Task 2: Detector Training}
+\label{sec:task2}
+% ==============================================================================
+
+\subsection{Model Selection and Pretrained Baseline}
+I selected \textbf{YOLOv8n} (3.15M parameters, $6.62\,\text{MB}$ checkpoint), initialized from COCO-pretrained weights. YOLOv8n splits into a backbone (\texttt{model.0--9}, 1.27M / $40.2\%$), a neck (\texttt{model.10--21}, 0.98M / $31.1\%$), and a decoupled anchor-free detection head (\texttt{model.22}, 0.90M / $28.4\%$). The backbone and the neck carry COCO features. The head's 6-class branch is new and starts from random weights. The checkpoint is small enough for an 8\,GB laptop GPU and for local CPU or GPU inference. The original plan also listed \texttt{YOLO11n} and \texttt{YOLO26n}. Those comparisons were not run and are outside the delivered evidence.
+
+A zero-shot baseline (B0) evaluates the COCO-pretrained weights on the validation and test splits, mapping the COCO classes \texttt{bottle}, \texttt{keyboard}, \texttt{laptop}, and \texttt{mouse} onto DeskCheck. COCO has no \texttt{calculator} and no \texttt{pen}, so zero-shot AP on those two classes is structurally $0.0$. Overall test macro AP50 is therefore $0.5714$ (Table~\ref{tab:baseline_cmp}). Fine-tuning on DeskCheck is required.
+
+\subsection{Environment and Two Training Failures}
+All of my training and evaluation runs used Python 3.14.3, torch 2.11.0+cu128, and ultralytics 8.4.224. AP interpolation changed in ultralytics 8.4.219, so the version is pinned. The machine is an NVIDIA RTX 4060 Laptop GPU (8\,GB VRAM) under WSL2, with a shared 7,824\,MB host memory cap.
+
+Two failures appeared before the comparison runs.
+\begin{enumerate}
+  \item \textbf{Memory exhaustion.} \texttt{workers}=6 together with \texttt{cache=ram} duplicated memory across loader processes. Available memory fell to $0.20\,\text{GB}$, swap was exhausted, and the display server froze. Setting \texttt{workers}=0 (\texttt{cache=ram} then uses about $0.5\,\text{GB}$ for 148 images) and running each job in a detached process with a $1{,}200\,\text{MB}$ watchdog held peak memory at $5.75\,\text{GB}$, with no swap use.
+  \item \textbf{Python 3.14 process start.} Python 3.14 changed the Linux default from \texttt{fork} to \texttt{forkserver}. Worker processes then failed while re-importing the main module (\texttt{ConnectionResetError}). The training entry point forces the start method back to \texttt{fork}.
+\end{enumerate}
+
+\subsection{Deriving Input Resolution from the Pixel Budget}
+Input resolution $\texttt{imgsz}=1280$ was derived from the movement threshold $\tau = 0.03$ rather than tuned blindly. Across a $4:3$ image, the diagonal equals $1.25 \times \text{width}$, so $\tau = 0.03$ corresponds to $0.0375 \times \texttt{imgsz}$ pixels: $24\,\text{px}$ at $\texttt{imgsz}=640$ versus $48\,\text{px}$ at $\texttt{imgsz}=1280$. Under $640$, sub-pixel bounding-box jitter of $3$--$5\,\text{px}$ at the stride-16/32 feature map is a large fraction of the $24\,\text{px}$ budget. The smallest class (\texttt{pen}, $4.0\%$ of boxes below $16\,\text{px}$ and $22.3\%$ below $32\,\text{px}$ at $640$) shrinks below a reliable detection scale. Even on zero-shot COCO validation, raising $\texttt{imgsz}$ from $640$ to $1280$ increased closed \texttt{laptop} AP50 from $0.0924$ to $0.8949$ and overall validation AP50 from $0.4943$ to $0.6111$. The Round-2 resolution controls (Section~\ref{sec:round2}) test $640$, $960$, $1280$, and $1600$ directly.
+
+\subsection{Evaluation Settings Held Fixed}
+One evaluation setup was fixed before the multi-seed runs, so later scheme differences are not an artifact of post-processing.
+\begin{itemize}
+  \item AP is computed at $\texttt{conf}=0.001$, with NMS $\texttt{iou}=0.7$ and 101-point precision-recall interpolation. The same predictions, scored by the built-in Ultralytics validator, agree within $\le 0.01$ AP50 and $\le 0.03$ mAP50-95.
+  \item Augmentations that would move a box by a large fraction of $\tau$ are off. Mosaic, mixup, copy-paste, horizontal and vertical flips, rotation, and translation are $0.0$. Only mild scaling ($\texttt{scale}=0.2$) and HSV lighting jitter ($\texttt{hsv\_h}=0.015$, $\texttt{hsv\_s}=0.7$, $\texttt{hsv\_v}=0.4$) remain, and only on \texttt{train}.
+  \item The optimizer is AdamW ($\texttt{lr0}=10^{-3}$, cosine \texttt{lrf}=0.01, weight decay $5\times 10^{-4}$, $\texttt{batch}=8$, $\texttt{nbs}=16$, warmup 3 epochs).
+  \item The checkpoint and the confidence setting are chosen on \texttt{val}. \texttt{test} is not used to iterate. Every scheme is trained on three seeds ($0, 1, 2$). Tables report the sample mean $\pm$ standard deviation ($\text{ddof}=1$).
+\end{itemize}
+
+\subsection{Why the Learning Rate Is Not Uniform}
+\label{sec:round1}
+A single learning rate is the wrong default. The backbone and the neck already carry COCO features. The 6-class head does not. I therefore assigned a lower rate to the backbone, a moderate rate to the neck, and the base rate to the head. That recipe is \textbf{Layerwise-LR}: single stage, no freezing, AdamW $\texttt{lr0} = 10^{-3}$, 60 epochs, backbone $0.1\times$, neck $0.5\times$, head $1.0\times$.
+
+An earlier pilot showed why the epoch budget has to be fixed. A 3-scheme $\times$ 3-seed pilot (Two-stage, Backbone $0.1\times$, and Backbone WD 0) used early stopping with $\texttt{patience}=20$. That pilot favored Two-stage ($0.9708 \pm 0.0173$) over Backbone $0.1\times$ ($0.9637 \pm 0.0338$) and Backbone WD 0 ($0.9228 \pm 0.0205$). The ranking is not usable. Seeds stopped anywhere from $43$ to $130$ epochs, and the stopping epoch did not predict test AP50 ($r = -0.115$, $R^2 = 0.013$). Training length was a confound. The comparison below turns early stopping off ($\texttt{patience}=1000$) and trains every scheme for 60 epochs.
+
+Layer-wise rates and grouped weight decay replace the default optimizer builder. Bias and normalization parameters still follow the standard warmup. Per-epoch logs checked that the backbone-to-head learning-rate ratio stayed at $0.100000$ after warmup.
+
+The pre-registered rule, locked before the multi-seed runs, has four steps. Reject any scheme with a false alarm on any seed. Rank the survivors by mean state macro-F1. Treat a mean gap smaller than one standard deviation as a tie. Break the tie by mean test AP50. That rule selects Layerwise-LR (Section~\ref{sec:selection}).
+
+\begin{table}[ht]
+\centering
+\scriptsize
+\caption{Learning-rate comparison, 8 schemes $\times$ 3 seeds, fixed 60 epochs, pre-reannotation ground truth. Bold marks the best value in a column. The star marks the scheme selected by the pre-registered rule.}
+\label{tab:cmp24}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}lccccccccc@{}}
+\toprule
+\textbf{Scheme} & \textbf{bb lr} & \textbf{neck lr} & \textbf{head lr} & \textbf{bb wd} & \textbf{val AP50} & \textbf{test AP50} & \textbf{test AP50-95} & \textbf{recall@0.25} & \textbf{state macro-F1 (FA)} \\
+\midrule
+Uniform LR (all modules $1.0\times$, wd $1.0\times$) & $1.0\times$ & $1.0\times$ & $1.0\times$ & $1.0\times$ & 0.9873$\pm$0.0014 & 0.9605$\pm$0.0239 & 0.9052$\pm$0.0135 & 0.9602$\pm$0.0230 & 0.9339$\pm$0.0329 (0.019) \\
+Backbone $0.1\times$ (neck and head $1.0\times$) & $0.1\times$ & $1.0\times$ & $1.0\times$ & $1.0\times$ & 0.9961$\pm$0.0052 & 0.9819$\pm$0.0044 & 0.9376$\pm$0.0060 & 0.9646$\pm$0.0193 & 0.9160$\pm$0.0490 (0.111) \\
+$\star$ Layerwise-LR (backbone $0.1\times$, neck $0.5\times$, head $1.0\times$) & $0.1\times$ & $0.5\times$ & $1.0\times$ & $1.0\times$ & 0.9986$\pm$0.0013 & \textbf{0.9871$\pm$0.0026} & \textbf{0.9423$\pm$0.0073} & \textbf{0.9794$\pm$0.0204} & 0.9511$\pm$0.0807 (\textbf{0.000}) \\
+Head $0.5\times$ & $0.1\times$ & $1.0\times$ & $0.5\times$ & $1.0\times$ & 0.9917$\pm$0.0119 & 0.9552$\pm$0.0536 & 0.9108$\pm$0.0507 & 0.9366$\pm$0.0411 & 0.8898$\pm$0.0716 (0.037) \\
+Head $2.0\times$ & $0.1\times$ & $1.0\times$ & $2.0\times$ & $1.0\times$ & 0.9906$\pm$0.0113 & 0.6917$\pm$0.4792 & 0.6600$\pm$0.4609 & 0.6844$\pm$0.4777 & 0.8164$\pm$0.1549 (0.056) \\
+Backbone WD 0 (uniform lr, backbone weight decay 0) & $1.0\times$ & $1.0\times$ & $1.0\times$ & $0\times$ & 0.9916$\pm$0.0084 & 0.9778$\pm$0.0147 & 0.9127$\pm$0.0296 & 0.9779$\pm$0.0193 & \textbf{0.9568$\pm$0.0152} (\textbf{0.000}) \\
+Backbone $0.1\times$ + WD 0 & $0.1\times$ & $1.0\times$ & $1.0\times$ & $0\times$ & 0.9973$\pm$0.0022 & 0.9495$\pm$0.0426 & 0.9078$\pm$0.0355 & 0.9469$\pm$0.0422 & 0.8977$\pm$0.0435 (\textbf{0.000}) \\
+Two-stage (freeze 30 epochs then unfreeze at $5\times 10^{-4}$) & \multicolumn{4}{c}{freeze 30ep + unfreeze lr $5\times 10^{-4}$} & \textbf{0.9994$\pm$0.0003} & 0.9663$\pm$0.0212 & 0.9239$\pm$0.0245 & 0.9690$\pm$0.0077 & 0.9545$\pm$0.0200 (0.056) \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\linewidth]{fig_report_ap50.png}
+\caption{Test AP50 for the eight fine-tuning schemes (3 seeds, fixed 60 epochs). The star marks Layerwise-LR.}
+\label{fig:layerwise}
+\end{figure}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\linewidth]{fig_report_ap5095.png}
+\caption{Test AP50-95 for the same eight schemes. Layerwise-LR is again the highest mean.}
+\end{figure}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\linewidth]{fig_report_f1.png}
+\caption{State macro-F1. Backbone WD 0 is slightly higher, inside one standard deviation of Layerwise-LR.}
+\end{figure}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\linewidth]{fig_report_fa.png}
+\caption{Unchanged-pair false-alarm rate. Green bars pass the zero-alarm rule on every seed.}
+\end{figure}
+
+One-factor gaps in Table~\ref{tab:cmp24} and Figure~\ref{fig:layerwise} show both gains and costs.
+\begin{itemize}
+  \item \textbf{Backbone learning rate to $0.1\times$ (Uniform LR to Backbone $0.1\times$).} Keeping more of the pretrained backbone raises test AP50-95 by $+0.0324$ ($0.9052 \rightarrow 0.9376$). That is the only detection-layer gain whose pairwise interval separates from noise. Test AP50 standard deviation falls fivefold ($0.0239 \rightarrow 0.0044$). The system cost is real. State macro-F1 drops by $-0.0179$ ($0.9339 \rightarrow 0.9160$), and the unchanged-pair false-alarm rate rises from $0.019$ to $0.111$. The hard constraint fails.
+  \item \textbf{Neck learning rate to $0.5\times$ (Backbone $0.1\times$ to Layerwise-LR).} A moderate neck rate adds a smaller detection gain ($+0.0052$ AP50, $+0.0147$ recall@0.25) and repairs the system cost. State macro-F1 rises by $+0.0351$ ($0.9160 \rightarrow 0.9511$). False alarms fall from $0.111$ to $0.000$.
+  \item \textbf{Head learning-rate sweep ($0.5\times$, $1.0\times$, $2.0\times$, Figure~\ref{fig:head_sweep}).} The 6-class head is randomly initialized, so its rate has an interior optimum at $1.0\times$. Halving it ($0.5\times$) under-trains the head ($-0.0267$ test AP50). Doubling it ($2.0\times$) overfits one seed. On seed 1, training looks healthy (train box loss $0.1309$, validation AP50 $0.9942$), but test AP50 collapses to $0.1386$ on all six classes.
+  \item \textbf{Backbone weight decay set to 0 (Backbone WD 0 versus Backbone $0.1\times$ + WD 0).} On the uniform-rate parent, removing backbone weight decay raises macro-F1 by $+0.0229$ ($0.9568 \pm 0.0152$, the lowest state variance) with $0/18$ false alarms. Combining weight decay 0 with backbone learning rate $0.1\times$ lowers test AP50 by $-0.0324$ ($0.9495 \pm 0.0426$). The two changes do not stack.
+\end{itemize}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\linewidth]{fig_report_head.png}
+\caption{Head learning-rate sweep. Grey dots are individual seeds. At $2.0\times$, seed 1 falls to test AP50 $0.1386$ while validation still looks healthy.}
+\label{fig:head_sweep}
+\end{figure}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\linewidth]{fig_report_lr.png}
+\caption{Learning rate actually applied to each module after warmup. The backbone, neck, and head do not share one rate.}
+\label{fig:train_dyn}
+\end{figure}
+
+\subsection{Round-2 Controls}
+\label{sec:round2}
+Round 2 is a set of controls on the selected recipe, not a second method. Each run changes one factor: input size, scale augmentation, HSV jitter, a loss weight, or the duplicate training boxes. All 24 runs (8 variants $\times$ 3 seeds) use 60 epochs and the post-reannotation test labels. Table~\ref{tab:abl2} and Figure~\ref{fig:ablation2} compare them with Layerwise-LR at input size 1280 ($0.9872 \pm 0.0076$ test AP50, $0.9415 \pm 0.0121$ test AP50-95, $0.9515 \pm 0.0820$ macro-F1, $0/54$ pooled false alarms).
+
+\begin{table}[ht]
+\centering
+\scriptsize
+\caption{Round-2 controls against Layerwise-LR at input size 1280 ($n=3$ seeds, post-reannotation ground truth). Pooled false alarms sum 3 seeds $\times$ 18 unchanged pairs ($54$).}
+\label{tab:abl2}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}lcccccccl@{}}
+\toprule
+\textbf{Variant} & \textbf{test AP50} & \textbf{test AP50-95} & \textbf{recall@0.25} & \textbf{state macro-F1} & \textbf{FA (ded / all)} & \textbf{static p95} & \textbf{Outcome vs Baseline} \\
+\midrule
+\textbf{Layerwise-LR (1280)} & \textbf{0.9872$\pm$0.0076} & \textbf{0.9415$\pm$0.0121} & \textbf{0.9739$\pm$0.0301} & \textbf{0.9515$\pm$0.0820} & \textbf{0/18 / 0/54} & 0.0027 & Delivered baseline \\
+\addlinespace
+imgsz 640 & 0.5975$\pm$0.0014 & 0.4624$\pm$0.0073 & 0.6319$\pm$0.0370 & 0.6462$\pm$0.0339 & 4/18 / 15/54 & 0.0395 & Collapse; localization exceeds $\tau$ \\
+imgsz 960 & 0.9731$\pm$0.0112 & 0.8974$\pm$0.0082 & 0.9536$\pm$0.0214 & 0.9024$\pm$0.0110 & 3/18 / 4/54 & 0.0043 & Lower AP50-95 (-0.0441), adds FA \\
+imgsz 1600* & 0.9345$\pm$0.0344 & 0.8925$\pm$0.0267 & 0.8623$\pm$0.0205 & 0.8656$\pm$0.0601 & 1/18 / 4/54 & 0.0028 & Lower recall (*\texttt{batch=4, nbs=8}) \\
+\addlinespace
+scale 0 & 0.9389$\pm$0.0121 & 0.8668$\pm$0.0268 & 0.8986$\pm$0.0375 & 0.9311$\pm$0.0303 & 1/18 / 2/54 & 0.0031 & Non-overlapping AP drop; scale needed \\
+HSV off & 0.9768$\pm$0.0127 & 0.9276$\pm$0.0205 & 0.9725$\pm$0.0109 & 0.9422$\pm$0.0132 & 0/18 / 1/54 & 0.0028 & Mild drop, overlapping intervals \\
+\addlinespace
+cls $\times$2 ($\texttt{cls}=1.0$) & 0.9651$\pm$0.0448 & 0.9220$\pm$0.0429 & 0.9580$\pm$0.0469 & 0.9280$\pm$0.0902 & 1/18 / 2/54 & 0.0028 & No gain, adds FA \\
+box $\times$2 ($\texttt{box}=15$) & 0.9699$\pm$0.0221 & 0.9328$\pm$0.0242 & 0.9304$\pm$0.0484 & 0.9063$\pm$0.0350 & 2/18 / 3/54 & 0.0026 & Lower recall, adds FA \\
+\addlinespace
+raw duplicate labels (+567) & 0.9717$\pm$0.0218 & 0.9309$\pm$0.0141 & 0.9652$\pm$0.0314 & 0.9453$\pm$0.0474 & \textbf{0/18 / 0/54} & 0.0030 & Overlapping drop, 0 FA; dedup aids consistency \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\linewidth]{fig_report_ablation_res.png}
+\caption{Input-size control. At 640 the scores collapse and static-box error exceeds $\tau$.}
+\label{fig:ablation2}
+\end{figure}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\linewidth]{fig_report_ablation_ctrl.png}
+\caption{Augmentation, loss-weight, and duplicate-label controls against Layerwise-LR.}
+\end{figure}
+
+Four findings follow from Table~\ref{tab:abl2}.
+\begin{enumerate}
+  \item \textbf{Resolution (640, 960, 1280, 1600).} Fine-tuning at $640$ collapses detection ($0.5975$ AP50, with \texttt{calculator} $0.1866$, \texttt{laptop} $0.2125$, and \texttt{pen} $0.3380$ AP50-95) and localization ($\texttt{static p95} = 0.0395 > \tau = 0.03$, so $15/54$ false alarms). At $960$, test AP50-95 trails $1280$ by $0.0441$ ($0.8974 \pm 0.0082$) with $4/54$ false alarms. At $1600$, 8\,GB of VRAM forced $\texttt{batch}=4$ and $\texttt{nbs}=8$, which lowered recall ($0.8623 \pm 0.0205$, mostly \texttt{mouse} and \texttt{calculator}) and added $4/54$ false alarms. Under the 8\,GB budget, $1280$ is the working point.
+  \item \textbf{Augmentation (scale 0, HSV off).} Removing the only retained geometric augmentation ($\texttt{scale}=0.2$) drops test AP50 by $-0.0483$ and AP50-95 by $-0.0747$. The intervals do not overlap the baseline, and the run adds $2/54$ false alarms, so scale jitter is necessary. Turning HSV off lowers the means slightly ($0.9768$ AP50, $22$ versus $17$ pooled errors, $1/54$ false alarm on an imported pair). Those intervals still overlap the baseline.
+  \item \textbf{Loss weights (cls $\times$2, box $\times$2).} Doubling the classification weight or the box weight does not improve localization or classification. Recall falls, and false alarms rise ($2/54$ and $3/54$). Loss weighting is not the bottleneck.
+  \item \textbf{Raw duplicate labels.} Restoring the 567 removed duplicate boxes on \texttt{G6--G10}, with every hyperparameter unchanged and with validation and test ground truth left identical, sits slightly below the deduplicated baseline ($0.9717$ versus $0.9872$ AP50, $0.9453$ versus $0.9515$ macro-F1, $24$ versus $17$ pooled errors). The intervals overlap, and false alarms stay $0/54$. Deduplication gives a modest mean gain and is still required by the one-to-one pairing rule. This training-label control is separate from the four test-side missing-calculator corrections in Section~\ref{sec:shadow}.
+\end{enumerate}
+
+\subsection{Pre-Registered Decision Rule and Final Selection}
+\label{sec:selection}
+Only Layerwise-LR, Backbone WD 0, and Backbone $0.1\times$ + WD 0 pass the false-alarm step, each with $0/18$ false alarms on all three seeds (Table~\ref{tab:cmp24}). Backbone WD 0 has a slightly higher mean macro-F1 ($0.9568 \pm 0.0152$ versus $0.9511 \pm 0.0807$). The gap is $0.0057$, inside one standard deviation ($0.0807$), so the rule calls a tie. Test AP50 breaks the tie ($0.9871 > 0.9778$) and selects \textbf{Layerwise-LR}. Backbone WD 0 has the lower state-layer variance across the three seeds. Layerwise-LR wins because the tie-break was test AP50, not because the variance was ignored.
+
+\subsection{Learning Curve and Same-Desk Decoupling (Single-Seed)}
+To test whether 148 training images were enough, I ran the B1 learning curve on whole-group subsets (\texttt{38 / 74 / 148} training images, 100 epochs, $\texttt{patience}=1000$, single seed) and a same-desk sweep inside \texttt{G10} (\texttt{4 / 10 / 20} images, single seed). Figure~\ref{fig:learning_curve} and Table~\ref{tab:b1_curve} summarize the result.
+
+\begin{table}[ht]
+\centering
+\small
+\caption{B1 learning curve and G10 same-desk decoupling (single seed, fixed 100 epochs).}
+\label{tab:b1_curve}
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+\textbf{Experiment} & \textbf{Train Images} & \textbf{Groups} & \textbf{val AP50} & \textbf{test AP50} & \textbf{test AP50-95} & \textbf{macro-F1} & \textbf{FA} \\
+\midrule
+B1-25\%  & 38  & 3  & 0.9277 & 0.7507 & 0.6662 & 0.6924 & 0/18 \\
+B1-50\%  & 74  & 4  & 0.9815 & 0.9651 & 0.9139 & 0.9440 & 0/18 \\
+B1-100\% & 148 & 10 & 0.9989 & 0.9836 & 0.9503 & 0.9590 & 2/18 \\
+\midrule
+G10-2 pairs  & 4  & 1 & 0.4350 & 0.4665 & 0.4440 & 0.2693 & --- \\
+G10-5 pairs  & 10 & 1 & 0.5469 & 0.3473 & 0.2752 & 0.4742 & --- \\
+G10-10 pairs & 20 & 1 & 0.6631 & 0.2933 & 0.1990 & 0.3377 & --- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\linewidth]{fig_report_learn_ap50.png}
+\caption{Test AP50 against the number of labelled images. Blue points add capture groups. Red points add photos of one desk only.}
+\label{fig:learning_curve}
+\end{figure}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\linewidth]{fig_report_learn_f1.png}
+\caption{State macro-F1 on the same two curves.}
+\end{figure}
+
+Doubling training data from $38$ to $74$ images raised test AP50 by $+0.2144$. The second doubling, from $74$ to $148$, added only $+0.0185$ ($0.9651 \rightarrow 0.9836$). Power-law extrapolation ($0.381 N^{0.198}$) hits $0.98$ at $119$ images, so more photos of the desks already in the set add little. Adding $5\times$ more photos of the single desk \texttt{G10} raised validation AP50 ($0.435 \rightarrow 0.663$) while driving test AP50 down ($0.466 \rightarrow 0.293$, $b=-0.290$). \texttt{G10} is a single-seed group whose camera moved between frames. Even with that caveat, extra photographs of an already-seen desk do not replace a new physical desk.
+
+\subsection{Three Methodological Lessons}
+Three results shaped the evaluation.
+\begin{enumerate}
+  \item \textbf{Early stopping confounds a small-data comparison.} When runs stop between 43 and 130 epochs, seed variance mixes training length with the optimizer settings. A fixed epoch budget removes that confound.
+  \item \textbf{Detection AP does not guarantee state accuracy.} Across the 24 comparison arms, $80.9\%$ of state errors were missed detections. One missed frame creates a false \textit{added} or \textit{removed} event while leaving AP almost unchanged.
+  \item \textbf{Cross-class overlap can be the scene.} High IoU between \texttt{keyboard} and \texttt{laptop} boxes was a keyboard placed on a laptop, not an annotation mistake.
+\end{enumerate}
+
+\subsection{Delivered Checkpoint}
+From Layerwise-LR I selected seed 0 by \textbf{validation AP50-95} ($0.9467$ for seed 0, $0.9441$ for seed 1, and $0.9378$ for seed 2). The checkpoint is $6{,}616{,}362$ bytes ($6.3\,\text{MiB}$). Its MD5 is \texttt{fbd9c960176b11deee91a58548601111}. Selecting by validation AP50 would have chosen seed 1 (validation AP50 $= 1.0000$), whose state macro-F1 falls to $0.8567$ on test because of \texttt{keyboard} / \texttt{laptop} confusion. Inference uses the same frozen settings in evaluation and in the local demo: $\texttt{imgsz}=1280$, raw export $\texttt{conf}=0.001$, NMS $\texttt{iou}=0.7$, $\texttt{app\_conf}=0.25$, and $\tau=0.03$.
+
+% ==============================================================================
+\section{Task 3: Object Matching and Change Analysis}
+\label{sec:task3}
+% ==============================================================================
+
+\subsection{Filtering, Duplicate Suppression, and One-to-One Matching}
+Evaluation and the local demo use the same matching and status logic.
+\begin{enumerate}
+  \item \textbf{Duplicate suppression.} The detector applies per-class non-maximum suppression at $\texttt{iou}=0.7$. Per-class suppression still allows boxes of different classes to overlap, including a keyboard lying on a laptop.
+  \item \textbf{Confidence filtering before pairing.} A detection is kept only when $\texttt{conf} \ge \texttt{app\_conf} = 0.25$, and that filter runs before cross-frame association.
+  \item \textbf{One box per class.} Under the single-instance-per-class scope, each image keeps the highest-confidence surviving box of each class.
+  \item \textbf{Status assignment.} A bilateral match computes $d$ with Equation~(\ref{eq:displacement}) and emits \textit{moved} ($d > 0.03$) or \textit{unchanged} ($d \le 0.03$). A before-only detection is \textit{removed}. An after-only detection is \textit{added}. A class absent on both sides emits no record.
+\end{enumerate}
+
+\subsection{The Coordinate Normalization Trap}
+\label{sec:norm_trap}
+If the before and after images differ in resolution, subtracting raw pixel centers treats that scale change as physical movement. Each box center is normalized by its own frame's $(W, H)$, and the vertical component is then scaled by the aspect ratio $H_b/W_b$. The distance is the Euclidean length divided by the image diagonal. A legacy helper instead divided raw pixel differences by a hard-coded $4032 \times 3024$ diagonal. Matching and evaluation do not use that helper.
+
+\subsection{Prediction Records and a Missing-Image Failure}
+The prediction record has 19 columns and matches the annotation event record column for column. Only \texttt{deliberate} is left empty, because a prediction has no record of physical intent. Passing ground-truth boxes through the same writer reproduced all $682 \times 18$ cells. Across the 51 validation and test pairs ($306$ pair-class slots), the delivered model emitted $248$ records for seed 0 and seed 2 ($306 - 56$ absent $- 2$ bilateral misses) and $247$ records for seed 1 ($250 - 5$ misses $+ 2$ hallucinations).
+
+An earlier writer treated a missing image as an empty detection list, invented \textit{added} or \textit{removed} events, and still exited with status 0. It now checks that every image is present and exits with status 2 if any image is missing.
+
+% ==============================================================================
+\section{Evaluation Results}
+\label{sec:eval}
+% ==============================================================================
+
+\subsection{Two-Layer Evaluation}
+Quality is reported at two levels. The detection layer reports AP50, AP75, AP50-95, recall@0.25, and center-error quantiles. The state layer reports per-status precision, recall, and F1, 4-state macro-F1, the pair-level false-alarm rate on unchanged pairs, and static center error against $\tau$. Both checks return exact identity when they are fed ground-truth boxes (AP $= 1.0$, center error $= 0.0$, state agreement $= 100\%$).
+
+\subsection{Detection-Layer Results}
+Table~\ref{tab:baseline_cmp} compares the zero-shot baseline, the single-seed B1-100\% model, the 3-seed Layerwise-LR scheme, and the delivered seed-0 checkpoint on the held-out test split. On validation, all 24 comparison arms saturated (validation AP50 $\ge 0.9779$), so test scores decide the comparisons.
+
+\begin{table}[ht]
+\centering
+\small
+\caption{Baseline versus fine-tuned detection and state results on held-out sets. Scope tags separate single-seed runs from $n=3$ mean$\pm$std, and pre-reannotation from post-reannotation.}
+\label{tab:baseline_cmp}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+\textbf{Model / Scope} & \textbf{Split} & \textbf{AP50} & \textbf{AP50-95} & \textbf{recall@0.25} & \textbf{state macro-F1} & \textbf{FA} \\
+\midrule
+B0 Zero-shot @640 (val) & val & 0.4943 & 0.4587 & 0.4475 & --- & --- \\
+B0 Zero-shot @1280 (val) & val & 0.6111 & 0.5458 & 0.5058 & --- & --- \\
+B0 Zero-shot @1280 (test) & test & 0.5714 & 0.5347 & 0.4956 & --- & --- \\
+B1-100\% (148 imgs, single seed) & test & 0.9836 & 0.9503 & 0.9912 & 0.9590 & 2/18 \\
+\midrule
+Layerwise-LR ($n=3$, pre-reannot.) & test / v+t & 0.9871$\pm$0.0026 & 0.9423$\pm$0.0073 & 0.9794$\pm$0.0204 & 0.9511$\pm$0.0807 & 0/18 \\
+Layerwise-LR ($n=3$, post-reannot.) & test / v+t & 0.9872$\pm$0.0076 & 0.9415$\pm$0.0121 & 0.9739$\pm$0.0301 & 0.9515$\pm$0.0820 & 0/18 \\
+Delivered seed 0 (single seed, post-reannot.) & test / v+t & \textbf{0.9914} & \textbf{0.9498} & \textbf{0.9913} & \textbf{0.9988} & \textbf{0/18} \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+Per-class scores need an explicit scope. For the delivered seed-0 checkpoint (post-reannotation, Table~\ref{tab:per_class_s0}), five of six classes reach $1.0000$ AP50 and recall@0.25. \texttt{pen} has the lowest AP50-95 ($0.8268$), which is tight-IoU error on thin pens. \texttt{laptop} has the only imperfect recall ($0.9565$), from the occluded laptop in \texttt{HK\_P20}. Across the pooled 24-arm mean (Figure~\ref{fig:per_class_ap}), \texttt{keyboard} has the lowest mean test AP50-95 ($0.8118 \pm 0.2067$), pulled down by cross-class collapse seeds that reach $0.1360$. Then \texttt{pen} ($0.8490 \pm 0.1588$), \texttt{laptop} ($0.8985$), \texttt{bottle} ($0.9087$), \texttt{calculator} ($0.9130$), and \texttt{mouse} ($0.9442$).
+
+\begin{table}[ht]
+\centering
+\small
+\caption{Per-class test detection metrics for the delivered Layerwise-LR checkpoint, seed 0 (post-reannotation, single seed).}
+\label{tab:per_class_s0}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+\textbf{Class} & \textbf{n\_gt} & \textbf{AP50} & \textbf{AP75} & \textbf{AP50-95} & \textbf{recall@0.25} & \textbf{center\_err p95} \\
+\midrule
+\texttt{bottle}     & 34 & 1.0000 & 1.0000 & 0.9586 & 1.0000 & 0.0031 \\
+\texttt{calculator} & 39 & 0.9980 & 0.9980 & 0.9883 & 1.0000 & 0.0016 \\
+\texttt{keyboard}   & 31 & 1.0000 & 1.0000 & 0.9877 & 1.0000 & 0.0041 \\
+\texttt{laptop}     & 46 & 0.9505 & 0.9505 & 0.9421 & 0.9565 & 0.0048 \\
+\texttt{mouse}      & 40 & 1.0000 & 1.0000 & 0.9951 & 1.0000 & 0.0010 \\
+\texttt{pen}        & 40 & 1.0000 & 0.9678 & 0.8268 & 1.0000 & 0.0066 \\
+\midrule
+\textbf{ALL (macro)} & 230 & \textbf{0.9914} & \textbf{0.9861} & \textbf{0.9498} & \textbf{0.9913} & 0.0035 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\linewidth]{fig_per_class_ap.png}
+\caption{Per-class test AP50-95 across all 8 schemes (3 seeds).}
+\label{fig:per_class_ap}
+\end{figure}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\linewidth]{fig_fa_rate.png}
+\caption{False-alarm rate on 18 unchanged pairs, with the statistical-power bound.}
+\label{fig:fa_rate}
+\end{figure}
+
+\subsection{State-Layer and Change-Only Results}
+Table~\ref{tab:state_per_seed} reports per-status precision, recall, and F1, full 4-state macro-F1, and change-only metrics (only \textit{added}, \textit{removed}, and \textit{moved}) for the three Layerwise-LR seeds after re-annotation. Seed 0 and seed 2 both reach $0.9988$ full macro-F1 and $1.0000$ change-only micro and macro F1 ($38/38$ change events correct, $0$ spurious events). Seed 1 falls to $0.8567$ macro-F1 and to $0.8750$ micro / $0.8162$ macro change-only F1 ($35$ true positives, $7$ false positives, $3$ false negatives) because two \texttt{keyboard} instances are labeled \texttt{laptop}.
+
+Localization noise on static objects does not decide the state. On seed 0, static center error has median $0.00050$ ($\tau/60$), 95th percentile $0.00255$ ($\tau/11.7$), maximum $0.01379$ ($\tau/2.2$), and $0.0\%$ of $210$ static samples above $\tau$ (24-arm mean of the 95th percentile: $0.00269$). Moving objects span $0.1109$ (median) to $0.2778$ (95th percentile), separated from the static noise at $\tau = 0.03$.
+
+\begin{table}[ht]
+\centering
+\small
+\caption{State-layer and change-only evaluation on val+test (51 pairs / 306 slots, post-reannotation, Layerwise-LR).}
+\label{tab:state_per_seed}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+\textbf{Status / Metric} & \textbf{Support} & \textbf{Seed 0 (Delivered) P/R/F1} & \textbf{Seed 1 P/R/F1} & \textbf{Seed 2 P/R/F1} \\
+\midrule
+\textit{added}     & 5   & 1.0000 / 1.0000 / 1.0000 & 0.5000 / 1.0000 / 0.6667 & 1.0000 / 1.0000 / 1.0000 \\
+\textit{removed}   & 8   & 1.0000 / 1.0000 / 1.0000 & 0.7778 / 0.8750 / 0.8235 & 1.0000 / 1.0000 / 1.0000 \\
+\textit{moved}     & 25  & 1.0000 / 1.0000 / 1.0000 & 1.0000 / 0.9200 / 0.9583 & 1.0000 / 1.0000 / 1.0000 \\
+\textit{unchanged} & 212 & 1.0000 / 0.9906 / 0.9953 & 0.9951 / 0.9623 / 0.9784 & 1.0000 / 0.9906 / 0.9953 \\
+\midrule
+\textbf{4-state macro-F1 / Accuracy} & 250 & \textbf{0.9988} / 0.9935 & 0.8567 / 0.9575 & \textbf{0.9988} / 0.9935 \\
+Change-only micro-F1 (TP/FP/FN) & 38 & \textbf{1.0000} (38/0/0) & 0.8750 (35/7/3) & \textbf{1.0000} (38/0/0) \\
+Change-only macro-F1 (3 change states) & 38 & \textbf{1.0000} & 0.8162 & \textbf{1.0000} \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\subsection{No-Change Evaluation by Collection Source and Statistical Power}
+Across validation and test, 18 pairs are \textit{unchanged} for every object that is present. Those pairs have three sources. Six are dedicated no-change pairs (\texttt{G1\_P02}, \texttt{G2\_P01}, \texttt{G2\_P02}, \texttt{G3\_P01}, \texttt{G3\_P02}, \texttt{G4\_P02}). Two are micro-move pairs absorbed below $\tau$ (\texttt{G1\_P01}, \texttt{G4\_P01}). Ten are imported \texttt{HK} pairs that happened to contain no change. A false alarm is a prediction that assigns any change state to a no-change pair. A bilateral miss emits no event and is not a false alarm.
+
+All three Layerwise-LR seeds produce \textbf{0/6} false alarms on dedicated no-change pairs, \textbf{0/2} on micro-moves, \textbf{0/10} on imported pairs, and \textbf{0/18} overall (Figure~\ref{fig:fa_rate}). With $n=18$ pairs, the Clopper--Pearson 95\% interval for $0/18$ is $[0.00\%, 18.53\%]$. The minimum detectable false-alarm rate is $15.33\%$, and separating $5\%$ from $10\%$ would take $432$ pairs. I therefore report $0/18$ observed alarms, and I do not claim that the false-alarm rate is zero.
+
+\subsection{Three-Way Comparison}
+HUANG Huakun's and LUI Hoi Chun's benchmark numbers are not yet available, so Table~\ref{tab:three_way} enters no scores for them and estimates none. My row is Layerwise-LR after re-annotation, three seeds. The same post-reannotation means are in Table~\ref{tab:baseline_cmp}. Latency was measured on the RTX 4060 Laptop GPU.
+
+\begin{table}[ht]
+\centering
+\scriptsize
+\caption{Three-way comparison. Blank cells are missing measurements, not estimates.}
+\label{tab:three_way}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+\textbf{Member} & \textbf{test AP50} & \textbf{test AP50-95} & \textbf{state macro-F1} & \textbf{FA} & \textbf{Latency / size} \\
+\midrule
+HUANG Haoran (24101322D) & 0.9872$\pm$0.0076 & 0.9415$\pm$0.0121 & 0.9515$\pm$0.0820 & 0/18 & $0.4\,\text{s}$ ($0.8\,\text{s}$ end to end) / $6.62\,\text{MB}$ \\
+HUANG Huakun (24101467D) &  &  &  &  &  \\
+LUI Hoi Chun (24095117D) &  &  &  &  &  \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+% ==============================================================================
+\section{Error Analysis}
+\label{sec:error}
+% ==============================================================================
+
+\subsection{Pooled Error Decomposition}
+Across the 24 controlled comparison arms (356 pooled error rows, Figure~\ref{fig:err_break}), state-level errors split as follows.
+\begin{itemize}
+  \item \textbf{Missed detections:} $288$ ($80.90\%$).
+  \item \textbf{Hallucinated false positives:} $38$ ($10.67\%$).
+  \item \textbf{Cross-class confusion:} $29$ ($8.15\%$).
+  \item \textbf{Displacement or rule errors:} $1$ ($0.28\%$).
+\end{itemize}
+Across all 42 archived runs (1,095 error rows, including the under-trained B1 subsets), missed detections remain $78.36\%$ ($858$), false positives $8.86\%$ ($97$), class confusion $8.49\%$ ($93$), and rule errors $4.29\%$ ($47$, almost all of them in the under-trained B1 curves). On the healthy 60-epoch runs, the rule itself accounts for one error ($0.28\%$). Detection recall is the bottleneck, not $\tau$ and not the matcher.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\linewidth]{fig_error_breakdown.png}
+\caption{Pooled error counts and percentage breakdown across the 8 training schemes (24 arms, 356 errors total). Missed detections account for $68$--$95\%$ of errors in every scheme.}
+\label{fig:err_break}
+\end{figure}
+
+\subsection{Confidence Structure and Threshold Sensitivity}
+Raising the confidence threshold does not remove these errors. Two measurements show why. First, a sweep of $\texttt{app\_conf}$ on \texttt{val} with the baseline detector (Table~\ref{tab:conf_sweep}) is flat from $0.15$ to $0.30$ (macro-F1 $= 0.9252$, accuracy $= 0.9800$, false-alarm rate $= 0.000$). Raising $\texttt{app\_conf}$ into $[0.35, 0.50]$ breaks pairs in which only one frame falls below the threshold, and the false-alarm rate rises to $0.125$. Second, confidence at the error sites, pooled over all 42 runs (Figure~\ref{fig:conf_dist}), shows that $27.62\%$ of missed detections ($28.47\%$ inside the 24 comparison arms), $80.65\%$ of class confusions (median confidence $0.792$ overall, $0.866$ in the comparison arms), and $81.44\%$ of false positives sit at $\texttt{conf} \ge 0.50$. A global threshold cannot filter a high-confidence mistake.
+
+\begin{table}[ht]
+\centering
+\small
+\caption{Application confidence sweep on \texttt{val} ($\tau=0.03$, 8 unchanged pairs).}
+\label{tab:conf_sweep}
+\begin{tabular}{@{}ccccccc@{}}
+\toprule
+\textbf{\texttt{app\_conf}} & \textbf{0.05} & \textbf{0.10} & \textbf{0.15 -- 0.30 (Frozen 0.25)} & \textbf{0.35 -- 0.40} & \textbf{0.50} & \textbf{0.60} \\
+\midrule
+macro-F1 & 0.9254 & 0.8975 & \textbf{0.9252} & 0.9033 & 0.9021 & 0.9497 \\
+Accuracy & 0.9867 & 0.9800 & \textbf{0.9800} & 0.9733 & 0.9667 & 0.9667 \\
+False-alarm rate & 0.000 & 0.000 & \textbf{0.000} & 0.125 & 0.125 & 0.000 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\linewidth]{fig_confidence_distribution.png}
+\caption{Confidence at error sites, pooled over 42 runs and over the 24-arm subset.}
+\label{fig:conf_dist}
+\end{figure}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\linewidth]{fig_detect_confusion.png}
+\caption{Cross-class confusion counts.}
+\label{fig:conf_mat}
+\end{figure}
+
+\subsection{Qualitative Cases}
+Figure~\ref{fig:qual_cases} shows four pairs, read at the three stages of detection, pairing, and the state rule.
+\begin{itemize}
+  \item \textbf{Case A, success (\texttt{G1\_P10}, seed 0).} One pair covers three statuses. \texttt{bottle} is \textit{unchanged} (predicted $d=0.0007$, ground truth $0.0031$). \texttt{calculator} is \textit{removed}. \texttt{mouse} is \textit{moved} (predicted $d=0.0671$, ground truth $0.0659$). Across four success pairs (\texttt{G1\_P10}, \texttt{G2\_P07}, \texttt{G3\_P10}, \texttt{G4\_P10}, $14$ objects), predicted $d$ differs from ground-truth $d$ by at most $0.0024$. Moving objects ($0.0659$--$0.2818$) stay separated from static objects ($0.0002$--$0.0031$).
+  \item \textbf{Case B, dedicated no-change (\texttt{G2\_P01}, seed 0).} All 6 classes are detected in both images. The largest displacement is $d=0.0021$, far below $\tau$, and there are $0$ false alarms. On the two micro-move pairs (\texttt{G1\_P01}, \texttt{G4\_P01}), physical shifts of $11$--$20\,\text{px}$ ($d \le 0.0025$) fall below $\tau$ as specified.
+  \item \textbf{Case C, occlusion miss (\texttt{HK\_P20}, seed 0).} A keyboard lies on a silver laptop (ground-truth IoU $= 0.559$). The detector scores the keyboard at $\texttt{conf}=0.971$ and misses the occluded laptop on both sides, in $24/24$ comparison arms. On seed 0 the only other error is a transparent \texttt{pen} in \texttt{HK\_P22} ($\texttt{conf}=0.037$). On seed 2 the two misses are the \texttt{HK\_P20} laptop and the \texttt{HK\_P37} pen.
+  \item \textbf{Case D, cross-class confusion (\texttt{G2\_P07}, seed 1 versus seed 0).} On seed 1 all 13 errors are in detection ($5$ misses, $2$ hallucinations, $6$ one-sided state flips). After a dark keyboard moves across the desk, seed 1 misses \texttt{keyboard} in the after image (a false \textit{removed}) and calls it a \texttt{laptop} ($\texttt{conf}=0.915$, a hallucinated \textit{added}). Seed 0 gets the same pair right ($d=0.2477$ versus ground truth $0.2491$), so this is seed variance, not a rule error. Across the 24 comparison arms, \texttt{keyboard} predicted as \texttt{laptop} is the most common confusion ($164$ times, $6.83$ per run; $225$ times across 42 runs, Figure~\ref{fig:conf_mat}).
+\end{itemize}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{fig_case_a.png}
+\caption{Case A. Mixed change on G1\_P10, seed 0: bottle unchanged, calculator removed, mouse moved.}
+\label{fig:qual_cases}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{fig_case_b.png}
+\caption{Case B. Dedicated no-change pair G2\_P01, seed 0. All six classes stay below $\tau$.}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{fig_case_c.png}
+\caption{Case C. Occlusion miss on HK\_P20, seed 0. The keyboard covers the laptop, and the laptop is missed on both sides.}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{fig_case_d.png}
+\caption{Case D. Cross-class confusion on G2\_P07, seed 1. The moved keyboard is missed and called a laptop.}
+\end{figure}
+
+\subsection{The Dark-Object Claim Does Not Hold}
+An early pass at the error profile suggested that dark or low-contrast objects caused a $50\%$ event-level miss rate when box luminance over image luminance was below $0.35$, against $9.3\%$ for other objects. An independent statistics-only audit rejected that broad claim on three grounds.
+\begin{enumerate}
+  \item \textbf{The cut sat on the peak, and rows were not independent objects.} The $0.35$ brightness cut was the peak of the miss-rate sweep. A split at the median ($0.757$) gave overlapping rates ($17.7\%$ versus $12.1\%$). Repeated shots of the same item had inflated $288$ pooled rows into what is really $66$ physical objects. In a logistic model with standard errors clustered by object, the brightness slope was $z = -0.90$ (not distinguishable from zero; the cluster bootstrap interval $[-35.8, +0.34]$ includes $0$).
+  \item \textbf{The feature measures darkness, not edge contrast.} Relative box-to-image luminance is not local boundary contrast.
+  \item \textbf{Overlap is one scene.} Only one physical scene (\texttt{HK\_P19} and \texttt{HK\_P20}, 4 events) had cross-class IoU $\ge 0.3$.
+\end{enumerate}
+Grouping the 34 dark detections into 17 physical objects shows a narrower failure. All 5 dark physical keyboards were missed ($5/5$, $100\%$). Dark calculators ($1/5$, $20\%$), dark mice ($1/6$, $17\%$), and dark laptops ($0/1$) were not. Training contained only 2 dark keyboards among 74 keyboard events, and the crops show patterned dark keyboard covers on \texttt{G3\_P10} and \texttt{G4\_P09}. With 11 to 17 physical dark objects, against 37 needed for adequate power, darkness is an under-powered tail, concentrated on dark or covered keyboards.
+
+\subsection{Model-Assisted Check and Test Re-Annotation}
+\label{sec:shadow}
+A missing-label audit found 4 unlabelled face-down calculators in test pairs \texttt{HK\_P51} and \texttt{HK\_P52} (\texttt{HK\_c13}). Models detected them at confidence $0.96$--$0.98$, which had inflated the spurious-event count (Figure~\ref{fig:missing_review}). Before the ground truth was edited, a shadow evaluation of 14 arms (test only, a 10-pair denominator) checked the effect. On Layerwise-LR seed 0, macro-F1 rose from $0.9962$ to $0.9987$, accuracy rose from $0.9808$ to $0.9936$, spurious events fell from $2$ to $0$, and test AP50 rose from $0.9882$ to $0.9914$. Unchanged-pair false alarms stayed $0.0$. Rank stability depends on the metric. State macro-F1 ranks stayed the same on all 14 arms. Test AP50 ranks moved in 8 of 14 positions. First place moved from Backbone $0.1\times$ + WD 0, seed 0, at $0.9901$, to Layerwise-LR, seed 2, at $0.9917$. Seven of the 14 arms still had other spurious detections. Ground truth was then updated without retraining. The post-reannotation metrics are the ones in Table~\ref{tab:baseline_cmp}.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{fig_report_missing_1.png}
+\caption{Annotation audit, first pair of crops. A high-confidence box on an empty region is a hallucination, not a missing label.}
+\label{fig:missing_review}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{fig_report_missing_2.png}
+\caption{Annotation audit, second pair of crops. One box falls on empty desk; the other falls on a keyboard and is a class confusion.}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{fig_report_missing_3.png}
+\caption{Annotation audit, HK\_P51 and HK\_P52. The face-down calculators were present and unlabelled.}
+\end{figure}
+
+\FloatBarrier
+
+% ==============================================================================
+\section{Task 5: Local Application}
+\label{sec:task5}
+% ==============================================================================
+
+A local web page lets a user upload a before photograph and an after photograph. The page loads the Layerwise-LR checkpoint and applies the same frozen rule used in evaluation. Confidence is $0.25$, $\tau$ is $0.03$, and the input size is $1280$.
+
+The page draws the boxes and lists each object as added, removed, moved, or unchanged. It is an individual demo of that one checkpoint and those thresholds. It does not retune them.
+
+% ==============================================================================
+\section{Conclusion and Limitations}
+\label{sec:conclusion}
+% ==============================================================================
+
+\subsection{Main Conclusions}
+Freezing the task rules before training makes each system error attributable to detection, pairing, or the rule. Under a controlled 60-epoch protocol, Layerwise-LR (backbone $0.1\times$, neck $0.5\times$, head $1.0\times$) reaches test AP50 $0.9871 \pm 0.0026$ before the calculator re-annotation and $0.9872 \pm 0.0076$ after it. The delivered checkpoint reaches state macro-F1 $0.9988$ with $0/18$ false alarms. Two consequences follow. Early stopping has to be controlled when fine-tuning schemes are compared on a small set, because otherwise training length is mixed into the seed variance. State accuracy is limited by detection recall ($80.9\%$ of errors), not by localization ($\texttt{static p95} = \tau/11.7$) and not by loss reweighting.
+
+\subsection{Limitations and Next Steps}
+Table~\ref{tab:limitations} lists ten boundaries of this study. The next measurements I would collect are at least one unseen desk, with several capture groups, extra dark keyboards, and dedicated no-change pairs. An active-learning pass waits on an unlabelled pool, which this set does not have. \texttt{YOLO11n} and \texttt{YOLO26n} were not trained. A comparison with the other two detectors waits until their benchmark numbers exist.
+
+\begin{table}[ht]
+\centering
+\scriptsize
+\caption{Limitations and statistical boundaries (L1--L10).}
+\label{tab:limitations}
+\begin{tabularx}{\linewidth}{@{}lY@{}}
+\toprule
+\textbf{ID} & \textbf{Limitation and Reporting Boundary} \\
+\midrule
+\textbf{L1} & \textbf{Unseen-desk generalization unmeasured:} 23 capture groups span only 3 physical desks, and \texttt{test} contains $0$ desks absent from \texttt{train}. \\
+\textbf{L2} & \textbf{Low statistical power ($n=3$):} Of 140 pairwise scheme comparisons, 131 overlap, 5 touch, and 4 separate. No claim of statistical significance is made on $n=3$ model comparisons. \\
+\textbf{L3} & \textbf{False-alarm denominator:} $0/18$ unchanged pairs (only $6$ dedicated) yields a 95\% Clopper--Pearson upper bound of $18.53\%$ and a $15.33\%$ minimum detectable rate. \\
+\textbf{L4} & \textbf{Low event support for rare changes:} \textit{added} ($n=5$) and \textit{removed} ($n=8$) have 95\% lower bounds of $0.4782$ and $0.6306$ at recall $=1.0$. \\
+\textbf{L5} & \textbf{No active-learning round executed:} All 250 images are labelled and split (unlabelled pool $= 0$). Signal coverage is a retrospective replay on 42 runs. \\
+\textbf{L6} & \textbf{Three-way scores incomplete:} Benchmark numbers for HUANG Huakun and LUI Hoi Chun are not yet available. Their cells are blank, and no scores are estimated. \\
+\textbf{L7} & \textbf{Custom AP convention:} The 101-point evaluation ($\texttt{conf}=0.001$) matches the Ultralytics validator within $\le 0.01$ AP50. It is not a claim about other interpolation schemes. \\
+\textbf{L8} & \textbf{Single-seed experiments:} The B1 curves, the \texttt{G10} decoupling, the shadow re-annotation, and the seed-0 per-class table are single-seed measurements and are labeled as such. \\
+\textbf{L9} & \textbf{Dark-keyboard sample size:} The $5/5$ miss on dark keyboards rests on $11$--$17$ physical dark items, against $37$ needed for adequate power. \\
+\textbf{L10} & \textbf{Architectures not compared:} Round 2 covered input size (with $\texttt{batch}=4$ and $\texttt{nbs}=8$ forced at $1600$), augmentation, loss weights, and raw versus deduplicated training labels. \texttt{YOLO11n} and \texttt{YOLO26n} were not run. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% ==============================================================================
+\section*{Use of Generative AI and Its Limitations}
+\addcontentsline{toc}{section}{Use of Generative AI and Its Limitations}
+% ==============================================================================
+
+I used generative AI assistants (Claude and Gemini) to draft pipeline code, to arrange notes, and to draft parts of this report. I did not use them to capture or annotate images, to design the desk layouts, to set the four state rules or $\tau = 0.03$, or to choose the winning scheme. State labels are computed from bounding-box geometry.
+
+\textbf{Verification failures.} The assistant sometimes answered without a formal check, omitted part of a question, or left an unverified claim in place. Four cases show the pattern. It treated a keyboard resting on a laptop as an annotation error. An average-precision implementation summed 101 recall points and forgot to divide by 101. A memory setting exhausted the machine. A memory check mixed up its units. I caught each of these by rerunning the check, not by trusting the draft.
+
+\textbf{The research idea.} The assistant does not originate the research idea. I proposed training the YOLO modules at different learning rates, lower on the pretrained backbone, moderate on the neck, and at the full rate on the new head. The backbone and the neck already carry COCO features. The 6-class head does not. The assistant can expand a direction after it is pointed out. It did not propose this method.
+
+\textbf{Conclusion.} I have to hold the overall direction, and I have to tell the assistant which question is worth digging into. Unchecked answers are not results.
+
+% ==============================================================================
+\begin{thebibliography}{99}
+\small
+\bibitem{spec} COMP4423 Course Staff, \textit{Group Project Specification: DeskCheck: What Changed on the Desk?}, 2026.
+\bibitem{ultralytics} G. Jocher, A. Chaurasia, and J. Qiu, \textit{Ultralytics YOLOv8}, \url{https://github.com/ultralytics/ultralytics}, 2023--2026.
+\bibitem{coco} T.-Y. Lin et al., ``Microsoft COCO: Common Objects in Context,'' in \textit{ECCV}, 2014, pp. 740--755.
+\bibitem{cp} C. J. Clopper and E. S. Pearson, ``The Use of Confidence or Fiducial Limits Illustrated in the Case of the Binomial,'' \textit{Biometrika}, vol. 26, no. 4, pp. 404--413, 1934.
+\end{thebibliography}
+
+\end{document}

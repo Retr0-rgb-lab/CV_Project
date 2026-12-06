@@ -1,0 +1,8 @@
+run_name,split,imgsz,app_conf,tau,n_images,class,class_cn,n_gt,n_det,ap50,ap75,ap50_95,precision_f1,recall_f1,conf_f1,recall_at_app_conf,center_err_p50,center_err_p95,center_err_max,center_err_over_tau_pct,n_center_samples
+abl2_rawlabels_s2__abl2__val,val,1280,0.25,0.03,50,bottle,水杯,48,50,1.0,1.0,0.91481,1.0,1.0,0.84055,1.0,0.00147,0.00464,0.00636,0.0,48
+abl2_rawlabels_s2__abl2__val,val,1280,0.25,0.03,50,calculator,计算器,42,44,1.0,1.0,0.97074,1.0,1.0,0.81345,1.0,0.00087,0.00221,0.00409,0.0,42
+abl2_rawlabels_s2__abl2__val,val,1280,0.25,0.03,50,keyboard,键盘,40,42,1.0,1.0,0.9805,1.0,1.0,0.96421,1.0,0.00132,0.00846,0.01126,0.0,40
+abl2_rawlabels_s2__abl2__val,val,1280,0.25,0.03,50,laptop,电脑,38,38,1.0,1.0,0.95605,1.0,1.0,0.96371,1.0,0.00349,0.007,0.00829,0.0,38
+abl2_rawlabels_s2__abl2__val,val,1280,0.25,0.03,50,mouse,鼠标,44,58,1.0,1.0,0.94882,1.0,1.0,0.94423,1.0,0.00064,0.00316,0.00475,0.0,44
+abl2_rawlabels_s2__abl2__val,val,1280,0.25,0.03,50,pen,笔,45,76,0.99613,0.89324,0.83499,0.97826,1.0,0.41572,1.0,0.00136,0.00395,0.0198,0.0,45
+abl2_rawlabels_s2__abl2__val,val,1280,0.25,0.03,50,ALL(macro),总体,257,308,0.99935,0.98221,0.93432,0.99638,1.0,0.0,1.0,0.00152,0.0049,0.0198,0.0,257

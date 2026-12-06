@@ -1,0 +1,11 @@
+pair_id,group,split,class,gt_status,pred_status,gt_d,pred_d,pred_conf_before,pred_conf_after,n_det_before,n_det_after,possible_cause
+G2_P07,G2,test,keyboard,移动,移除,0.2491,,0.95618,,4,0,"suspected missed detection in the after image (GT has the object and the after image has a box, but it was not detected)"
+G2_P07,G2,test,laptop,(无事件),新增,,,,0.88427,0,1,class confusion: this box overlaps the GT keyboard box with IoU=0.94 (after image)
+G3_P05,G3,val,mouse,不变,(无事件),0.0011,,,,,,missed detection (the class was not detected in either image)
+G3_P06,G3,val,mouse,不变,(无事件),0.0,,,,,,missed detection (the class was not detected in either image)
+G3_P10,G3,val,laptop,(无事件),不变,,0.0013538035881651483,0.27924,0.6288,1,1,class confusion: this box overlaps the GT keyboard box with IoU=0.96 (before image)
+G4_P05,G4,test,keyboard,移动,新增,0.2243,,,0.96434,0,3,"suspected missed detection in the before image (GT has the object and the before image has a box, but it was not detected)"
+G4_P09,G4,test,pen,(无事件),不变,,0.0005290936052788119,0.4054,0.47373,2,2,"false positive (the class does not exist in GT, detected in both images)"
+HK_P20,HK,test,laptop,不变,(无事件),0.0014,,,,,,missed detection (the class was not detected in either image)
+HK_P22,HK,val,pen,不变,(无事件),0.0,,,,,,missed detection (the class was not detected in either image)
+HK_P29,HK,val,calculator,不变,(无事件),0.0048,,,,,,missed detection (the class was not detected in either image)

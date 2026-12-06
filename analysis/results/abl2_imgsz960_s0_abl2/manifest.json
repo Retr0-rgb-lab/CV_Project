@@ -1,0 +1,107 @@
+{
+ "arm": "abl2_imgsz960_s0",
+ "desc": "final recipe, imgsz=960 (tau budget 36 px) -- seed 0, fixed 60 epochs",
+ "tags": [
+  "ablation2",
+  "fixed_length",
+  "imgsz960"
+ ],
+ "member": "abl2",
+ "started_at": "2026-12-06T11:38:58",
+ "argv": [
+  "/mnt/e/College_Projects/CV/tools/run_experiment.py",
+  "--arm",
+  "abl2_imgsz960_s0",
+  "--member",
+  "abl2"
+ ],
+ "env": {
+  "python": "3.14.3",
+  "torch": "2.11.0+cu128",
+  "cuda_available": true,
+  "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+  "ultralytics": "8.4.224"
+ },
+ "git": {
+  "commit": "256fd540bf285af7e36a243f72422ad817be7c92",
+  "dirty": true
+ },
+ "data": {
+  "data_yaml": "data.yaml",
+  "n_train": 148,
+  "n_val": 50,
+  "n_test": 52,
+  "train_subset": null
+ },
+ "stages": [
+  {
+   "stage": "stage2",
+   "model_in": "/mnt/e/College_Projects/CV/models/yolov8n.pt",
+   "args": {
+    "imgsz": 960,
+    "batch": 8,
+    "optimizer": "AdamW",
+    "lrf": 0.01,
+    "momentum": 0.9,
+    "weight_decay": 0.0005,
+    "nbs": 16,
+    "patience": 1000,
+    "cache": "ram",
+    "workers": 0,
+    "seed": 0,
+    "deterministic": true,
+    "amp": true,
+    "multi_scale": false,
+    "mosaic": 0.0,
+    "close_mosaic": 0,
+    "mixup": 0.0,
+    "copy_paste": 0.0,
+    "fliplr": 0.0,
+    "flipud": 0.0,
+    "degrees": 0.0,
+    "translate": 0.0,
+    "scale": 0.2,
+    "shear": 0.0,
+    "perspective": 0.0,
+    "hsv_h": 0.015,
+    "hsv_s": 0.7,
+    "hsv_v": 0.4,
+    "epochs": 60,
+    "freeze": null,
+    "lr0": 0.001,
+    "warmup_epochs": 3
+   },
+   "run_dir": "analysis/runs/abl2/abl2_imgsz960_s0__20261206-113858/stage2",
+   "elapsed_sec": 238.2,
+   "best": {
+    "epochs_run": 60,
+    "epoch": 55.0,
+    "time": 191.769,
+    "train/box_loss": 0.13275,
+    "train/cls_loss": 0.12596,
+    "train/dfl_loss": 0.76962,
+    "metrics/precision(B)": 0.99505,
+    "metrics/recall(B)": 0.99276,
+    "metrics/mAP50(B)": 1.0,
+    "metrics/mAP50-95(B)": 0.93931,
+    "val/box_loss": 0.29544,
+    "val/cls_loss": 0.23617,
+    "val/dfl_loss": 0.8237,
+    "lr/pg0": 0.000109,
+    "lr/pg1": 1.09e-05,
+    "lr/pg2": 5.45e-05,
+    "lr/pg3": 0.000109,
+    "lr/pg4": 0.000109
+   }
+  }
+ ],
+ "layerwise": {
+  "stage": "stage2",
+  "config": {
+   "bb_lr_mult": 0.1,
+   "neck_lr_mult": 0.5,
+   "head_lr_mult": 1.0
+  }
+ },
+ "finished_at": "2026-12-06T11:43:07"
+}

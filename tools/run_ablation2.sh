@@ -42,7 +42,7 @@ else
   ARMS=("${ARMS_ALL[@]}")
 fi
 
-avail_mb() { awk '/MemAvailable/ {print int($2)}' /proc/meminfo; }
+avail_mb() { awk '/MemAvailable/ {print int($2/1024)}' /proc/meminfo; }
 
 done_count=0
 skip_count=0
@@ -77,8 +77,39 @@ for arm in "${ARMS[@]}"; do
       --threshold-mb 1200 --eval ) > "$LOG_DIR/${arm}.log" 2>&1
   rc=$?
   tail -4 "$LOG_DIR/${arm}.log" | sed 's/^/    /'
-  if [ $rc -eq 0 ]; then
-    echo "[ok]   $arm"
+
+  run_dir=$(ls -dt "$REPO/analysis/runs/${MEMBER}/${arm}__"*/ 2>/dev/null | grep -v "__host_" | head -1)
+  res_dir="$REPO/analysis/results/${arm}_${MEMBER}"
+  ok=0
+  if [ $rc -eq 0 ] && [ -n "$run_dir" ]; then
+    missing=0
+    for req in eval_test.csv eval_val.csv states_valtest.csv manifest.json stage2/results.csv; do
+      if [ ! -s "$run_dir/$req" ]; then
+        echo "[FAIL] $arm missing required artifact: $req"
+        missing=1
+      fi
+    done
+    if [ $missing -eq 0 ]; then
+      epochs_done=$(( $(wc -l < "$run_dir/stage2/results.csv") - 1 ))
+      echo "[info] $arm epochs completed: $epochs_done"
+      mkdir -p "$res_dir"
+      cp -f "$run_dir/manifest.json" \
+            "$run_dir/eval_val.csv" \
+            "$run_dir/eval_test.csv" \
+            "$run_dir/states_valtest.csv" \
+            "$run_dir/states_valtest.json" \
+            "$run_dir/state_errors_valtest.csv" \
+            "$res_dir/"
+      cp -f "$run_dir/stage2/results.csv" "$res_dir/results_stage2.csv"
+      if [ -f "$run_dir/lr_by_group.csv" ]; then
+        cp -f "$run_dir/lr_by_group.csv" "$res_dir/lr_by_group.csv"
+      fi
+      ok=1
+    fi
+  fi
+
+  if [ $ok -eq 1 ]; then
+    echo "[ok]   $arm -> analysis/results/${arm}_${MEMBER}"
     done_count=$((done_count + 1))
   else
     echo "[FAIL] $arm rc=$rc  (see $LOG_DIR/${arm}.log)"
